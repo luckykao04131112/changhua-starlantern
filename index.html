@@ -11070,11 +11070,12 @@ function init(b){
 }
 function enter(b,w){
  const r=row(b),st=getBossStats(b.townId);
- Object.assign(b,{wave:w,index:starts[w],bossAwakened:false,afterKO:false,lastBossSkill:'',bossDisplayName:w===2?b.originalName:r[w*3+1],bossAtk:[10,18,st.atk][w],bossMaxHp:[18,28,48+num(b)*2][w],customBossMove:w===2?st.moveName:r[w*3+3],bossFxTheme:w===2?st.fxTheme:['spear','claw','sand','thunder','string','kanabo'][num(b)],intro:true,awaitingNext:false,quote:'',retry:false});
+ Object.assign(b,{wave:w,index:starts[w],bossAwakened:false,afterKO:false,lastBossSkill:'',bossDisplayName:w===2?b.originalName:r[w*3+1],bossAtk:[10,18,st.atk][w],bossMaxHp:[18,28,48+num(b)*2][w],customBossMove:w===2?st.moveName:r[w*3+3],bossFxTheme:w===2?st.fxTheme:['spear','claw','sand','thunder','string','kanabo'][num(b)],intro:w!==0,awaitingNext:false,quote:'',retry:false});
  b.bossHp=b.bossMaxHp;
  const q=currentQuestionObj(b);b.timeLeft=b.timeLimit=q.passageBody?120:q.svgKey||w===2?90:45
 }
 function openScene(b){
+ if(active(b)&&b.wave===0)b.intro=false;
  const p=$('scene11');
  if(!active(b)||!b.intro){p.hidden=true;return false}
  const s=row(b),h=getActiveHeroObj(),name=h.name;
