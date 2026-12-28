@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>彰化星燈遠征隊 v13｜五科會考・領土爭霸・月考加強</title>
+  <title>彰化星燈遠征隊 v14｜五科會考・領土爭霸・月考加強</title>
   <meta name="description" content="家庭自學版，五科練習、錯題複測與星燈冒險。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Crect x='11' y='5' width='10' height='3' rx='1' fill='%23f9e29c'/%3E%3Crect x='8' y='8' width='16' height='15' rx='5' fill='%23f59e0b' stroke='%23f9e29c' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='7' rx='2' fill='%23fef3c7'/%3E%3Crect x='12' y='23' width='8' height='3' rx='1' fill='%23f9e29c'/%3E%3C/svg%3E" />
 
@@ -3868,6 +3868,13 @@ body:has(#view-battle.active) #topbar{display:none}
 .track-bars .got{background:#14745b;color:white}
 .track-bars .missed{background:#b14b37;color:white}
 .reviewing #course-track{display:none}
+#feedback-progress14{margin:0 0 9px;background:#fffaf0;color:#273e52;padding:8px 10px;border-radius:10px;border:1px solid #dbbd7e;font-size:14px}
+#feedback-progress14>div{display:flex;gap:4px;align-items:center;justify-content:space-between}
+#feedback-progress14 .track-bars{margin:6px 0 0}
+#feedback-progress14 .track-bars span{padding:2px 0}
+.feedback-clue{white-space:pre-line}
+#counts14{background:#fff8e2;border-radius:8px;padding:8px}
+
 #battle-backdrop.shake{animation:stageShake .31s ease}
 #battle-backdrop.shake-heavy{animation:stageShakeHeavy .37s ease}
 #battle-backdrop.hitstop-flash:after{background:#fff6c025}
@@ -4298,7 +4305,7 @@ body:has(#view-battle.active) #topbar{display:none}
         </span>
         <span>
           <div class="brand-title">彰化星燈遠征隊</div>
-          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v13</div>
+          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v14</div>
         </span>
       </button>
 
@@ -4322,7 +4329,7 @@ body:has(#view-battle.active) #topbar{display:none}
         <button type="button" class="nav-btn" id="btn-open-saga">☠ 18週BOSS</button>
         <button type="button" class="nav-btn" id="btn-open-gacha">⭐ 商店與扭蛋</button>
         <button type="button" class="nav-btn" id="btn-open-mock">📋 模擬考</button>
-        <button type="button" class="nav-btn secondary" id="btn-open-filter">📚 範圍／月考</button>
+        <button type="button" class="nav-btn secondary" id="btn-open-filter">📚 會考總複習（跨冊）／月考</button>
         <button type="button" class="nav-btn secondary" id="btn-open-notebook">
           錯題本 <span class="badge-dot" id="hud-wrong-count">0</span>
         </button>
@@ -4805,23 +4812,23 @@ body:has(#view-battle.active) #topbar{display:none}
 
       <!-- v12 Study Goal: Gaokao vs Midterm Exam Strengthening -->
       <div class="v12-subpanel" id="filter-study-goal-box">
-        <strong style="color:var(--navy-950);">🎯 學習目標模式（會考複習／月考加強）</strong>
+        <strong style="color:var(--navy-950);">🎯 學習目標模式（會考總複習（跨冊）／月考加強）</strong>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="rpg-btn" id="btn-goal-gaokao">🗺 會考總複習（18週進度＋防重複）</button>
-          <button type="button" class="rpg-btn ghost" id="btn-goal-midterm">📝 月考加強模式（80%範圍內＋20%舊複習）</button>
+          <button type="button" class="rpg-btn" id="btn-goal-gaokao">🗺 會考總複習（跨冊）</button>
+          <button type="button" class="rpg-btn ghost" id="btn-goal-midterm">📝 月考加強模式（只出勾選冊次）</button>
         </div>
         <div id="midterm-config-box" hidden style="display:flex; flex-direction:column; gap:8px; padding-top:4px; border-top:1px dashed #d4b475;">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <label style="font-size:0.82rem; font-weight:800;">月考日期：<input type="date" class="v12-input" id="midterm-date-input" /></label>
-            <label style="font-size:0.82rem; font-weight:800;">版本對照：
-              <select class="v12-input" id="midterm-pub-select">
-                <option value="all">全版本</option>
-                <option value="南一">南一</option>
-                <option value="康軒">康軒</option>
-                <option value="南億">南億</option>
-                <option value="翰林">翰林</option>
-              </select>
-            </label>
+<small>數學康軒，其餘四科南一。版本用於對照單元。</small>
+
+
+
+
+
+
+
+
             <span id="midterm-countdown-preview" style="font-size:0.8rem; font-weight:800; color:#b45309;"></span>
           </div>
           <div>
@@ -4829,8 +4836,8 @@ body:has(#view-battle.active) #topbar{display:none}
             <div id="midterm-subj-checks" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
           </div>
           <div>
-            <div style="font-size:0.78rem; font-weight:800; margin-bottom:4px;">冊別／範圍（出題 80% 勾選範圍、20% 舊範圍複習）：</div>
-            <div id="midterm-book-checks" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+<div style="font-size:.82rem;font-weight:800">選擇冊次。僅限已標冊次的題目，考前錯題也限同一範圍。</div>
+            <div id="midterm-book-checks" style="display:flex; gap:8px; flex-wrap:wrap;"></div><div id="counts14" style="line-height:1.65;font-size:.84rem;font-weight:700;color:#23435b"></div>
           </div>
         </div>
       </div>
@@ -4843,7 +4850,7 @@ body:has(#view-battle.active) #topbar{display:none}
             <tr><th>國文</th><th>英語</th><th>數學</th><th>社會</th><th>自然</th></tr>
           </thead>
           <tbody>
-            <tr><td>南一</td><td>南一</td><td>康軒</td><td>南億</td><td>南一</td></tr>
+            <tr><td>南一</td><td>南一</td><td>康軒</td><td>南一</td><td>南一</td></tr>
           </tbody>
         </table>
       </div>
@@ -4854,9 +4861,9 @@ body:has(#view-battle.active) #topbar{display:none}
   <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="settings-title">遊戲設定 ・ v13</h3>
+        <h3 id="settings-title">遊戲設定 ・ v14</h3>
         <button type="button" class="nav-btn ghost" id="btn-close-settings">關閉</button>
-      </div><div class="volume11"><label>配樂音量<input type="range" min="0" max="100" id="musicVol"></label><label>音效音量<input type="range" min="0" max="100" id="fxVol"></label><button id="mute11" type="button">全部靜音</button></div><details open class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考複習／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
+      </div><div class="volume11"><label>配樂音量<input type="range" min="0" max="100" id="musicVol"></label><label>音效音量<input type="range" min="0" max="100" id="fxVol"></label><button id="mute11" type="button">全部靜音</button></div><details open class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
       <label class="toggle-row">
         <span>🏴‍☠️ 海上餐廳使用上傳概念圖（魯夫與夥伴）</span>
         <input type="checkbox" id="opt-use-concept" checked />
@@ -4900,7 +4907,7 @@ body:has(#view-battle.active) #topbar{display:none}
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <input type="text" class="v12-input" id="new-player-name" placeholder="輸入玩家暱稱（如：小明）" maxlength="16" style="flex:1; min-width:150px;" />
           <select class="v12-input" id="new-player-goal">
-            <option value="gaokao">預設：會考複習</option>
+            <option value="gaokao">預設：會考總複習（跨冊）</option>
             <option value="midterm">預設：月考加強</option>
           </select>
           <button type="button" class="rpg-btn jade" id="btn-create-player">建立並切換</button>
@@ -4952,7 +4959,7 @@ body:has(#view-battle.active) #topbar{display:none}
   <script>/* =========================================================
    彰化星燈遠征隊 — 第 2 週完整五科題庫、裝備與教材對照
    對齊：國中部 113 學年入學／115 學年九年級版本
-   國文 南一｜英語 南一｜數學 康軒｜社會 南億｜自然 南一
+   國文 南一｜英語 南一｜數學 康軒｜社會 南一｜自然 南一
    ========================================================= */
 
 window.GAME_DATA = {
@@ -5065,10 +5072,10 @@ window.GAME_DATA = {
       id: "xihu",
       subject: "social",
       subjectLabel: "社會挑戰",
-      publisher: "南億",
+      publisher: "南一",
       townName: "空島・黃金蒸汽市集",
       bossName: "神・艾涅爾",
-      chapterLabel: "空島篇｜南億・地圖史料、革命與經濟支付",
+      chapterLabel: "空島篇｜南一・地圖史料、革命與經濟支付",
       desc: "自稱「神」的艾涅爾盤據空島蒸汽鐵道，威脅黃金市集！看懂地圖比例、歷史因果與支付機制，敲響黃金鐘！",
       victoryLine: "「黃金鐘響徹藍海！艾涅爾的方舟箴言墜落，航路重新接通！」",
       defeatLine: "「橡膠不怕雷電！冷靜比對年代、因果與選項證據再戰！」",
@@ -5261,7 +5268,7 @@ window.GAME_DATA = {
     { id: "wanggong",   baseTownId: "fangyuan",   subject: "english", name: "王功漁港燈塔",   unitHint: "英文・聽力與生活應用",       mapPos: { x: 14, y: 42 }, rare: false, quota: 3, coins: 4, tStars: 1, bossName: "海潮守將・克利克" },
     { id: "roundhouse", baseTownId: "roundhouse", subject: "math",    name: "彰化扇形車庫",   unitHint: "數學・康軒（幾何與方程樞紐）", mapPos: { x: 35, y: 24 }, rare: true,  quota: 4, coins: 5, tStars: 2, bossName: "羅布・路基" },
     { id: "lukang",     baseTownId: "lukang",     subject: "chinese", name: "鹿港古街商港",   unitHint: "國文・南一（文言與論證）",     mapPos: { x: 35, y: 52 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "沙・克洛克達爾" },
-    { id: "xihu",       baseTownId: "xihu",       subject: "social",  name: "溪湖糖廠鐵道",   unitHint: "社會・南億（史地與經濟）",     mapPos: { x: 63, y: 46 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "神・艾涅爾" },
+    { id: "xihu",       baseTownId: "xihu",       subject: "social",  name: "溪湖糖廠鐵道",   unitHint: "社會・南一（史地與經濟）",     mapPos: { x: 63, y: 46 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "神・艾涅爾" },
     { id: "tianwei",    baseTownId: "tianwei",    subject: "science", name: "田尾花田溫室",   unitHint: "自然・南一（地科與實驗）",     mapPos: { x: 74, y: 73 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "多佛朗明哥" },
     { id: "yuanlin",    baseTownId: "roundhouse", subject: "math",    name: "員林百果山驛站", unitHint: "數學・函數與機率進階",         mapPos: { x: 84, y: 47 }, rare: false, quota: 3, coins: 4, tStars: 1, bossName: "鐵道特工・路基" },
     { id: "beidou",     baseTownId: "lukang",     subject: "chinese", name: "北斗奠安古廟",   unitHint: "國文・閱讀理解與成語修辭",     mapPos: { x: 48, y: 80 }, rare: false, quota: 3, coins: 4, tStars: 1, bossName: "古街謀士・砂皇" },
@@ -5427,16 +5434,16 @@ window.GAME_DATA = {
     /* ==================== 3. CHINESE (南一 — 鹿港老街) ==================== */
     chinese: {
       core: [
-        { id: "c-01", unit: "9a", kind: "short", concept: "轉折與文意主旨", errorTag: "國文誤讀", tagLabel: "九上重點",
+        { id: "c-01", unit: "9a", kind: "short", concept: "轉折與文意主旨", errorTag: "語文理解", tagLabel: "九上重點",
           prompt: "「起初他怕寫錯而交白卷，後來卻用每次的錯誤改進文章。」這句話的主旨為何？",
           options: ["不寫就不會犯錯", "從錯誤中進步", "寫得多一定高分", "白卷也有價值"], answer: 1,
           clue: "句中「卻」是轉折詞，作者強調重點在轉折後的行動：把錯誤當作改進的材料。",
           miniCheck: { prompt: "換你試試：「山路雖遠，景色卻美。」作者重點放在哪？", options: ["山路很遠", "景色很美"], answer: 1, clue: "轉折詞「卻」後面的「景色美」才是強調重點。" } },
-        { id: "c-02", unit: "9a", kind: "short", concept: "論證與對比手法", errorTag: "國文誤讀", tagLabel: "生於憂患死於安樂",
+        { id: "c-02", unit: "9a", kind: "short", concept: "論證與對比手法", errorTag: "語文理解", tagLabel: "生於憂患死於安樂",
           prompt: "「逆境使人警醒，安逸卻可能使人鬆懈。」作者主要用什麼方式說理？",
           options: ["引用統計", "按時間先後敘述", "描寫景物", "對比兩種處境"], answer: 3,
           clue: "作者把「逆境（警醒）」和「安逸（鬆懈）」並列比較，用相反結果凸顯論點，這正是《孟子》常見的對比論證。" },
-        { id: "c-03", unit: "9a", kind: "short", concept: "景物描寫與視角", errorTag: "國文誤讀", tagLabel: "我的太魯閣",
+        { id: "c-03", unit: "9a", kind: "short", concept: "景物描寫與視角", errorTag: "語文理解", tagLabel: "我的太魯閣",
           prompt: "「溪水從峽谷深處切開大理石，白浪在陽光照耀下像翻飛的銀線。」主要運用何種修辭？",
           options: ["譬喻", "排比", "頂真", "設問"], answer: 0,
           clue: "用「像」將翻湧的白浪比擬為「翻飛的銀線」，是典型的明喻（譬喻）修辭。" },
@@ -5448,19 +5455,19 @@ window.GAME_DATA = {
           prompt: "下列哪個成語最適合用來形容「做事只做到一半就放棄」？",
           options: ["水落石出", "半途而廢", "持之以恆", "一氣呵成"], answer: 1,
           clue: "「半途而廢」指走到一半就停下來；「持之以恆」則意思相反。" },
-        { id: "c-06", unit: "base", kind: "reading", groupId: "cn-lantern", groupIndex: 1, groupTotal: 3, concept: "短文推論與證據", errorTag: "國文誤讀", tagLabel: "題組 1/3",
+        { id: "c-06", unit: "base", kind: "reading", groupId: "cn-lantern", groupIndex: 1, groupTotal: 3, concept: "短文推論與證據", errorTag: "語文理解", tagLabel: "題組 1/3",
           passageTitle: "鹿港燈籠店小記",
           passageBody: "老匠人修一盞竹燈籠，總先把裂掉的竹骨拆下重削。他說：「外面的紙糊得再漂亮，骨頭鬆了，風一吹還是會塌。」學徒原想直接貼膠帶省時間，聽完默默拿起小刀重新削竹片。",
           prompt: "老匠人認為一盞燈籠能抗風的關鍵是什麼？",
           options: ["外紙顏色鮮豔", "竹骨結構穩固", "貼上很多膠帶", "掛在室內角落"], answer: 1,
           clue: "直接對照原文：「外面的紙糊得再漂亮，骨頭鬆了，風一吹還是會塌。」重點在穩固的竹骨。" },
-        { id: "c-07", unit: "base", kind: "reading", groupId: "cn-lantern", groupIndex: 2, groupTotal: 3, concept: "人物態度轉變", errorTag: "國文誤讀", tagLabel: "題組 2/3",
+        { id: "c-07", unit: "base", kind: "reading", groupId: "cn-lantern", groupIndex: 2, groupTotal: 3, concept: "人物態度轉變", errorTag: "語文理解", tagLabel: "題組 2/3",
           passageTitle: "鹿港燈籠店小記",
           passageBody: "老匠人修一盞竹燈籠，總先把裂掉的竹骨拆下重削。他說：「外面的紙糊得再漂亮，骨頭鬆了，風一吹還是會塌。」學徒原想直接貼膠帶省時間，聽完默默拿起小刀重新削竹片。",
           prompt: "學徒從「想貼膠帶」變成「拿起小刀削竹片」，顯示他？",
           options: ["生氣不想做了", "領悟基礎功夫重要", "找不到膠帶", "只想加快速度"], answer: 1,
           clue: "原文對比前後舉動，表示學徒聽懂師傅的道理，願意扎實修補基礎結構。" },
-        { id: "c-08", unit: "9a", kind: "reading", groupId: "cn-lantern", groupIndex: 3, groupTotal: 3, concept: "寓意延伸", errorTag: "國文誤讀", tagLabel: "題組 3/3",
+        { id: "c-08", unit: "9a", kind: "reading", groupId: "cn-lantern", groupIndex: 3, groupTotal: 3, concept: "寓意延伸", errorTag: "語文理解", tagLabel: "題組 3/3",
           passageTitle: "鹿港燈籠店小記",
           passageBody: "老匠人修一盞竹燈籠，總先把裂掉的竹骨拆下重削。他說：「外面的紙糊得再漂亮，骨頭鬆了，風一吹還是會塌。」學徒原想直接貼膠帶省時間，聽完默默拿起小刀重新削竹片。",
           prompt: "這段故事最適合用來比喻學習中的哪一種態度？",
@@ -5470,31 +5477,31 @@ window.GAME_DATA = {
           prompt: "「學而時習之」與「人皆愛之」兩句中的「之」都是什麼用法？",
           options: ["的（助詞）", "往、去（動詞）", "代名詞，指人或事", "無義語氣詞"], answer: 2,
           clue: "兩句的「之」都放在動詞後面作受詞，是代名詞，分別指「學到的知識」與「那個人」。" },
-        { id: "c-10", unit: "9a", kind: "short", concept: "比較兩段觀點差異", errorTag: "國文誤讀", tagLabel: "九上重點",
+        { id: "c-10", unit: "9a", kind: "short", concept: "比較兩段觀點差異", errorTag: "語文理解", tagLabel: "九上重點",
           prompt: "甲說：「讀書在於博覽群書。」乙說：「讀書不在多，貴在讀透精要。」兩人意見差異最核心處為？",
           options: ["甲強調廣度，乙強調深度", "甲反對讀書，乙贊成讀書", "兩人都主張只讀一書", "甲只看小說，乙只讀詩"], answer: 0,
           clue: "「博覽」講求涉獵廣度，「讀透精要」講求理解深度。" }
       ],
       alt: [
-        { id: "c-11", unit: "9b", kind: "short", concept: "現代詩意象（九下）", errorTag: "國文誤讀", tagLabel: "九下新題",
+        { id: "c-11", unit: "9b", kind: "short", concept: "現代詩意象（九下）", errorTag: "語文理解", tagLabel: "九下新題",
           prompt: "〈一棵開花的樹〉中，詩人把自己化作「開花的樹」在路旁守候，主要營造何種情感？",
           options: ["歡呼凱旋的驕傲", "深情等待與無聲期盼", "憤怒抱怨命運", "孤單旅遊的輕鬆"], answer: 1,
           clue: "詩中以「開滿花、陽光下慎重的期待」傳達深情而虔誠的等待。" },
-        { id: "c-12", unit: "9b", kind: "short", concept: "小說伏筆與轉折（九下）", errorTag: "國文誤讀", tagLabel: "九下新題",
+        { id: "c-12", unit: "9b", kind: "short", concept: "小說伏筆與轉折（九下）", errorTag: "語文理解", tagLabel: "九下新題",
           prompt: "小說〈項鍊〉結尾才揭露項鍊其實是假的，這種寫法最能產生什麼效果？",
           options: ["讓情節平淡收尾", "形成強烈反差與諷刺", "說明數學計算重要", "補充歷史背景"], answer: 1,
           clue: "主角辛勞十年償還的卻是假項鍊，出人意表的轉折強化了對虛榮與命運的反思。" },
         { id: "c-13", unit: "base", kind: "short", concept: "文言常見字義「去」", errorTag: "文言字義", tagLabel: "補練新題",
           prompt: "「西蜀之去南海，不知幾千里也。」句中「去」的意思是？", options: ["離開", "距離", "前往", "失去"], answer: 1,
           clue: "兩地相「去」幾千里，在古文中常解釋為「距離」。" },
-        { id: "c-14", unit: "base", kind: "short", concept: "轉折句判讀", errorTag: "國文誤讀", tagLabel: "補練新題",
+        { id: "c-14", unit: "base", kind: "short", concept: "轉折句判讀", errorTag: "語文理解", tagLabel: "補練新題",
           prompt: "「雖然準備時間不多，他仍然按部就班完成檢討。」句中真正強調的資訊是？",
           options: ["時間非常充裕", "他放棄檢討", "他仍按部就班檢討", "準備毫無用處"], answer: 2,
           clue: "「雖然……仍然……」的重點落在後句「仍然按部就班完成檢討」。" }
       ]
     },
 
-    /* ==================== 4. SOCIAL (南億 — 溪湖糖廠) ==================== */
+    /* ==================== 4. SOCIAL (南一 — 溪湖糖廠) ==================== */
     social: {
       core: [
         { id: "s-01", unit: "9a", kind: "short", concept: "科技發展與支付工具", errorTag: "公民與經濟", tagLabel: "九上重點",
@@ -5562,16 +5569,16 @@ window.GAME_DATA = {
     /* ==================== 5. SCIENCE (南一 — 田尾花田) ==================== */
     science: {
       core: [
-        { id: "n-01", unit: "9a", kind: "short", concept: "晝夜長短與地軸傾斜", errorTag: "自然機制", tagLabel: "九上重點",
+        { id: "n-01", unit: "9a", kind: "short", concept: "晝夜長短與地軸傾斜", errorTag: "科學探究", tagLabel: "九上重點",
           prompt: "臺灣夏季白天通常比冬季長，主要和下列哪種機制有關？",
           options: ["地球自轉變慢", "太陽大小改變", "月球擋住陽光", "地軸傾斜與地球公轉"], answer: 3,
           clue: "地軸傾斜約 23.5°，地球公轉至不同位置時，北半球受陽光直射時間不同，形成晝夜長短與四季。" },
-        { id: "n-02", unit: "9a", kind: "reading", concept: "月食與日地月位置", errorTag: "自然機制", tagLabel: "九上重點", svgKey: "eclipse-diagram",
+        { id: "n-02", unit: "9a", kind: "reading", concept: "月食與日地月位置", errorTag: "科學探究", tagLabel: "九上重點", svgKey: "eclipse-diagram",
           prompt: "一次月食發生時，太陽、地球、月球大致排成一直線。哪個天體在中間？",
           options: ["月球", "地球", "太陽", "每次月食都不同"], answer: 1,
           clue: "月食是月球進入地球的影子中，因此「地球」位於太陽和月球之間。",
           miniCheck: { prompt: "換你試試：發生「日食」時，哪個天體在日、地之間？", options: ["地球", "月球"], answer: 1, clue: "月球遮住日光，位於太陽與地球之間。" } },
-        { id: "n-03", unit: "9a", kind: "short", concept: "板塊運動與地震", errorTag: "自然機制", tagLabel: "九上重點",
+        { id: "n-03", unit: "9a", kind: "short", concept: "板塊運動與地震", errorTag: "科學探究", tagLabel: "九上重點",
           prompt: "臺灣地震頻繁，主要位於哪兩個板塊的交界帶上？",
           options: ["歐亞板塊與菲律賓海板塊", "太平洋板塊與印度板塊", "非洲板塊與北美板塊", "南極洲板塊與歐亞板塊"], answer: 0,
           clue: "臺灣位於歐亞板塊與菲律賓海板塊的聚合型交界帶，板塊擠壓造成造山運動與頻繁地震。" },
@@ -5583,19 +5590,19 @@ window.GAME_DATA = {
           prompt: "某液體體積 50 cm³、質量 40 g，請問此液體密度是多少 g/cm³？",
           options: ["0.8", "1.25", "10", "2000"], answer: 0,
           clue: "密度 D = 質量 M ÷ 體積 V = 40 ÷ 50 = 0.8 g/cm³（比水 1.0 輕）。" },
-        { id: "n-06", unit: "base", kind: "short", concept: "聲音傳播與介質", errorTag: "自然機制", tagLabel: "基礎・理化",
+        { id: "n-06", unit: "base", kind: "short", concept: "聲音傳播與介質", errorTag: "科學探究", tagLabel: "基礎・理化",
           prompt: "在太空真空環境中，兩位太空人不靠無線電直接大喊，對方聽得見嗎？為什麼？",
           options: ["聽不見，聲音需要介質傳播", "聽得見，聲音比光快", "聽得見，真空放大聲音", "只有高音聽得見"], answer: 0,
           clue: "聲波是力學波，必須靠固體、液體或氣體等介質傳播，真空中無法傳聲。" },
-        { id: "n-07", unit: "base", kind: "short", concept: "生態系食物網", errorTag: "自然機制", tagLabel: "基礎・生物",
+        { id: "n-07", unit: "base", kind: "short", concept: "生態系食物網", errorTag: "科學探究", tagLabel: "基礎・生物",
           prompt: "在花田生態系「向日葵 → 蚜蟲 → 瓢蟲」中，若農民把所有瓢蟲移走，短期內蚜蟲數量最可能？",
           options: ["上升", "歸零", "立即變成向日葵", "永遠不變"], answer: 0,
           clue: "天敵（瓢蟲）減少後，被捕食者（蚜蟲）短期內會因缺乏天敵抑制而數量上升。" },
-        { id: "n-08", unit: "9a", kind: "short", concept: "月相變化週期", errorTag: "自然機制", tagLabel: "九上重點",
+        { id: "n-08", unit: "9a", kind: "short", concept: "月相變化週期", errorTag: "科學探究", tagLabel: "九上重點",
           prompt: "月食通常只會發生在農曆的哪一天左右（哪一種月相）？",
           options: ["初一（新月）", "初七（上弦月）", "十五（滿月）", "廿二（下弦月）"], answer: 2,
           clue: "月食需滿足「日—地—月」排列，從地球看月球受太陽正面照亮，即農曆十五滿月（望）。" },
-        { id: "n-09", unit: "base", kind: "short", concept: "熱傳播方式", errorTag: "自然機制", tagLabel: "基礎・理化",
+        { id: "n-09", unit: "base", kind: "short", concept: "熱傳播方式", errorTag: "科學探究", tagLabel: "基礎・理化",
           prompt: "太陽的熱量穿越近乎真空的太空到達田尾溫室，主要靠哪一種熱傳播方式？",
           options: ["傳導", "對流", "輻射", "凝固"], answer: 2,
           clue: "熱輻射不需要介質即可傳播；傳導與對流都需要物質介質。" },
@@ -5605,15 +5612,15 @@ window.GAME_DATA = {
           clue: "口訣：酸性「藍變紅」，鹼性「紅變藍」。" }
       ],
       alt: [
-        { id: "n-11", unit: "9b", kind: "short", concept: "電流熱效應與用電安全（九下）", errorTag: "自然機制", tagLabel: "九下新題",
+        { id: "n-11", unit: "9b", kind: "short", concept: "電流熱效應與用電安全（九下）", errorTag: "科學探究", tagLabel: "九下新題",
           prompt: "同一個延長線插座同時插電暖器、吹風機與烤箱，電線容易發燙甚至走火，主要原因是？",
           options: ["總電流過大造成熱效應增加", "總電壓突然變零", "電阻變成無限大", "空氣中氮氣減少"], answer: 0,
           clue: "家庭用電為並聯，電器越接越多，總電流 I 越大，依 P = I²R 產生大量廢熱造成危險。" },
-        { id: "n-12", unit: "9b", kind: "short", concept: "氣團與鋒面（九下）", errorTag: "自然機制", tagLabel: "九下新題",
+        { id: "n-12", unit: "9b", kind: "short", concept: "氣團與鋒面（九下）", errorTag: "科學探究", tagLabel: "九下新題",
           prompt: "每年五、六月臺灣常見連續陰雨的「梅雨」天氣，主要與哪一種鋒面滯留有關？",
           options: ["冷鋒", "暖鋒", "滯留鋒", "颱風眼"], answer: 2,
           clue: "冷暖氣團勢力相當、徘徊在臺灣上空形成滯留鋒，帶來連續性降雨（梅雨）。" },
-        { id: "n-13", unit: "9a", kind: "short", concept: "地殼變動與岩石", errorTag: "自然機制", tagLabel: "補練新題",
+        { id: "n-13", unit: "9a", kind: "short", concept: "地殼變動與岩石", errorTag: "科學探究", tagLabel: "補練新題",
           prompt: "由河流搬運泥沙並經長時間壓實膠結而成的岩石，屬於下列哪一類？",
           options: ["沈積岩", "火成岩", "變質岩", "隕石"], answer: 0,
           clue: "泥沙搬運沉積並壓密膠結而成的是沈積岩（例如砂岩、頁岩）。" },
@@ -5905,7 +5912,7 @@ window.BANK_EXP_CH_EN = {
     {
       id: "c-16", unit: "9a", difficulty: 2, kind: "reading",
       groupId: "cn-bell-maker", groupIndex: 2, groupTotal: 3,
-      concept: "文言對話與人物觀點", errorTag: "國文誤讀", tagLabel: "文言題組 2/3",
+      concept: "文言對話與人物觀點", errorTag: "語文理解", tagLabel: "文言題組 2/3",
       passageTitle: "〈匠人鑄鐘〉（自編短篇文言）",
       passageBody: "古有鐘匠，將鑄大鐘，屢敗而銅不減。徒曰：「火烈則銅融，何必日日察薪候溫？」匠曰：「火過烈則鐘脆，火不足則紋隱。凡器之成，不在一夕之功，而在節其疾徐。」徒乃悟，依時添薪，閱三旬而鐘成，聲聞十里。",
       prompt: "根據本文，學徒一開始的疑問反映出他犯了哪一種迷思？",
@@ -5929,7 +5936,7 @@ window.BANK_EXP_CH_EN = {
     {
       id: "c-18", unit: "9a", difficulty: 2, kind: "reading",
       groupId: "cn-slow-reading", groupIndex: 1, groupTotal: 3,
-      concept: "議論文論點判讀", errorTag: "國文誤讀", tagLabel: "白話長文 1/3",
+      concept: "議論文論點判讀", errorTag: "語文理解", tagLabel: "白話長文 1/3",
       passageTitle: "〈慢讀的價值〉（自編選文）",
       passageBody: "手機推播把世界切成無數則十秒摘要，我們每天滑過上百則新聞，卻常在睡前說不出任何一件事情的來龍去脈。快讀並非全然無益：查時刻表、核對公告或瀏覽目錄時，速度確實能省下時間。然而，當我們試圖理解一段複雜的歷史因果，或體會人物在兩難間的猶豫，過度的加速反而會把「思考的縫隙」一併抹除。\n所謂慢讀，並不是逐字發呆，而是在讀到轉折或陌生論點時願意停下來問一句：「作者憑什麼這樣推論？有沒有其他可能？」這份停頓，才是記憶真正生根的地方。",
       prompt: "作者如何看待「快讀」這件事？",
@@ -5940,7 +5947,7 @@ window.BANK_EXP_CH_EN = {
     {
       id: "c-19", unit: "9a", difficulty: 3, kind: "reading",
       groupId: "cn-slow-reading", groupIndex: 2, groupTotal: 3,
-      concept: "詞句深層含義", errorTag: "國文誤讀", tagLabel: "白話長文 2/3",
+      concept: "詞句深層含義", errorTag: "語文理解", tagLabel: "白話長文 2/3",
       passageTitle: "〈慢讀的價值〉（自編選文）",
       passageBody: "手機推播把世界切成無數則十秒摘要，我們每天滑過上百則新聞，卻常在睡前說不出任何一件事情的來龍去脈。快讀並非全然無益：查時刻表、核對公告或瀏覽目錄時，速度確實能省下時間。然而，當我們試圖理解一段複雜的歷史因果，或體會人物在兩難間的猶豫，過度的加速反而會把「思考的縫隙」一併抹除。\n所謂慢讀，並不是逐字發呆，而是在讀到轉折或陌生論點時願意停下來問一句：「作者憑什麼這樣推論？有沒有其他可能？」這份停頓，才是記憶真正生根的地方。",
       prompt: "文中「思考的縫隙」最可能是指什麼？",
@@ -5951,7 +5958,7 @@ window.BANK_EXP_CH_EN = {
     {
       id: "c-20", unit: "base", difficulty: 2, kind: "reading",
       groupId: "cn-slow-reading", groupIndex: 3, groupTotal: 3,
-      concept: "寫作策略與結構", errorTag: "國文誤讀", tagLabel: "白話長文 3/3",
+      concept: "寫作策略與結構", errorTag: "語文理解", tagLabel: "白話長文 3/3",
       passageTitle: "〈慢讀的價值〉（自編選文）",
       passageBody: "手機推播把世界切成無數則十秒摘要，我們每天滑過上百則新聞，卻常在睡前說不出任何一件事情的來龍去脈。快讀並非全然無益：查時刻表、核對公告或瀏覽目錄時，速度確實能省下時間。然而，當我們試圖理解一段複雜的歷史因果，或體會人物在兩難間的猶豫，過度的加速反而會把「思考的縫隙」一併抹除。\n所謂慢讀，並不是逐字發呆，而是在讀到轉折或陌生論點時願意停下來問一句：「作者憑什麼這樣推論？有沒有其他可能？」這份停頓，才是記憶真正生根的地方。",
       prompt: "第二段開頭寫「所謂慢讀，並不是逐字發呆，而是……」，採用了哪種論述技巧？",
@@ -5964,7 +5971,7 @@ window.BANK_EXP_CH_EN = {
     {
       id: "c-21", unit: "base", difficulty: 1, kind: "reading",
       groupId: "cn-oyster-wind", groupIndex: 1, groupTotal: 3,
-      concept: "感官摹寫與景物", errorTag: "國文誤讀", tagLabel: "白話長文 1/3",
+      concept: "感官摹寫與景物", errorTag: "語文理解", tagLabel: "白話長文 1/3",
       passageTitle: "〈海風裡的蚵棚〉（自編散文）",
       passageBody: "午後退潮，泥灘露出一排排竹架，遠看像整齊插在灰鏡上的梳齒。老伯捲起褲管踩進溫涼的軟泥，每一步都發出「啵」的一聲輕響。他笑說：「城裡人嫌海風鹹，咱倒覺得這股鹹味最實在——風越硬，養出來的蚵肉越飽滿。」夕陽貼著海面滑下來，整片潮間帶霎時染成碎金，連空氣裡都浮著淡淡的烤蚵香。",
       prompt: "「遠看像整齊插在灰鏡上的梳齒」，作者運用什麼角度描寫退潮後的竹架？",
@@ -5975,7 +5982,7 @@ window.BANK_EXP_CH_EN = {
     {
       id: "c-22", unit: "9a", difficulty: 2, kind: "reading",
       groupId: "cn-oyster-wind", groupIndex: 2, groupTotal: 3,
-      concept: "人物情懷推論", errorTag: "國文誤讀", tagLabel: "白話長文 2/3",
+      concept: "人物情懷推論", errorTag: "語文理解", tagLabel: "白話長文 2/3",
       passageTitle: "〈海風裡的蚵棚〉（自編散文）",
       passageBody: "午後退潮，泥灘露出一排排竹架，遠看像整齊插在灰鏡上的梳齒。老伯捲起褲管踩進溫涼的軟泥，每一步都發出「啵」的一聲輕響。他笑說：「城裡人嫌海風鹹，咱倒覺得這股鹹味最實在——風越硬，養出來的蚵肉越飽滿。」夕陽貼著海面滑下來，整片潮間帶霎時染成碎金，連空氣裡都浮著淡淡的烤蚵香。",
       prompt: "老伯說「風越硬，養出來的蚵肉越飽滿」，語氣中流露出什麼情感？",
@@ -6044,15 +6051,15 @@ window.BANK_EXP_CH_EN = {
       prompt: "學生寫信向師長表達感謝，在信末的「結尾敬語」與「署名敬辭」搭配，哪一組最合乎禮節？",
       options: ["敬祝 鈞安 ／ 晚生 ○○ 謹上", "恭賀 大喜 ／ 弟 ○○ 頓首", "順頌 時綏 ／ 愚兄 ○○ 拜啟", "敬請 教安 ／ 學生 ○○ 敬上"], answer: 3,
       clue: "對師長適用「敬請 教安」或「敬祝 道安」，自稱「學生」並用「敬上／謹上」。" },
-    { id: "c-32", unit: "base", difficulty: 1, kind: "short", concept: "字音辨析：相似偏旁", errorTag: "形音義", tagLabel: "基礎・字音",
+    { id: "c-32", unit: "base", difficulty: 1, kind: "short", concept: "多音字辨析", errorTag: "形音義", tagLabel: "基礎・字音",
       prompt: "下列各組「 」中的字，哪一組讀音完全相同？",
       options: ["「模」型 ／ 「模」樣", "「行」列 ／ 旅「行」", "「載」重 ／ 記「載」", "「角」色 ／ 主「角」"], answer: 3,
       clue: "「模」型 ㄇㄛˊ／「模」樣 ㄇㄨˊ；「行」列 ㄏㄤˊ／旅「行」 ㄒㄧㄥˊ；「載」重 ㄗㄞˋ／記「載」 ㄗㄞˇ；「角色」「主角」皆讀作 ㄐㄩㄝˊ。" },
-    { id: "c-33", unit: "9a", difficulty: 2, kind: "short", concept: "論說文舉例效力", errorTag: "國文誤讀", tagLabel: "九上・論證",
+    { id: "c-33", unit: "9a", difficulty: 2, kind: "short", concept: "論說文舉例效力", errorTag: "語文理解", tagLabel: "九上・論證",
       prompt: "某篇倡議「養成每晚整理錯題習慣」的短文，若想增強論點說服力，補入下列哪一項證據最直接有效？",
       options: ["書局最近推出十款彩色便利貼。", "某校追蹤兩百名學生一學期，有整理錯題者第二次段考平均進步較顯著。", "作者的弟弟非常討厭寫數學作業。", "古代科舉考生都用毛筆寫字。"], answer: 1,
       clue: "具規模且前後對照的實際追蹤數據（「追蹤兩百名學生一學期…」），最能直接支持因果與成效主張。" },
-    { id: "c-34", unit: "base", difficulty: 2, kind: "short", concept: "新詩意象解讀", errorTag: "國文誤讀", tagLabel: "基礎・現代詩",
+    { id: "c-34", unit: "base", difficulty: 2, kind: "short", concept: "新詩意象解讀", errorTag: "語文理解", tagLabel: "基礎・現代詩",
       prompt: "「每一道劃錯的紅線／都是地圖上／重新校正的北極星。」這首短詩最想傳達什麼？",
       options: ["老師改考卷喜歡用很多紅筆", "買錯地圖就再也回不了家", "北極星在白天最容易看見", "訂正錯誤能成為指引前進的方向"], answer: 3,
       clue: "將「劃錯的紅線（錯誤訂正）」比喻為「北極星（指引）」，表達修正錯誤的正向意義。" },
@@ -6068,7 +6075,7 @@ window.BANK_EXP_CH_EN = {
       prompt: "元曲（散曲）相較於唐詩、宋詞，在語言與寫作自由度上最明顯的特色是什麼？",
       options: ["每句嚴格限制只能寫五個字", "完全禁止描寫庶民生活或幽默口吻", "必須使用甲骨文與古篆體書寫", "可加入襯字，口語活潑且貼近日常情感"], answer: 3,
       clue: "元曲最大特色是可靈活加「襯字」、語言口語生動、題材貼近市民生活。" },
-    { id: "c-38", unit: "9b", difficulty: 3, kind: "short", concept: "小說視角辨析（九下）", errorTag: "國文誤讀", tagLabel: "九下・小說",
+    { id: "c-38", unit: "9b", difficulty: 3, kind: "short", concept: "小說視角辨析（九下）", errorTag: "語文理解", tagLabel: "九下・小說",
       prompt: "一篇小說寫道：「我隔著窗看他緊握信封，猜想他大概正在猶豫要不要寄出。」這屬於哪一種敘事視角？",
       options: ["全知視角", "第一人稱限制視角", "第二人稱書信體", "客觀攝影機視角"], answer: 1,
       clue: "由「我」敘述，且只能「猜想」他人的內心想法（不知全貌），屬第一人稱限制視角。" },
@@ -6076,7 +6083,7 @@ window.BANK_EXP_CH_EN = {
       prompt: "下列各句「 」中的字，哪一項原本是名詞，在句中轉品作「動詞」使用？",
       options: ["今天天氣非常「晴朗」。", "我們把這張紙「貼」在牆上。", "春風又「綠」江南岸，明月何時照我還。", "他買了一雙新的運動「鞋」。"], answer: 2,
       clue: "「綠」原是顏色形容詞（王安石名句轉品作動詞「吹綠」）。" },
-    { id: "c-40", unit: "base", difficulty: 2, kind: "short", concept: "邏輯推論：必要與充分", errorTag: "國文誤讀", tagLabel: "進階・邏輯",
+    { id: "c-40", unit: "base", difficulty: 2, kind: "short", concept: "邏輯推論：必要與充分", errorTag: "語文理解", tagLabel: "進階・邏輯",
       prompt: "校規公告：「凡未穿運動服者，不得進入操場進行球類檢定。」根據這句話，下列哪一項推論「必然正確」？",
       options: ["若小華正在操場進行球類檢定，代表她穿了運動服。", "只要穿了運動服，就一定會通過球類檢定。", "沒有進入操場的人，一定是沒穿運動服。", "穿了運動服的人，必須整天待在操場。"], answer: 0,
       clue: "原命題「沒穿運動服 → 不能進去檢定」，其逆否命題等價於「進去檢定 → 有穿運動服」。" },
@@ -6084,7 +6091,7 @@ window.BANK_EXP_CH_EN = {
       prompt: "《愛蓮說》以「出淤泥而不染」讚美蓮花，這裡的「淤泥」最貼近象徵什麼？",
       options: ["夏季雨水充足的池塘", "混濁世俗的不良環境", "農夫辛勤耕種的土壤", "潔淨清澈的山間泉水"], answer: 1,
       clue: "蓮花在混濁環境中依然保持潔淨，象徵君子身處亂世或世俗卻不隨波逐流。" },
-    { id: "c-42", unit: "base", difficulty: 2, kind: "short", concept: "句子重組與脈絡", errorTag: "國文誤讀", tagLabel: "進階・脈絡",
+    { id: "c-42", unit: "base", difficulty: 2, kind: "short", concept: "句子重組與脈絡", errorTag: "語文理解", tagLabel: "進階・脈絡",
       prompt: "下列四句如何排列最能連貫成一段合理的短文？\n(甲) 最後終於發現是某一步正負號搬移錯誤。\n(乙) 他沒有急著翻解答，而是先遮住答案重看列式。\n(丙) 這次段考數學失分比預期多，讓阿宇很沮喪。\n(丁) 找到病根後，他在錯題本寫下一條給自己的提醒。",
       options: ["(甲)(丁)(丙)(乙)", "(乙)(丙)(甲)(丁)", "(丙)(甲)(乙)(丁)", "(丙)(乙)(甲)(丁)"], answer: 3,
       clue: "起因(丙沮喪) → 行動(乙重看列式) → 發現(甲正負號錯) → 收束(丁寫提醒)。" }
@@ -6240,7 +6247,7 @@ window.BANK_EXP_CH_EN = {
 </script>
   <script>/* =========================================================
    彰化星燈遠征隊 — 數學 (+24)、社會 (+28)、自然 (+28) 擴充題庫
-   對齊國中部：數學康軒｜社會南億｜自然南一｜116 會考
+   對齊國中部：數學康軒｜社會南一｜自然南一｜116 會考
    含 SVG 圖表題、閱讀題組、多步驟應用題與實驗判讀題
    ========================================================= */
 
@@ -6443,11 +6450,11 @@ window.BANK_EXP_MA_SO_SC = {
     { id: "s-24", unit: "base", difficulty: 1, kind: "short", concept: "臺灣原住民族文化", errorTag: "歷史證據", tagLabel: "基礎・歷史",
       prompt: "臺灣史前文化中，已經進入「金屬器時代」，會使用鐵器並與海外進行玻璃珠、瑪瑙交易的是哪一個文化？",
       options: ["長濱文化", "圓山文化", "十三行文化", "卑南文化"], answer: 2,
-      clue: "十三行文化位於新北八里淡水河口，以煉鐵作坊及海外貿易玻璃珠聞名，屬金屬器時代。" },
+      clue: "十三行文化位於新北市八里淡水河口，以煉鐵作坊及海外貿易玻璃珠聞名，屬金屬器時代。" },
     { id: "s-25", unit: "base", difficulty: 1, kind: "short", concept: "經緯度與時區", errorTag: "地理判讀", tagLabel: "基礎・地理",
       prompt: "臺灣位於東經 120° 附近（UTC+8），英國倫敦接近本初經線 0°（UTC+0）。若臺灣現在是中午 12:00，倫敦（非夏令時間）是幾點？",
       options: ["晚上 20:00", "凌晨 02:00", "下午 16:00", "凌晨 04:00"], answer: 3,
-      clue: "時差 8 小時，倫敦在西方時間較晚：12 − 8 = 清晨 04:00。" },
+      clue: "非夏令時間，倫敦時刻比臺灣慢 8 小時：12 − 8 = 清晨 04:00。" },
     { id: "s-26", unit: "9a", difficulty: 2, kind: "short", concept: "地理大發現與物種交換", errorTag: "歷史因果", tagLabel: "九上・世界史",
       prompt: "15 世紀末哥倫布航抵美洲後，展開「哥倫布大交換」。下列哪一項農作物是從「美洲」傳入亞洲與歐洲，進而改善許多地區糧食供給？",
       options: ["水稻與小麥", "甘蔗與咖啡", "玉米與馬鈴薯（番薯）", "茶葉與胡椒"], answer: 2,
@@ -6522,12 +6529,12 @@ window.BANK_EXP_MA_SO_SC = {
   science: [
     // Group 1: Heating Curve (2 items) [B, D]
     { id: "n-15", unit: "base", difficulty: 2, kind: "reading", groupId: "sc-heating", groupIndex: 1, groupTotal: 2,
-      concept: "狀態變化與吸熱潛熱", errorTag: "自然機制", tagLabel: "實驗圖組 1/2", svgKey: "heating-curve",
+      concept: "狀態變化與吸熱潛熱", errorTag: "科學探究", tagLabel: "實驗圖組 1/2", svgKey: "heating-curve",
       prompt: "如圖是某純固體穩定加熱的溫度—時間關係圖。請問在「乙」段（20°C 平緩區）中，物質正在進行什麼變化？",
       options: ["正在進行劇烈沸騰變成氣體", "持續吸熱熔化，處於固液共存狀態", "停止加熱且正在冷卻", "已經完全變成氣體並持續升溫"], answer: 1,
       clue: "純物質加熱曲線的第一段平緩區是熔點（20°C），物質持續吸熱但溫度不變，屬固液共存的熔化過程。" },
     { id: "n-16", unit: "base", difficulty: 2, kind: "reading", groupId: "sc-heating", groupIndex: 2, groupTotal: 2,
-      concept: "沸點判斷與狀態", errorTag: "自然機制", tagLabel: "實驗圖組 2/2", svgKey: "heating-curve",
+      concept: "沸點判斷與狀態", errorTag: "科學探究", tagLabel: "實驗圖組 2/2", svgKey: "heating-curve",
       prompt: "承上圖，請問這一種純物質的「沸點」是多少°C？且在「丙」段時屬於什麼狀態？",
       options: ["20°C；固態", "20°C；液氣共存", "80°C；氣態", "80°C；液態"], answer: 3,
       clue: "第二段平緩區「丁」位於 80°C（沸點）；在熔點 20°C 與沸點 80°C 之間的「丙」段純屬液態。" },
@@ -6546,12 +6553,12 @@ window.BANK_EXP_MA_SO_SC = {
 
     // Group 3: Food Web (2 items) [D, C]
     { id: "n-19", unit: "base", difficulty: 1, kind: "reading", groupId: "sc-foodweb", groupIndex: 1, groupTotal: 2,
-      concept: "食物網角色與能量流向", errorTag: "自然機制", tagLabel: "生態圖組 1/2", svgKey: "food-web",
+      concept: "食物網角色與能量流向", errorTag: "科學探究", tagLabel: "生態圖組 1/2", svgKey: "food-web",
       prompt: "觀察草原食物網圖，若能量從低階傳遞到高階（每往上一層只約保留 10% 能量），下列哪一類生物在生態系中所擁有的「總能量」通常最多？",
       options: ["老鷹", "青蛙與鼠", "蝗蟲", "草（生產者）"], answer: 3,
       clue: "能量金字塔底層是生產者（草），藉由光合作用固定太陽能，總能量最多；越往高階越少。" },
     { id: "n-20", unit: "base", difficulty: 2, kind: "reading", groupId: "sc-foodweb", groupIndex: 2, groupTotal: 2,
-      concept: "競爭與捕食關係", errorTag: "自然機制", tagLabel: "生態圖組 2/2", svgKey: "food-web",
+      concept: "競爭與捕食關係", errorTag: "科學探究", tagLabel: "生態圖組 2/2", svgKey: "food-web",
       prompt: "在圖中，如果青蛙會捕食蝗蟲，同時青蛙與蝗蟲又都可能受到更高階或資源影響，這兩種生物同時吃同一種獵物時稱為「競爭」。若老鷹突然大量繁殖，短期內「草」的數量最可能如何變化？",
       options: ["立刻全部枯死", "完全不受任何影響", "草會開始捕食老鷹", "初級消費者變少，草可能暫時增加"], answer: 3,
       clue: "老鷹增加 → 鼠／青蛙等被捕食減少 → 植物啃食壓力減輕，短期草可能增加（動態消長）。" },
@@ -6625,15 +6632,15 @@ window.BANK_EXP_MA_SO_SC = {
       prompt: "一把翹翹板支點在正中央，左邊距離支點 2 公尺處坐著一位 30 kg 的小孩。若右邊大人重 60 kg，必須坐在距離支點幾公尺處才能水平平衡？",
       options: ["4 公尺", "2 公尺", "1 公尺", "0.5 公尺"], answer: 2,
       clue: "力矩平衡：30 × 2 = 60 × d → d = 1 公尺。" },
-    { id: "n-35", unit: "9a", difficulty: 1, kind: "short", concept: "地球自轉與晝夜", errorTag: "自然機制", tagLabel: "九上・地科",
+    { id: "n-35", unit: "9a", difficulty: 1, kind: "short", concept: "地球自轉與晝夜", errorTag: "科學探究", tagLabel: "九上・地科",
       prompt: "在臺灣清晨看見太陽從東方升起、傍晚從西方落下，這主要是因為地球進行什麼運動？",
       options: ["地球由西向東自轉", "太陽繞著地球公轉", "地球由東向西自轉", "月球遮蔽太陽"], answer: 0,
       clue: "地球由西向東自轉，使地面觀察者感到天體呈現東升西落。" },
-    { id: "n-36", unit: "9a", difficulty: 3, kind: "short", concept: "潮汐與滿潮週期", errorTag: "自然機制", tagLabel: "九上・地科",
+    { id: "n-36", unit: "9a", difficulty: 3, kind: "short", concept: "潮汐與滿潮週期", errorTag: "科學探究", tagLabel: "九上・地科",
       prompt: "芳苑漁民觀察到某天早上 6:00 剛好是滿潮。平均而言，當天「下一次滿潮」大約會出現在什麼時間？",
       options: ["早上 10:00 左右", "中午 12:00 整", "下午 6:25 左右", "隔天早上 12:00"], answer: 2,
       clue: "地球自轉一週加上月球公轉前進，半日潮相鄰兩次滿潮間隔約 12 小時 25 分鐘 → 約下午 6:25。" },
-    { id: "n-37", unit: "9a", difficulty: 3, kind: "short", concept: "大氣層分層與臭氧", errorTag: "自然機制", tagLabel: "九上・地科",
+    { id: "n-37", unit: "9a", difficulty: 3, kind: "short", concept: "大氣層分層與臭氧", errorTag: "科學探究", tagLabel: "九上・地科",
       prompt: "大氣中能吸收太陽有害紫外線、保護地表生物免於過度輻射的「臭氧層」，主要分布在下列哪一層？",
       options: ["對流層", "中氣層", "增溫層", "平流層"], answer: 3,
       clue: "臭氧集中在距地面約 20–30 km 的「平流層」中，天氣現象則發生於「對流層」。" },
@@ -6641,7 +6648,7 @@ window.BANK_EXP_MA_SO_SC = {
       prompt: "遠視或老花眼患者閱讀書本小字模糊，是因為光線聚焦在視網膜「後方」。應配戴哪一種鏡片來輔助矯正？",
       options: ["平面鏡", "凹面鏡", "凹透鏡", "凸透鏡"], answer: 3,
       clue: "光線太晚會聚（在視網膜後），需用能「會聚光線」的凸透鏡提前聚焦；近視則用凹透鏡。" },
-    { id: "n-39", unit: "9a", difficulty: 2, kind: "short", concept: "地震規模與震度", errorTag: "自然機制", tagLabel: "九上・地科",
+    { id: "n-39", unit: "9a", difficulty: 2, kind: "short", concept: "地震規模與震度", errorTag: "科學探究", tagLabel: "九上・地科",
       prompt: "同一次地震發生時，臺中市與高雄市測得的「地震規模」與「震度」有什麼差別？",
       options: ["規模不同，震度相同", "規模相同（僅一數值），震度依距離與地質而異", "兩地規模與震度必定完全一樣", "離震央越遠震度越大"], answer: 1,
       clue: "規模代表釋放的總能量，同一次地震全臺只有一個值；震度代表當地搖晃程度，各地不同。" },
@@ -6959,7 +6966,7 @@ window.BANK_MOCK_3YR = {
       prompt: "There isn't ____ milk left in the fridge. Can you buy some on your way home?",
       options: ["many", "much", "a few", "several"],
       answer: 1,
-      clue: "milk 為不可數名詞，否定句中表示「很多」須使用 much。"
+      clue: "milk 是不可數名詞，isn't much 表示數量不多。"
     },
     // 國八 (6)
     {
@@ -7232,7 +7239,7 @@ window.BANK_MOCK_3YR = {
     {
       id: "sm-02", unit: "base", grade: 7, isMock: true, difficulty: 1, kind: "short",
       concept: "七年級歷史・史前文化", errorTag: "時代錯置", tagLabel: "模擬考・國七歷史",
-      prompt: "臺北盆地的「十三行遺址」出土了許多鐵渣與煉鐵爐遺跡，代表它屬於臺灣哪一個史前時代？",
+      prompt: "新北市八里的「十三行遺址」出土了許多鐵渣與煉鐵爐遺跡，代表它屬於臺灣哪一個史前時代？",
       options: ["舊石器時代", "新石器時代早期", "金屬器時代", "清領時期"],
       answer: 2,
       clue: "十三行文化（約距今 1800～500 年）已知煉鐵，是臺灣北部最具代表性的金屬器時代遺址。"
@@ -8245,13 +8252,26 @@ function sequence(canvas,{k,hero,mode='both',preview=false,fury=false,dmg='',hpR
    const y=432-((t*590+i*61)%387),x=712+Math.cos(i*71+t*3)*(103+i%9*9);
    line([[x,y],[x+3,y-12-i%8*4]],i%4?col:'#fff1be',1+i%4)
   }
-  if(fury){c.save();c.filter="contrast(1.35) saturate(1.8)";actor(idle,712,410,290+rise*49,0,1);c.restore();for(let j=0;j<12;j++){const x=706+Math.sin(j*51)*173;line([[x,430],[x+28,310-rise*126],[x-14,270-rise*201]],j%2?"#ff4519":"#ffe650",3+rise*3,14)}}else actor(base,712,410-rise*14,size,0,1-v);if(!fury)actor(idle,712,410-rise*14,size,0,v);
+
+  if(fury){
+    for(let j=0;j<12;j++){
+      const x=706+Math.sin(j*51)*173;
+      line([[x,430],[x+28,310-rise*126],[x-14,270-rise*201]],j%2?"#ff4519":"#ffe650",3+rise*3,14)
+    }
+  }
+  burst(712,256,(t-.5)*2,272);
+  if(fury){
+    c.save();c.filter='contrast(1.12) saturate(1.35)';c.shadowBlur=12;c.shadowColor='#fe4613';
+    actor(idle,712,412,287+rise*38,0,1);c.restore()
+  }else{
+    actor(base,712,410-rise*14,size,0,1-v);actor(idle,712,410-rise*14,size,0,v)
+  }
   const flash=Math.max(0,1-Math.abs(t-.5)*6);
   if(flash){c.save();c.globalAlpha=flash;light(712,258,280);line([[712,68],[712,427]],'#fffce4',flash*105,38);c.restore()}
-  burst(712,256,(t-.5)*2,272);
+
   const hp=preview?1-.5*clip(t*2.1):hpRatio;
   c.fillStyle='#08172a';c.fillRect(304,432,352,33);c.fillStyle=col;c.fillRect(310,438,340*hp,21);
-  label('HP  '+Math.round(hp*100)+'%',480,457,22)
+  label('HP  '+Math.round(hp*100)+'%',480,459,28)
  }
  function attackScene(t){
   const wind=clip(t/.39),travel=clip((t-.27)/.33),kick=clip((t-.60)/.4),back=clip((t-.79)/.21),power=Math.sin(t*pi);
@@ -10889,7 +10909,23 @@ I have a ticket and a hat, but forgot my water. What's missing?|Water|A hat
   if(q.groupId)q.tagLabel='題組 '+q.groupIndex+'/'+q.groupTotal
  }
  window.restoreOrders=ab=>{
-  if(!ab||ab.orderVersion===10)return;
+ if(!ab)return;
+ if(Number(ab.orderVersion)>=10){
+   for(const ans of ab.answers||[]){
+    const q=library.byId.get(ans?.qId);
+    if(!q||ans.isTimeout)continue;
+    if(ab.orderVersion===10&&q.fromV9&&ans.isCorrect!==(ans.chosen===q.answer)){
+     const old=q.fromV9[ans.chosen];
+     if((old===q.answer)===ans.isCorrect){
+      ans.chosen=old;
+      if(ans.order)ans.order=ans.order.map(v=>q.fromV9[v]);
+      if(ans.order)ab.optionOrders[ans.qId]=ans.order.slice()
+     }
+    }
+    ans.correct=q.answer;
+   }
+   ab.orderVersion=14;return
+ }
   ab.optionOrders??={};
   const fix=(arr,map)=>{
    if(!Array.isArray(arr))return arr;
@@ -11178,22 +11214,22 @@ for(const q of list)for(const t of [q.miniCheck,q.retest]){
 
 </script><script>(()=>{
 const L=window.library, D=window.GAME_DATA;
-const editions=Object.fromEntries(D.towns.map(t=>[t.subject,t.subject==='social'?'版本待核（原標南億）':t.publisher]));
+const editions=Object.fromEntries(D.towns.map(t=>[t.subject,t.publisher]));
 const byId=new Map(), clean=x=>typeof x==='string'&&x.trim().length>0&&x.length<=100&&!/[<>]/.test(x);
 function validSource(r){
  const v=r?.source;
- return !!(v&&['自編','課本單元','歷屆會考改編'].includes(v.type)&&v.subject===r.s&&v.book===r.b&&clean(v.edition)&&clean(v.unit)&&clean(v.concept)&&
+ return !!(v&&![v.edition,v.unit,v.concept,v.reference].some(u=>/待核|國文[誤]讀|英文[判]讀|自然[機]制|南[億]/.test(u))&&['自編','課本單元','歷屆會考改編'].includes(v.type)&&v.subject===r.s&&v.book===r.b&&clean(v.edition)&&clean(v.unit)&&clean(v.concept)&&
  (v.type==='自編'||clean(v.reference)))
 }
 function label(q){
- const v=q?.source;if(!v)return '舊題來源待核對';
- return [v.type,L.names[v.subject]+'・'+v.edition,v.unit,'觀念 '+v.concept,v.reference].filter(Boolean).join(' ｜ ')
+ const v=q?.source;if(!v)return '自編・冊次未定';
+ return [(v.book?v.type:v.type+'・冊次未定'),L.names[v.subject]+'・'+v.edition,v.unit,'觀念 '+v.concept,v.reference].filter(Boolean).join(' ｜ ')
 }
 function attach(q,s,v){
  const b=q.book||(q.unit==='9a'?5:q.unit==='9b'?6:0);
- const period=b?L.book[b]:({7:'七年級',8:'八年級',9:'九年級'}[q.grade]||'跨年級')+'（冊次待核）';
+ const period=b?L.book[b]:'自編・冊次未定';
  const concept=q.concept||q.errorTag||'綜合應用';
- q.source=v||{type:'自編',subject:s,edition:editions[s],book:b,unit:period+'・'+(q.errorTag||concept),concept,reference:q.ai?'既有匯入練習，原始出處待核':'專案練習題，原始出處待核'};
+ q.source=v||{type:'自編',subject:s,edition:editions[s],book:b,unit:period+'・'+(q.errorTag||concept),concept,reference:''};
  q.schoolSubject=s;byId.set(q.id,q);
  for(const k of ['miniCheck','retest'])if(q[k])q[k].source={...q.source,concept:q.source.concept+(k==='miniCheck'?'・小測':'・變式')};
 }
@@ -11202,9 +11238,9 @@ for(const [s,bank] of Object.entries(D.questions))for(const q of bank.core.conca
  const r=approved.get(q.id);attach(q,s,validSource(r)?r.source:null)
 }
 for(const r of L.saved)if(!validSource(r)&&byId.has(r.id))r.source=byId.get(r.id).source;
-for(const r of window.WRITING)r.source={type:'自編',subject:'math',edition:editions.math,book:r.b,unit:L.book[r.b]+'・非選練筆',concept:'列式與推理',reference:'專案練習題，原始出處待核'};
+for(const r of window.WRITING)r.source={type:'自編',subject:'math',edition:editions.math,book:r.b,unit:L.book[r.b]+'・非選練筆',concept:'列式與推理',reference:''};
 const oldValid=L.valid,add=L.add;
-L.valid=r=>oldValid(r)&&validSource(r);
+L.valid=r=>oldValid(r)&&validSource(r)&&r.source.edition===editions[r.s]&&Number.isInteger(r.b)&&r.b>=1&&r.b<=6&&(!/^[七八九][上下]/.test(r.source.unit)||r.source.unit.startsWith(L.book[r.b]));
 L.add=r=>{
  if(!L.valid(r)||!/^ai-[a-z0-9-]{6,60}$/.test(r.id)||byId.has(r.id)||!add(r))return false;
  attach(D.questions[r.s].alt.at(-1),r.s,r.source);return true
@@ -11233,7 +11269,20 @@ for(const [i,[s,b,unit,t,p,a,e,m,ma,r,ra]] of rows.entries()){
  if(!validSource({s,b,source})||byId.has(id)||L.known.has(L.norm(p)))throw Error(id);
  attach(q,s,source);L.known.add(L.norm(p));D.questions[s].alt.push(q)
 }
+// Stable IDs keep this curriculum overlay independent of the display order.
+const catalog14={"e-01":[2,"現在簡單式","現在式與第三人稱單數",1,"eat 適用於複數主詞或 I、you；eating 不能單獨作本句的謂語，to eat 也沒有時態。",""],"e-02":[2,"一般動詞問句","一般動詞疑問句 Do / Does",1,"your friends 是複數，不能用單數助動詞 Does，have 是一般動詞，不能改用 Are 發問。",""],"e-03":[3,"因果連接詞","連接詞因果關係",1,"because 後面接原因，空格後寫的是結果。把兩者顛倒就會誤用 because。",""],"e-04":[5,"關係子句","關係子句 who / which",2,"",""],"e-05":[0,"公告閱讀","公告時間判讀",1,"",""],"e-06":[0,"公告閱讀","公告細節查證",1,"",""],"e-07":[0,"條件句","條件句與替代方案",2,"",""],"e-08":[0,"觀點與事實","辨別事實與意見",2,"",""],"e-09":[0,"聽力理解","聽力位置與時態轉折",1,"",""],"e-10":[0,"聽力理解","聽力時間與關鍵字 next",1,"",""],"e-11":[2,"現在簡單式","現在式與第三人稱單數",1,"",""],"e-12":[2,"一般動詞問句","一般動詞疑問句 Do / Does",1,"",""],"e-13":[3,"因果連接詞","連接詞因果關係",1,"",""],"e-14":[5,"關係子句","關係子句 who / which",1,"",""],"e-15":[5,"關係子句","關係子句 who / which",1,"",""],"e-16":[0,"觀點與事實","辨別事實與意見",2,"",""],"e-17":[5,"附加問句","附加問句",1,"",""],"e-18":[6,"程度句型","too...to 句型",1,"",""],"e-19":[0,"聽力理解","聽力時間與關鍵字 next",1,"",""],"e-20":[0,"條件句","條件句與替代方案",2,"",""],"e-21":[0,"活動海報","海報與時刻表綜合判讀",2,"",""],"e-22":[0,"活動海報","推論條件與限制",3,"",""],"e-23":[0,"活動海報","主旨與對象判斷",2,"",""],"e-24":[0,"書信閱讀","長篇書信事件排序",3,"",""],"e-25":[0,"書信閱讀","時間推論",3,"",""],"e-26":[0,"書信閱讀","代名詞指涉與態度",3,"",""],"e-27":[0,"聽力理解","聽力數字與價格",1,"",""],"e-28":[0,"聽力理解","聽力否定與天氣",1,"",""],"e-29":[0,"聽力理解","聽力地點與方位",1,"",""],"e-30":[0,"聽力理解","聽力偏好與轉折",2,"",""],"e-31":[0,"聽力理解","聽力計畫變更",2,"",""],"e-32":[0,"聽力理解","聽力建議與回應",2,"",""],"e-33":[4,"比較級與最高級","比較級與最高級",1,"",""],"e-34":[1,"現在進行式","現在進行式與 Listen 提示",1,"",""],"e-35":[5,"現在完成式","現在完成式 since / for",1,"",""],"e-36":[5,"被動語態","被動語態",1,"",""],"e-37":[4,"連綴動詞","連綴動詞後接形容詞",1,"",""],"e-38":[2,"時間介系詞","介系詞時間搭配",1,"",""],"e-39":[5,"間接問句","名詞子句與間接問句",2,"",""],"e-40":[1,"祈使句","祈使句與對等連接",1,"",""],"e-41":[5,"關係子句","關係代名詞省略與進階",2,"",""],"e-42":[0,"代名詞","代名詞單複數一致性",2,"",""],"em-01":[2,"現在簡單式","動詞三單與疑問",1,"",""],"em-02":[2,"時間介系詞","時間介系詞",1,"",""],"em-03":[2,"代名詞","所有格代名詞",1,"",""],"em-04":[0,"聽力理解","英聽價格計算",2,"",""],"em-05":[1,"現在進行式","現在進行式",1,"Be quiet 是當下的提醒。用一般現在式描述習慣，無法突顯這一刻正在發生的動作。",""],"em-06":[2,"數量詞","不可數名詞與 much",1,"many、several、a few 後接可數複數，milk 在這裡指液體，不能直接用這三個數量詞。",""],"em-07":[4,"比較級","比較級與最高級",1,"",""],"em-08":[3,"過去進行式","過去進行式",1,"",""],"em-09":[4,"感官動詞","感官動詞用法",1,"",""],"em-10":[0,"聽力理解","英聽交通方式",1,"",""],"em-11":[0,"公告閱讀","公告資訊判讀",1,"",""],"em-12":[0,"公告閱讀","閱讀推論",3,"",""],"em-13":[5,"現在完成式","現在完成式",1,"",""],"em-14":[5,"被動語態","被動語態",1,"",""],"em-15":[5,"關係子句","關係代名詞",1,"",""],"em-16":[0,"聽力理解","英聽條件推論",3,"",""],"em-17":[5,"間接問句","間接問句",1,"",""],"em-18":[0,"讓步子句","連詞對比",1,"",""],"plus-0":[1,"名詞、代名詞與基本句型","人稱與 be",1,"be 動詞要配合主詞的人稱和單複數，不能只看最靠近空格的名詞。",""],"plus-1":[1,"名詞、代名詞與基本句型","人稱與 be",1,"be 動詞要配合主詞的人稱和單複數，不能只看最靠近空格的名詞。",""],"plus-2":[1,"名詞、代名詞與基本句型","人稱與 be",1,"be 動詞要配合主詞的人稱和單複數，不能只看最靠近空格的名詞。",""],"plus-3":[1,"名詞、代名詞與基本句型","一般問句",1,"be 動詞要配合主詞的人稱和單複數，不能只看最靠近空格的名詞。",""],"plus-4":[1,"名詞、代名詞與基本句型","人稱代名詞",1,"主格用來當主詞，所有格修飾名詞，單複數也要和所指的人或物一致。",""],"plus-5":[1,"名詞、代名詞與基本句型","所有格",1,"主格用來當主詞，所有格修飾名詞，單複數也要和所指的人或物一致。",""],"plus-6":[1,"名詞、代名詞與基本句型","指示代名詞",1,"主格用來當主詞，所有格修飾名詞，單複數也要和所指的人或物一致。",""],"plus-7":[1,"名詞、代名詞與基本句型","冠詞",1,"",""],"plus-8":[1,"名詞、代名詞與基本句型","複數名詞",1,"",""],"plus-9":[1,"位置介系詞","位置介系詞",1,"",""],"plus-10":[1,"疑問詞與問答","疑問詞",1,"",""],"plus-11":[1,"疑問詞與問答","疑問詞",1,"",""],"plus-12":[1,"疑問詞與問答","疑問詞",1,"",""],"plus-13":[1,"現在進行式","現在進行式",1,"is 已負責時態，swim 原形、swims 和 swam 都無法放在此處。重讀短母音後只有一個尾音 m，須雙寫再加 ing。",""],"plus-14":[1,"現在進行式","現在進行式",1,"進行式不可省略 be，也不能用動詞原形代替現在分詞。",""],"plus-15":[1,"祈使句","祈使句",1,"祈使句和 can 後用原形，多加第三人稱的 s 就變成另一種句型。",""],"plus-16":[1,"祈使句","祈使句",1,"祈使句和 can 後用原形，多加第三人稱的 s 就變成另一種句型。",""],"plus-17":[1,"情態助動詞","情態助動詞",1,"祈使句和 can 後用原形，多加第三人稱的 s 就變成另一種句型。",""],"plus-18":[1,"時間與日期","時間介系詞",1,"",""],"plus-19":[1,"時間與日期","星期與日期",1,"",""],"plus-20":[1,"生活會話","情境對話",1,"",""],"plus-21":[1,"生活閱讀","閱讀告示",1,"",""],"plus-22":[1,"生活閱讀","閱讀短訊",2,"",""],"plus-23":[1,"生活閱讀","數量判讀",2,"",""],"plus-24":[1,"聽力理解","聽力・位置",1,"",""],"plus-25":[1,"聽力理解","聽力・顏色",1,"",""],"plus-26":[1,"聽力理解","聽力・人物",1,"",""],"plus-27":[1,"聽力理解","聽力・時間",1,"",""],"plus-28":[1,"聽力理解","聽力・物品",1,"",""],"plus-29":[1,"聽力理解","聽力・數量",1,"",""],"plus-30":[2,"現在簡單式與頻率","現在簡單式",1,"只有肯定句的第三人稱單數動詞加 s。若已有 does，後面須還原。",""],"plus-31":[2,"現在簡單式與頻率","現在簡單式",1,"只有肯定句的第三人稱單數動詞加 s。若已有 does，後面須還原。",""],"plus-32":[2,"現在簡單式與頻率","現在簡單式",1,"只有肯定句的第三人稱單數動詞加 s。若已有 does，後面須還原。",""],"plus-33":[2,"現在簡單式與頻率","否定句",1,"只有肯定句的第三人稱單數動詞加 s。若已有 does，後面須還原。",""],"plus-34":[2,"現在簡單式與頻率","一般問句",1,"只有肯定句的第三人稱單數動詞加 s。若已有 does，後面須還原。",""],"plus-35":[2,"現在簡單式與頻率","一般問句",1,"只有肯定句的第三人稱單數動詞加 s。若已有 does，後面須還原。",""],"plus-36":[2,"現在簡單式與頻率","頻率副詞",1,"",""],"plus-37":[2,"現在簡單式與頻率","頻率副詞",1,"",""],"plus-38":[1,"人稱與所有代名詞","受格代名詞",1,"",""],"plus-39":[2,"人稱與所有代名詞","所有代名詞",1,"",""],"plus-40":[2,"數量與量詞","數量問句",1,"many 搭可數複數，much 搭不可數名詞。用容器計數時要看容器的單複數。",""],"plus-41":[2,"數量與量詞","數量問句",1,"many 搭可數複數，much 搭不可數名詞。用容器計數時要看容器的單複數。",""],"plus-42":[2,"數量與量詞","量詞",1,"many 搭可數複數，much 搭不可數名詞。用容器計數時要看容器的單複數。",""],"plus-43":[1,"存在句","存在句",1,"存在句看後面名詞的數，選錯單複數就無法和 be 動詞一致。",""],"plus-44":[1,"存在句","存在句",1,"存在句看後面名詞的數，選錯單複數就無法和 be 動詞一致。",""],"plus-45":[2,"時間與生活詞彙","情境詞彙",1,"",""],"plus-46":[2,"時間與生活詞彙","月份日期",1,"",""],"plus-47":[2,"時間與生活詞彙","時間介系詞",1,"",""],"plus-48":[2,"生活閱讀","價格運算",2,"",""],"plus-49":[2,"生活閱讀","方向判讀",2,"",""],"plus-50":[2,"生活閱讀","時刻判讀",2,"",""],"plus-51":[2,"生活閱讀","行程判讀",2,"",""],"plus-52":[2,"生活閱讀","代詞指涉",2,"",""],"plus-53":[2,"生活閱讀","對話應用",1,"",""],"plus-54":[2,"聽力理解","聽力・支付",2,"",""],"plus-55":[2,"聽力理解","聽力・星期",1,"",""],"plus-56":[2,"聽力理解","聽力・交通",1,"",""],"plus-57":[2,"聽力理解","聽力・喜好",1,"",""],"plus-58":[2,"聽力理解","聽力・方向",1,"",""],"plus-59":[2,"聽力理解","聽力・頻率",2,"",""],"plus-60":[3,"過去簡單式","過去式",1,"過去時間不能直接用現在式。已有 did 或 did not 時，再用過去式會重複標記。",""],"plus-61":[3,"過去簡單式","過去式",1,"過去時間不能直接用現在式。已有 did 或 did not 時，再用過去式會重複標記。",""],"plus-62":[3,"過去簡單式","過去式",1,"過去時間不能直接用現在式。已有 did 或 did not 時，再用過去式會重複標記。",""],"plus-63":[3,"過去簡單式","過去問句",1,"過去時間不能直接用現在式。已有 did 或 did not 時，再用過去式會重複標記。",""],"plus-64":[3,"過去簡單式","過去否定",1,"過去時間不能直接用現在式。已有 did 或 did not 時，再用過去式會重複標記。",""],"plus-65":[3,"過去進行式","過去進行式",1,"過去某時正在發生的事要用 was 或 were 加現在分詞，單用原形不表示進行。",""],"plus-66":[3,"過去進行式","過去進行式",1,"過去某時正在發生的事要用 was 或 were 加現在分詞，單用原形不表示進行。",""],"plus-67":[3,"時間與因果連接詞","時間連接詞",1,"",""],"plus-68":[3,"時間與因果連接詞","因果連接詞",1,"",""],"plus-69":[3,"時間與因果連接詞","因果連接詞",2,"",""],"plus-70":[3,"不定詞與動名詞","不定詞",1,"",""],"plus-71":[3,"不定詞與動名詞","動名詞",1,"",""],"plus-72":[3,"不定詞與動名詞","動名詞",1,"",""],"plus-73":[3,"不定詞與動名詞","動名詞",2,"",""],"plus-74":[3,"未來式","未來式",1,"will 直接接原形，be going 後要有 to 才能接動詞，兩種結構不可混用。",""],"plus-75":[3,"未來式","未來式",1,"will 直接接原形，be going 後要有 to 才能接動詞，兩種結構不可混用。",""],"plus-76":[3,"花費動詞","花費動詞",1,"",""],"plus-77":[3,"花費動詞","花費動詞",2,"",""],"plus-78":[3,"情境對話與閱讀","情境對話",1,"",""],"plus-79":[3,"情境對話與閱讀","天氣預報",2,"",""],"plus-80":[3,"情境對話與閱讀","訊息推論",2,"",""],"plus-81":[3,"情境對話與閱讀","事件排序",2,"",""],"plus-82":[3,"情境對話與閱讀","語意推論",2,"",""],"plus-83":[3,"情境對話與閱讀","閱讀告示",3,"",""],"plus-84":[3,"聽力理解","聽力・時間",2,"",""],"plus-85":[3,"聽力理解","聽力・地點",1,"",""],"plus-86":[3,"聽力理解","聽力・原因",2,"",""],"plus-87":[3,"聽力理解","聽力・先後",2,"",""],"plus-88":[3,"聽力理解","聽力・未來行程",2,"",""],"plus-89":[3,"聽力理解","聽力・行程異動",3,"",""],"plus-90":[4,"比較級與最高級","比較級",1,"兩者比較和整組排名的形式不同。as 和 as 之間只放原級，不能再加比較詞尾。",""],"plus-91":[4,"比較級與最高級","比較級",1,"兩者比較和整組排名的形式不同。as 和 as 之間只放原級，不能再加比較詞尾。",""],"plus-92":[4,"比較級與最高級","不規則比較",1,"兩者比較和整組排名的形式不同。as 和 as 之間只放原級，不能再加比較詞尾。",""],"plus-93":[4,"比較級與最高級","同等比較",1,"兩者比較和整組排名的形式不同。as 和 as 之間只放原級，不能再加比較詞尾。",""],"plus-94":[4,"比較級與最高級","最高級",1,"兩者比較和整組排名的形式不同。as 和 as 之間只放原級，不能再加比較詞尾。",""],"plus-95":[4,"比較級與最高級","比較判讀",2,"",""],"plus-96":[4,"形容詞與副詞","連綴動詞",1,"",""],"plus-97":[4,"形容詞與副詞","副詞",1,"",""],"plus-98":[0,"反身代名詞","反身代名詞",1,"",""],"plus-99":[0,"反身代名詞","反身代名詞",1,"",""],"plus-100":[4,"使役與感官動詞","使役動詞",1,"",""],"plus-101":[4,"使役與感官動詞","使役動詞",1,"",""],"plus-102":[4,"使役與感官動詞","感官動詞",1,"",""],"plus-103":[4,"不定代名詞","不定代名詞",2,"",""],"plus-104":[4,"不定代名詞","不定代名詞",2,"",""],"plus-105":[0,"授與動詞","授與動詞",1,"",""],"plus-106":[0,"連接詞與子句","條件句",1,"",""],"plus-107":[0,"連接詞與子句","轉折連接詞",1,"",""],"plus-108":[4,"生活閱讀","推論比較",2,"",""],"plus-109":[4,"生活閱讀","公告條件",3,"",""],"plus-110":[4,"生活閱讀","行程安排",2,"",""],"plus-111":[4,"生活閱讀","語境推論",2,"",""],"plus-112":[4,"生活閱讀","代詞指涉",2,"",""],"plus-113":[4,"生活閱讀","生活閱讀",2,"",""],"plus-114":[4,"聽力理解","聽力・比較",1,"",""],"plus-115":[4,"聽力理解","聽力・比較",2,"",""],"plus-116":[4,"聽力理解","聽力・請求",1,"",""],"plus-117":[4,"聽力理解","聽力・轉折",2,"",""],"plus-118":[4,"聽力理解","聽力・條件",2,"",""],"plus-119":[4,"聽力理解","聽力・選擇",3,"",""],"plus-120":[5,"現在完成式與過去式","現在完成式",1,"have 或 has 後面要用過去分詞，動詞原形不能表示已完成的經驗。",""],"plus-121":[5,"現在完成式與過去式","現在完成式",1,"have 或 has 後面要用過去分詞，動詞原形不能表示已完成的經驗。",""],"plus-122":[5,"現在完成式與過去式","現在完成式",1,"since 指起算點，for 指持續多久，兩者不能任意互換。",""],"plus-123":[5,"現在完成式與過去式","現在完成式",1,"since 指起算點，for 指持續多久，兩者不能任意互換。",""],"plus-124":[5,"現在完成式與過去式","時態辨識",2,"",""],"plus-125":[5,"被動語態","被動語態",1,"主詞承受動作，用主動式會顛倒施動者與受動者。",""],"plus-126":[5,"被動語態","被動語態",1,"主詞承受動作，用主動式會顛倒施動者與受動者。",""],"plus-127":[5,"被動語態","被動語態",2,"主詞承受動作，用主動式會顛倒施動者與受動者。",""],"plus-128":[5,"分詞形容詞","分詞形容詞",1,"形容感受用 -ed，描述引發感受的特質用 -ing，換錯詞尾就換了意思。",""],"plus-129":[5,"分詞形容詞","分詞形容詞",1,"形容感受用 -ed，描述引發感受的特質用 -ing，換錯詞尾就換了意思。",""],"plus-130":[5,"分詞形容詞","分詞形容詞",1,"形容感受用 -ed，描述引發感受的特質用 -ing，換錯詞尾就換了意思。",""],"plus-131":[5,"間接問句與名詞子句","間接問句",2,"把疑問句語序直接搬進間接問句，會讓助動詞錯放在主詞前面。",""],"plus-132":[5,"間接問句與名詞子句","間接問句",2,"把疑問句語序直接搬進間接問句，會讓助動詞錯放在主詞前面。",""],"plus-133":[5,"間接問句與名詞子句","名詞子句",2,"",""],"plus-134":[5,"關係子句","關係子句",1,"",""],"plus-135":[5,"關係子句","關係子句",1,"",""],"plus-136":[5,"關係子句","關係子句",2,"",""],"plus-137":[5,"關係子句","關係子句",2,"",""],"plus-138":[5,"閱讀理解","事實與意見",2,"",""],"plus-139":[5,"閱讀理解","科普閱讀",2,"",""],"plus-140":[5,"閱讀理解","媒體識讀",3,"",""],"plus-141":[5,"閱讀理解","活動閱讀",2,"",""],"plus-142":[5,"閱讀理解","語意推論",2,"",""],"plus-143":[5,"閱讀理解","文化閱讀",2,"",""],"plus-144":[5,"聽力理解","聽力・完成式",2,"",""],"plus-145":[5,"聽力理解","聽力・被動語態",2,"",""],"plus-146":[5,"聽力理解","聽力・態度",2,"",""],"plus-147":[5,"聽力理解","聽力・指涉",2,"",""],"plus-148":[5,"聽力理解","聽力・媒體識讀",2,"",""],"plus-149":[5,"聽力理解","聽力・推論",3,"",""],"plus-150":[5,"附加問句","附加問句",1,"附加問句的肯否定通常和前句相反，時態和助動詞則要配合前句。",""],"plus-151":[5,"附加問句","附加問句",1,"附加問句的肯否定通常和前句相反，時態和助動詞則要配合前句。",""],"plus-152":[5,"附加問句","附加問句",1,"附加問句的肯否定通常和前句相反，時態和助動詞則要配合前句。",""],"plus-153":[5,"附加問句","附加問句",2,"附加問句的肯否定通常和前句相反，時態和助動詞則要配合前句。",""],"plus-154":[5,"附加問句","附加問句",1,"附加問句的肯否定通常和前句相反，時態和助動詞則要配合前句。",""],"plus-155":[5,"附加問句","附加問句",2,"附加問句的肯否定通常和前句相反，時態和助動詞則要配合前句。",""],"plus-156":[6,"程度句型","程度句型",1,"",""],"plus-157":[6,"程度句型","程度句型",2,"",""],"plus-158":[6,"程度句型","程度句型",2,"",""],"plus-159":[6,"程度句型","程度句型",3,"",""],"plus-160":[6,"關係子句","關係副詞",1,"",""],"plus-161":[6,"關係子句","關係副詞",1,"",""],"plus-162":[6,"關係子句","關係副詞",1,"",""],"plus-163":[0,"關係子句","關係子句",2,"",""],"plus-164":[5,"時態與子句整合","時態整合",2,"",""],"plus-165":[5,"時態與子句整合","完成式被動",3,"",""],"plus-166":[5,"時態與子句整合","被動語態",2,"",""],"plus-167":[0,"時態與子句整合","時態整合",2,"",""],"plus-168":[5,"時態與子句整合","名詞子句",2,"",""],"plus-169":[6,"閱讀理解","防災閱讀",3,"",""],"plus-170":[6,"閱讀理解","產品閱讀",2,"",""],"plus-171":[6,"閱讀理解","文化閱讀",2,"",""],"plus-172":[6,"閱讀理解","語用推論",3,"",""],"plus-173":[6,"閱讀理解","回憶敘事",3,"",""],"plus-174":[6,"聽力理解","聽力・工作",1,"",""],"plus-175":[6,"聽力理解","聽力・時間",2,"",""],"plus-176":[6,"聽力理解","聽力・產品",2,"",""],"plus-177":[6,"聽力理解","聽力・關係子句",2,"",""],"plus-178":[6,"聽力理解","聽力・旅行",3,"",""],"plus-179":[6,"聽力理解","聽力・目的",3,"",""],"port-8":[0,"書信閱讀","閱讀因果",3,"",""],"port-9":[0,"活動閱讀","條件與期限",3,"",""],"port-10":[0,"觀點比較","觀點比較",3,"",""],"port-11":[0,"聽力理解","聽力・會合地點",2,"",""],"port-12":[0,"聽力理解","聽力・到達時間",2,"",""],"port-13":[0,"聽力理解","聽力・購物目的",2,"",""],"m-01":[1,"一元一次方程式","一元一次方程式",1,"只減去 5 會求出 3x，還要除以 3 才是 x。",""],"m-02":[5,"三角形的三心","三角形三心的辨認",1,"內心到三邊等距，無法保證離三個頂點一樣遠。",""],"m-03":[5,"三角形的三心","重心的比例性質",1,"中點才平分線段。重心從頂點起算占中線的三分之二。",""],"m-04":[2,"二元一次聯立方程式","聯立方程式票價題",2,"",""],"m-05":[2,"比與比例式","比例與百分率折扣",1,"八五折是付原價的 85%，只算 15% 得到的是省下的金額。",""],"m-06":[3,"平方根與畢氏定理","畢氏定理",1,"6 加 8 是兩股的總長，斜邊要用兩股平方和再開根號。",""],"m-07":[5,"三角形的三心","內心與面積公式",2,"",""],"m-08":[4,"一次函數","一次函數與座標",2,"",""],"m-09":[5,"圓形","圓心角與圓周角",1,"",""],"m-10":[2,"一元一次不等式","一元一次不等式",1,"只求等號成立的值還不夠，須確認不等號包含該端點。",""],"m-11":[5,"三角形的三心","重心的比例性質",1,"",""],"m-12":[2,"比與比例式","比例式求未知數",1,"",""],"m-13":[3,"平方根與畢氏定理","畢氏定理",1,"",""],"m-14":[2,"二元一次聯立方程式","聯立方程式票價題",2,"",""],"m-15":[6,"二次函數","二次函數最大值",1,"",""],"m-16":[6,"機率","機率與樣本空間",1,"",""],"m-17":[5,"圓形","圓心角與圓周角",1,"",""],"m-18":[5,"三角形的三心","三角形三心的辨認",1,"",""],"m-19":[5,"相似形","相似三角形邊長比",2,"",""],"m-20":[5,"相似形","相似形面積比",3,"",""],"m-21":[6,"二次函數","二次函數對稱軸與截距",2,"",""],"m-22":[6,"二次函數","二次函數與 x 軸交點距離",1,"",""],"m-23":[6,"統計","盒狀圖中位數與四分位距",2,"",""],"m-24":[6,"統計","盒狀圖全距比較",1,"",""],"m-25":[4,"平行與四邊形","平行線截線角度",1,"",""],"m-26":[5,"圓形","扇形面積",2,"",""],"m-27":[5,"圓形","扇形周長計算",2,"",""],"m-28":[2,"比與比例式","百分率與商業折扣",3,"",""],"m-29":[1,"一元一次方程式","速率與距離方程式",3,"",""],"m-30":[3,"一元二次方程式","一元二次方程式與合理性",3,"",""],"m-31":[4,"數列與級數","等差數列一般項",1,"",""],"m-32":[3,"平方根與畢氏定理","根式化簡與加減",2,"",""],"m-33":[3,"因式分解","因式分解與多項式加法",2,"",""],"m-34":[6,"機率","雙骰子機率",2,"",""],"m-35":[2,"二元一次聯立方程式","二元一次聯立方程式",3,"",""],"m-36":[2,"一元一次不等式","一元一次不等式應用",2,"",""],"m-37":[1,"整數與科學記號","科學記號乘法",1,"",""],"m-38":[6,"立體圖形","圓柱體積計算",1,"",""],"m-39":[5,"三角形的三心","直角三角形內切圓半徑",2,"",""],"m-40":[2,"統計","平均數與中位數差值",2,"",""],"m-41":[4,"一次函數","平行直線方程式",2,"",""],"m-42":[4,"三角形的基本性質","三角形外角定理",1,"",""],"mm-01":[1,"整數與科學記號","整數四則與絕對值",2,"",""],"mm-02":[1,"整數與科學記號","科學記號",2,"",""],"mm-03":[1,"一元一次方程式","一元一次應用",3,"",""],"mm-04":[2,"比與比例式","按比例分配",2,"",""],"mm-05":[2,"二元一次聯立方程式","二元一次聯立",2,"",""],"mm-06":[2,"直角坐標","坐標與對稱",2,"",""],"mm-07":[3,"平方根與畢氏定理","畢氏定理",3,"",""],"mm-08":[4,"數列與級數","等差數列",2,"",""],"mm-09":[3,"一元二次方程式","因式分解與方程",3,"",""],"mm-10":[4,"平行與四邊形","平行四邊形性質",2,"",""],"mm-11":[4,"一次函數","一次函數圖形",3,"",""],"mm-12":[4,"三角形的基本性質","三角形外角",3,"",""],"mm-13":[5,"相似形","相似三角形面積比",2,"",""],"mm-14":[5,"圓形","圓周角與圓心角",1,"",""],"mm-15":[5,"圓形","切線與畢氏定理",2,"",""],"mm-16":[5,"三角形的三心","重心性質",1,"",""],"mm-17":[6,"二次函數","二次函數極值",1,"",""],"mm-18":[6,"機率","機率計算",3,"",""],"plus-180":[1,"整數運算","數線與距離",1,"兩點若分居海平面上下，直接相減兩段長度會漏算其中一段。",""],"plus-181":[1,"整數運算","整數加減",1,"減去負數相當於加上正數，保留原負號會算小。",""],"plus-182":[1,"整數運算","整數四則",1,"先做乘法。若先加再乘，就把沒有括號的第一項也乘進去了。",""],"plus-183":[1,"整數運算","絕對值",2,"絕對值代表距離，向左和向右各有一解。向左得到的是較小解。",""],"plus-184":[1,"整數運算","負數的平方",1,"括號裡的負數平方為正，第二項前的減號不在平方內。",""],"plus-185":[1,"整數運算","指數律",1,"同底數相乘要加指數，相乘指數是乘方再乘方時的規則。",""],"plus-186":[1,"因數與分數","質因數分解",1,"指數是質因數出現的次數，不是所有質因數的個數。",""],"plus-187":[1,"因數與分數","最大公因數",2,"最大袋數須同時整除兩種顆數，取公倍數反而會超出現有數量。",""],"plus-188":[1,"因數與分數","最小公倍數",2,"兩個週期都要走完整數次。公因數比週期小，兩燈還沒再次同時亮。",""],"plus-189":[1,"因數與分數","因數個數",2,"只數質因數會漏掉 1、這個數本身和其他合成因數。",""],"plus-190":[1,"因數與分數","分數加法",1,"分母代表每份大小，分母也相加會改變每份的大小。",""],"plus-191":[1,"因數與分數","分數除法",1,"只把除數取倒數，直接相乘算到的是乘積。",""],"plus-192":[1,"分數運算","分數應用",2,"後一次用量的基準要看題目寫的是全部還是剩下的，兩個分母代表的總量可能不同。",""],"plus-193":[1,"科學記號","科學記號",1,"指數看小數點移動的位數，不能只數末尾的零。",""],"plus-194":[1,"一元一次方程式","代數式代值",1,"代入負數時連同負號加括號，負數的平方為正，但一次項仍要保留負號。",""],"plus-195":[1,"一元一次方程式","合併同類項",1,"括號外的負號要分配給每一項，常數不能與 x 的係數合併。",""],"plus-196":[1,"一元一次方程式","一元一次方程式",2,"只移動常數卻沒有合併等號兩邊的 x 項，得到的還不是一份 x。",""],"plus-197":[1,"一元一次方程式","列式解應用題",1,"運費只收一次，未先扣掉就平分會把運費算入單價。",""],"plus-198":[2,"二元一次聯立方程式","代入消去",2,"代入時要替換整個未知數，求得另一個量後記得確認題目要哪一個。",""],"plus-199":[2,"二元一次聯立方程式","加減消去",2,"消去一個未知數後，另一個未知數的係數也要相加，不能只加等號右邊。",""],"plus-200":[2,"二元一次聯立方程式","票價問題",3,"全按半票算出的差額是補價總額，每張補的是票價差，不能除以全票價。",""],"plus-201":[2,"直角坐標與直線圖形","兩直線交點",2,"交點要同時滿足兩式，代入其中一式得到的 y 值不能當成 x 值。",""],"plus-202":[2,"直角坐標與直線圖形","坐標軸截距",1,"在 y 軸上的點是 x＝0，令 y＝0 求出的是另一個截距。",""],"plus-203":[2,"直角坐標與直線圖形","坐標平移",1,"向左改變橫坐標，向上改變縱坐標。正負方向對調就會移到另一側。",""],"plus-204":[2,"直角坐標與直線圖形","坐標對稱",1,"對稱軸方向的坐標保持不變，兩個坐標都變號是對原點對稱。",""],"plus-205":[2,"比與比例式","比例式",2,"全體對應兩個比值之和，直接用其中一個當分母算出的是部分對部分。",""],"plus-206":[2,"比與比例式","正比",1,"單價固定就成正比，只加長度的差會忽略每公尺的單價。",""],"plus-207":[2,"比與比例式","反比",1,"固定距離下速度越快時間越短，同方向放大兩者會改變總路程。",""],"plus-208":[2,"比與比例式","比例尺",2,"比例尺先得到相同長度單位，公分換公里須再除以十萬。",""],"plus-209":[2,"一元一次不等式","負數不等式",2,"除以負數時要同時反轉不等號，保留原方向會選到另一側的數。",""],"plus-210":[2,"一元一次不等式","整數解",1,"嚴格不等號不含端點，帶等號才計入端點。",""],"plus-211":[2,"一元一次不等式","預算上限",2,"先扣固定支出，剩餘金額只能買整件，四捨五入可能超支。",""],"plus-212":[2,"統計","平均數",2,"平均值乘筆數才是總和，直接從平均值扣已知數沒有意義。",""],"plus-213":[2,"統計","中位數",2,"偶數筆要先排序再平均中間兩個值，只選其中一個會偏大或偏小。",""],"plus-214":[2,"統計","圓形圖",1,"圓心角對應一整圈 360°，把百分率直接當角度會少乘整圈的角度。",""],"plus-215":[0,"梯形面積","平面圖形面積",1,"上下底相加乘高是兩個相同梯形拼成的面積，還要除以二。",""],"plus-216":[3,"乘法公式與多項式","和的平方",1,"一次項來自兩個交叉乘積，漏掉其中一項會少一半。",""],"plus-217":[3,"乘法公式與多項式","平方差公式",1,"和與差相乘得到兩平方之差，把差也寫成加會算得比整數平方更大。",""],"plus-218":[3,"乘法公式與多項式","多項式乘法",2,"一次項係數要把兩個一次項合併，不能混入二次項或常數項。",""],"plus-219":[3,"乘法公式與多項式","多項式減法",1,"減去整個多項式時，括號中每一項的正負都要改變。",""],"plus-220":[3,"乘法公式與多項式","多項式除法",2,"一次除式為零時的代入值才可求餘式，代入相反數會算到另一個值。",""],"plus-221":[3,"平方根與畢氏定理","主平方根",1,"根號表示非負平方根，負根只在求方程的所有解時才一起列出。",""],"plus-222":[3,"平方根與畢氏定理","估算平方根",1,"若整數的平方已超過被開方數，這個整數就太大了。",""],"plus-223":[3,"平方根與畢氏定理","最簡根式",2,"完全平方因數開根號後才移到根號外，原值直接移出會過大。",""],"plus-224":[3,"平方根與畢氏定理","根式乘法",1,"相同非負根式相乘得到被開方數，兩倍根式是相加的結果。",""],"plus-225":[3,"平方根與畢氏定理","畢氏定理",1,"對角線是斜邊，兩邊平方和還要開根號才是長度。",""],"plus-226":[3,"平方根與畢氏定理","直角邊長",2,"梯子是斜邊，求直角邊用平方差。用平方和會算得比梯子更長。",""],"plus-227":[3,"平方根與畢氏定理","兩點距離",2,"坐標差要分別平方，兩段位移絕對值相加算的是繞直角的路程。",""],"plus-228":[3,"因式分解","平方差分解",1,"兩個因式的常數要互為相反數，否則展開會多出一次項。",""],"plus-229":[3,"因式分解","十字交乘",2,"因式內兩個常數的和對應一次項係數，乘積才是常數項。",""],"plus-230":[3,"因式分解","提公因式",1,"提出的因式要能乘回原來每一項，只看次方而忽略係數不能還原。",""],"plus-231":[3,"一元二次方程式","因式分解解方程",2,"讓每個因式等於零，直接照抄括號內的常數會把根的符號弄反。",""],"plus-232":[3,"一元二次方程式","配方法",2,"配方要把一次項係數減半再平方，只減半得到的是括號裡的數。",""],"plus-233":[3,"一元二次方程式","二次方程應用",3,"方程的負根無法代表實際長度，還要辨認長、寬中哪一個較短。",""],"plus-234":[4,"數列與級數","等差數列",1,"第 n 項與首項之間只有 n－1 段，多加一次公差就到了下一項。",""],"plus-235":[4,"數列與級數","求公差",2,"兩項差要除以項次差，若把兩端都算成間隔就會多一段。",""],"plus-236":[4,"數列與級數","等差級數",3,"末排座位數只代表一排，全部座位需用首末平均乘排數。",""],"plus-237":[4,"數列與級數","等比數列",1,"從首項到第 n 項只乘 n－1 次公比，相加公比則是等差的算法。",""],"plus-238":[4,"一次函數","一次函數代值",1,"代入負的 x 時乘法先做，不能把常數也乘上 x。",""],"plus-239":[4,"一次函數","由兩點求變化率",2,"變化率是縱坐標差除以橫坐標差，倒過來就換了比較基準。",""],"plus-240":[4,"一次函數","一次函數應用",1,"固定費用只收一次，把固定費用乘上時數會重複計費。",""],"plus-241":[4,"三角形的基本性質","三角形內角和",1,"三角形內角和是 180°，已知兩角之和不是剩下的那個角。",""],"plus-242":[4,"三角形的基本性質","三角形外角",2,"外角等於兩個不相鄰內角和，180° 減外角只會得到相鄰內角。",""],"plus-243":[4,"三角形的基本性質","等腰三角形",1,"頂角扣掉後剩下的是兩個底角的總和，只求一角要再平分。",""],"plus-244":[4,"三角形的基本性質","三角形邊長",2,"兩短邊和必須嚴格大於長邊，等於時三點會排成一直線。",""],"plus-245":[4,"三角形的基本性質","多邊形內角和",1,"由一個頂點剖分會得到 n－2 個三角形，乘 n 會多算兩個。",""],"plus-246":[4,"三角形的基本性質","正多邊形外角",1,"外角繞行一周合計 360°，套內角和公式算到的是另一種角。",""],"plus-247":[4,"三角形的基本性質","全等對應邊",1,"按全等式的字母順序找對應頂點，圖上位置相近不一定是對應邊。",""],"plus-248":[4,"平行與四邊形","平行線同側內角",1,"平行線的同側內角互補，直接取相等混淆了同位角。",""],"plus-249":[4,"平行與四邊形","平行四邊形對角線",1,"平行四邊形對角線互相平分，交點到頂點只是一半。",""],"plus-250":[4,"平行與四邊形","菱形面積",1,"兩條對角線乘積是菱形面積的兩倍，不能直接當成底乘高。",""],"plus-251":[4,"線對稱與三角形","中垂線性質",2,"在中垂線上的點到兩端等距，並不表示到中點的距離也相等。",""],"plus-252":[5,"連比與相似形","連比分配",1,"分配總量時要除以全部份數，只除其中一份的比值會高估。",""],"plus-253":[5,"連比與相似形","連比合併",3,"兩個比的共同量要先化成相同份數，未通分就串接會改變比例。",""],"plus-254":[5,"連比與相似形","平行線比例",2,"平行線截比例要用對應線段，部分與全長不能在兩邊混著比。",""],"plus-255":[5,"連比與相似形","相似形周長",1,"周長是長度的總和，跟邊長同倍率，平方倍率適用於面積。",""],"plus-256":[5,"連比與相似形","相似形面積",2,"兩個方向的長度都會縮放，面積只乘一次邊長比會漏一個方向。",""],"plus-257":[5,"連比與相似形","影長測量",2,"同時同地的高度與影長成正比，把影長比顛倒會使高物反而變矮。",""],"plus-258":[5,"連比與相似形","直角三角形相似",3,"相似三角形先按相同角配邊，兩條鄰近線段未必是對應邊。",""],"plus-259":[5,"圓形","弦心距",2,"圓心到弦的垂線平分弦，直角三角形用的是半弦長。",""],"plus-260":[5,"圓形","切線長",2,"切點半徑垂直切線，圓心到外點是斜邊，直接減半徑得不到切線長。",""],"plus-261":[5,"圓形","等切線段",2,"只有同一圓外點引出的兩切線段等長，不能把整條邊都視作切線段。",""],"plus-262":[5,"圓形","圓周角",1,"同弧圓周角只有圓心角的一半，直接抄圓心角會多一倍。",""],"plus-263":[5,"圓形","圓內接四邊形",1,"圓內接四邊形的對角和是 180°，相鄰兩角不一定互補。",""],"plus-264":[5,"圓形","弧長",1,"弧長取圓周長的比例，使用圓面積會得到平方單位。",""],"plus-265":[5,"圓形","扇形面積",1,"扇形面積取整圓面積的比例，使用圓周長算出的是弧長。",""],"plus-266":[5,"三角形的三心","外心性質",1,"外心到三個頂點等距，到三邊等距的是內心。",""],"plus-267":[5,"三角形的三心","內心與面積",2,"以內切圓半徑為高分成三個三角形，周長乘半徑還要除以二。",""],"plus-268":[5,"三角形的三心","重心分中線",2,"重心把中線分成 2 比 1，平分中線的算法不適用。",""],"plus-269":[5,"三角形的三心","角平分線推理",3,"角平分只直接保證兩角相等，別先假設兩段邊長相等。",""],"plus-270":[6,"二次函數","二次函數頂點",1,"頂點式括號內為零時得到頂點的橫坐標，照抄括號內常數容易漏掉變號。",""],"plus-271":[6,"二次函數","對稱軸",1,"對稱軸是直線 x 等於頂點橫坐標，不是頂點的縱坐標。",""],"plus-272":[6,"二次函數","函數最大值",1,"開口向下時平方項至多為零，把頂點橫坐標當最大值會混淆 x 和 y。",""],"plus-273":[6,"二次函數","配方求最小值",2,"配方補進的常數要再扣回，否則會使整條曲線上下平移。",""],"plus-274":[6,"二次函數","對稱點",2,"兩對稱點的橫坐標平均在對稱軸上，把軸當成另一個點只移動了一半。",""],"plus-275":[6,"二次函數","拋物線通過一點",2,"已知點要同時代入 x、y，交換坐標會改變函數的條件。",""],"plus-276":[6,"二次函數","最大面積",3,"頂點的橫坐標表示達到最大值時的尺寸，還要代回才能得到面積。",""],"plus-277":[6,"統計","全距",1,"全距用最大值減最小值，中間兩個四分位數相減只算中間一半。",""],"plus-278":[6,"統計","四分位距",2,"四分位距只看上、下四分位數之差，最大值減最小值是全距。",""],"plus-279":[6,"統計","資料平移",2,"每一筆都移動相同數量時，兩筆的差保持不變，別把平移量也加到差距。",""],"plus-280":[2,"統計與平均數","加權平均數",2,"權重不同就不能直接平均各組平均數，必須按權重計算總量。",""],"plus-281":[6,"機率","古典機率",1,"分母要包含所有等可能結果，只算不符合的結果會變成兩類的比值。",""],"plus-282":[6,"機率","骰子點數",2,"兩顆骰子的交換次序通常是不同結果，只列點數和會忽略出現次數。",""],"plus-283":[6,"機率","餘事件",2,"求至少一次時用 1 減完全沒發生的機率，直接相加可能重複計數。",""],"plus-284":[6,"機率","不放回取球",3,"不放回時第二次總數已減少，沿用第一次分母會低估第二次指定球的機率。",""],"plus-285":[6,"立體圖形","空間線段",3,"空間對角線還包含高度，平面對角線只跨過兩個方向。",""],"plus-286":[6,"立體圖形","柱體表面積",2,"表面積要加所有外露面，只算側面會少算兩個底面。",""],"plus-287":[6,"立體圖形","錐體體積",2,"錐體是同底同高柱體體積的三分之一，直接用底面積乘高會多三倍。",""],"plus-288":[1,"整數運算","數線與距離",1,"兩點若分居海平面上下，直接相減兩段長度會漏算其中一段。",""],"plus-289":[1,"整數運算","整數加減",1,"減去負數相當於加上正數，保留原負號會算小。",""],"plus-290":[1,"整數運算","整數四則",1,"先做乘法。若先加再乘，就把沒有括號的第一項也乘進去了。",""],"plus-291":[1,"整數運算","絕對值",2,"絕對值代表距離，向左和向右各有一解。向左得到的是較小解。",""],"plus-292":[1,"整數運算","負數的平方",1,"括號裡的負數平方為正，第二項前的減號不在平方內。",""],"plus-293":[1,"整數運算","指數律",1,"同底數相乘要加指數，相乘指數是乘方再乘方時的規則。",""],"plus-294":[1,"因數與分數","質因數分解",1,"指數是質因數出現的次數，不是所有質因數的個數。",""],"plus-295":[1,"因數與分數","最大公因數",2,"最大袋數須同時整除兩種顆數，取公倍數反而會超出現有數量。",""],"plus-296":[1,"因數與分數","最小公倍數",2,"兩個週期都要走完整數次。公因數比週期小，兩燈還沒再次同時亮。",""],"plus-297":[1,"因數與分數","因數個數",2,"只數質因數會漏掉 1、這個數本身和其他合成因數。",""],"plus-298":[1,"因數與分數","分數加法",1,"分母代表每份大小，分母也相加會改變每份的大小。",""],"plus-299":[1,"因數與分數","分數除法",1,"只把除數取倒數，直接相乘算到的是乘積。",""],"plus-300":[1,"分數運算","分數應用",2,"後一次用量的基準要看題目寫的是全部還是剩下的，兩個分母代表的總量可能不同。",""],"plus-301":[1,"科學記號","科學記號",1,"指數看小數點移動的位數，不能只數末尾的零。",""],"plus-302":[1,"一元一次方程式","代數式代值",1,"代入負數時連同負號加括號，負數的平方為正，但一次項仍要保留負號。",""],"plus-303":[1,"一元一次方程式","合併同類項",1,"括號外的負號要分配給每一項，常數不能與 x 的係數合併。",""],"plus-304":[1,"一元一次方程式","一元一次方程式",2,"只移動常數卻沒有合併等號兩邊的 x 項，得到的還不是一份 x。",""],"plus-305":[1,"一元一次方程式","列式解應用題",1,"運費只收一次，未先扣掉就平分會把運費算入單價。",""],"plus-306":[2,"二元一次聯立方程式","代入消去",2,"代入時要替換整個未知數，求得另一個量後記得確認題目要哪一個。",""],"plus-307":[2,"二元一次聯立方程式","加減消去",2,"消去一個未知數後，另一個未知數的係數也要相加，不能只加等號右邊。",""],"plus-308":[2,"二元一次聯立方程式","票價問題",3,"全按半票算出的差額是補價總額，每張補的是票價差，不能除以全票價。",""],"plus-309":[2,"直角坐標與直線圖形","兩直線交點",2,"交點要同時滿足兩式，代入其中一式得到的 y 值不能當成 x 值。",""],"plus-310":[2,"直角坐標與直線圖形","坐標軸截距",1,"在 y 軸上的點是 x＝0，令 y＝0 求出的是另一個截距。",""],"plus-311":[2,"直角坐標與直線圖形","坐標平移",1,"向左改變橫坐標，向上改變縱坐標。正負方向對調就會移到另一側。",""],"plus-312":[2,"直角坐標與直線圖形","坐標對稱",1,"對稱軸方向的坐標保持不變，兩個坐標都變號是對原點對稱。",""],"plus-313":[2,"比與比例式","比例式",2,"全體對應兩個比值之和，直接用其中一個當分母算出的是部分對部分。",""],"plus-314":[2,"比與比例式","正比",1,"單價固定就成正比，只加長度的差會忽略每公尺的單價。",""],"plus-315":[2,"比與比例式","反比",1,"固定距離下速度越快時間越短，同方向放大兩者會改變總路程。",""],"plus-316":[2,"比與比例式","比例尺",2,"比例尺先得到相同長度單位，公分換公里須再除以十萬。",""],"plus-317":[2,"一元一次不等式","負數不等式",2,"除以負數時要同時反轉不等號，保留原方向會選到另一側的數。",""],"plus-318":[2,"一元一次不等式","整數解",1,"嚴格不等號不含端點，帶等號才計入端點。",""],"plus-319":[2,"一元一次不等式","預算上限",2,"先扣固定支出，剩餘金額只能買整件，四捨五入可能超支。",""],"plus-320":[2,"統計","平均數",2,"平均值乘筆數才是總和，直接從平均值扣已知數沒有意義。",""],"plus-321":[2,"統計","中位數",2,"偶數筆要先排序再平均中間兩個值，只選其中一個會偏大或偏小。",""],"plus-322":[2,"統計","圓形圖",1,"圓心角對應一整圈 360°，把百分率直接當角度會少乘整圈的角度。",""],"plus-323":[0,"梯形面積","平面圖形面積",1,"上下底相加乘高是兩個相同梯形拼成的面積，還要除以二。",""],"plus-324":[3,"乘法公式與多項式","和的平方",1,"一次項來自兩個交叉乘積，漏掉其中一項會少一半。",""],"plus-325":[3,"乘法公式與多項式","平方差公式",1,"和與差相乘得到兩平方之差，把差也寫成加會算得比整數平方更大。",""],"plus-326":[3,"乘法公式與多項式","多項式乘法",2,"一次項係數要把兩個一次項合併，不能混入二次項或常數項。",""],"plus-327":[3,"乘法公式與多項式","多項式減法",1,"減去整個多項式時，括號中每一項的正負都要改變。",""],"plus-328":[3,"乘法公式與多項式","多項式除法",2,"一次除式為零時的代入值才可求餘式，代入相反數會算到另一個值。",""],"plus-329":[3,"平方根與畢氏定理","主平方根",1,"根號表示非負平方根，負根只在求方程的所有解時才一起列出。",""],"plus-330":[3,"平方根與畢氏定理","估算平方根",1,"若整數的平方已超過被開方數，這個整數就太大了。",""],"plus-331":[3,"平方根與畢氏定理","最簡根式",2,"完全平方因數開根號後才移到根號外，原值直接移出會過大。",""],"plus-332":[3,"平方根與畢氏定理","根式乘法",1,"相同非負根式相乘得到被開方數，兩倍根式是相加的結果。",""],"plus-333":[3,"平方根與畢氏定理","畢氏定理",1,"對角線是斜邊，兩邊平方和還要開根號才是長度。",""],"plus-334":[3,"平方根與畢氏定理","直角邊長",2,"梯子是斜邊，求直角邊用平方差。用平方和會算得比梯子更長。",""],"plus-335":[3,"平方根與畢氏定理","兩點距離",2,"坐標差要分別平方，兩段位移絕對值相加算的是繞直角的路程。",""],"plus-336":[3,"因式分解","平方差分解",1,"兩個因式的常數要互為相反數，否則展開會多出一次項。",""],"plus-337":[3,"因式分解","十字交乘",2,"因式內兩個常數的和對應一次項係數，乘積才是常數項。",""],"plus-338":[3,"因式分解","提公因式",1,"提出的因式要能乘回原來每一項，只看次方而忽略係數不能還原。",""],"plus-339":[3,"一元二次方程式","因式分解解方程",2,"讓每個因式等於零，直接照抄括號內的常數會把根的符號弄反。",""],"plus-340":[3,"一元二次方程式","配方法",2,"配方要把一次項係數減半再平方，只減半得到的是括號裡的數。",""],"plus-341":[3,"一元二次方程式","二次方程應用",3,"方程的負根無法代表實際長度，還要辨認長、寬中哪一個較短。",""],"plus-342":[4,"數列與級數","等差數列",1,"第 n 項與首項之間只有 n－1 段，多加一次公差就到了下一項。",""],"plus-343":[4,"數列與級數","求公差",2,"兩項差要除以項次差，若把兩端都算成間隔就會多一段。",""],"plus-344":[4,"數列與級數","等差級數",3,"末排座位數只代表一排，全部座位需用首末平均乘排數。",""],"plus-345":[4,"數列與級數","等比數列",1,"從首項到第 n 項只乘 n－1 次公比，相加公比則是等差的算法。",""],"plus-346":[4,"一次函數","一次函數代值",1,"代入負的 x 時乘法先做，不能把常數也乘上 x。",""],"plus-347":[4,"一次函數","由兩點求變化率",2,"變化率是縱坐標差除以橫坐標差，倒過來就換了比較基準。",""],"plus-348":[4,"一次函數","一次函數應用",1,"固定費用只收一次，把固定費用乘上時數會重複計費。",""],"plus-349":[4,"三角形的基本性質","三角形內角和",1,"三角形內角和是 180°，已知兩角之和不是剩下的那個角。",""],"plus-350":[4,"三角形的基本性質","三角形外角",2,"外角等於兩個不相鄰內角和，180° 減外角只會得到相鄰內角。",""],"plus-351":[4,"三角形的基本性質","等腰三角形",1,"頂角扣掉後剩下的是兩個底角的總和，只求一角要再平分。",""],"plus-352":[4,"三角形的基本性質","三角形邊長",2,"兩短邊和必須嚴格大於長邊，等於時三點會排成一直線。",""],"plus-353":[4,"三角形的基本性質","多邊形內角和",1,"由一個頂點剖分會得到 n－2 個三角形，乘 n 會多算兩個。",""],"plus-354":[4,"三角形的基本性質","正多邊形外角",1,"外角繞行一周合計 360°，套內角和公式算到的是另一種角。",""],"plus-355":[4,"三角形的基本性質","全等對應邊",1,"按全等式的字母順序找對應頂點，圖上位置相近不一定是對應邊。",""],"plus-356":[4,"平行與四邊形","平行線同側內角",1,"平行線的同側內角互補，直接取相等混淆了同位角。",""],"plus-357":[4,"平行與四邊形","平行四邊形對角線",1,"平行四邊形對角線互相平分，交點到頂點只是一半。",""],"plus-358":[4,"平行與四邊形","菱形面積",1,"兩條對角線乘積是菱形面積的兩倍，不能直接當成底乘高。",""],"plus-359":[4,"線對稱與三角形","中垂線性質",2,"在中垂線上的點到兩端等距，並不表示到中點的距離也相等。",""],"plus-360":[5,"連比與相似形","連比分配",1,"分配總量時要除以全部份數，只除其中一份的比值會高估。",""],"plus-361":[5,"連比與相似形","連比合併",3,"兩個比的共同量要先化成相同份數，未通分就串接會改變比例。",""],"plus-362":[5,"連比與相似形","平行線比例",2,"平行線截比例要用對應線段，部分與全長不能在兩邊混著比。",""],"plus-363":[5,"連比與相似形","相似形周長",1,"周長是長度的總和，跟邊長同倍率，平方倍率適用於面積。",""],"plus-364":[5,"連比與相似形","相似形面積",2,"兩個方向的長度都會縮放，面積只乘一次邊長比會漏一個方向。",""],"plus-365":[5,"連比與相似形","影長測量",2,"同時同地的高度與影長成正比，把影長比顛倒會使高物反而變矮。",""],"plus-366":[5,"連比與相似形","直角三角形相似",3,"相似三角形先按相同角配邊，兩條鄰近線段未必是對應邊。",""],"plus-367":[5,"圓形","弦心距",2,"圓心到弦的垂線平分弦，直角三角形用的是半弦長。",""],"plus-368":[5,"圓形","切線長",2,"切點半徑垂直切線，圓心到外點是斜邊，直接減半徑得不到切線長。",""],"plus-369":[5,"圓形","等切線段",2,"只有同一圓外點引出的兩切線段等長，不能把整條邊都視作切線段。",""],"plus-370":[5,"圓形","圓周角",1,"同弧圓周角只有圓心角的一半，直接抄圓心角會多一倍。",""],"plus-371":[5,"圓形","圓內接四邊形",1,"圓內接四邊形的對角和是 180°，相鄰兩角不一定互補。",""],"plus-372":[5,"圓形","弧長",1,"弧長取圓周長的比例，使用圓面積會得到平方單位。",""],"plus-373":[5,"圓形","扇形面積",1,"扇形面積取整圓面積的比例，使用圓周長算出的是弧長。",""],"plus-374":[5,"三角形的三心","外心性質",1,"外心到三個頂點等距，到三邊等距的是內心。",""],"plus-375":[5,"三角形的三心","內心與面積",2,"以內切圓半徑為高分成三個三角形，周長乘半徑還要除以二。",""],"plus-376":[5,"三角形的三心","重心分中線",2,"重心把中線分成 2 比 1，平分中線的算法不適用。",""],"plus-377":[5,"三角形的三心","角平分線推理",3,"角平分只直接保證兩角相等，別先假設兩段邊長相等。",""],"plus-378":[6,"二次函數","二次函數頂點",1,"頂點式括號內為零時得到頂點的橫坐標，照抄括號內常數容易漏掉變號。",""],"plus-379":[6,"二次函數","對稱軸",1,"對稱軸是直線 x 等於頂點橫坐標，不是頂點的縱坐標。",""],"plus-380":[6,"二次函數","函數最大值",1,"開口向下時平方項至多為零，把頂點橫坐標當最大值會混淆 x 和 y。",""],"plus-381":[6,"二次函數","配方求最小值",2,"配方補進的常數要再扣回，否則會使整條曲線上下平移。",""],"plus-382":[6,"二次函數","對稱點",2,"兩對稱點的橫坐標平均在對稱軸上，把軸當成另一個點只移動了一半。",""],"plus-383":[6,"二次函數","拋物線通過一點",2,"已知點要同時代入 x、y，交換坐標會改變函數的條件。",""],"plus-384":[6,"二次函數","最大面積",3,"頂點的橫坐標表示達到最大值時的尺寸，還要代回才能得到面積。",""],"plus-385":[6,"統計","全距",1,"全距用最大值減最小值，中間兩個四分位數相減只算中間一半。",""],"plus-386":[6,"統計","四分位距",2,"四分位距只看上、下四分位數之差，最大值減最小值是全距。",""],"plus-387":[6,"統計","資料平移",2,"每一筆都移動相同數量時，兩筆的差保持不變，別把平移量也加到差距。",""],"plus-388":[2,"統計與平均數","加權平均數",2,"權重不同就不能直接平均各組平均數，必須按權重計算總量。",""],"plus-389":[6,"機率","古典機率",1,"分母要包含所有等可能結果，只算不符合的結果會變成兩類的比值。",""],"plus-390":[6,"機率","骰子點數",2,"兩顆骰子的交換次序通常是不同結果，只列點數和會忽略出現次數。",""],"plus-391":[6,"機率","餘事件",2,"求至少一次時用 1 減完全沒發生的機率，直接相加可能重複計數。",""],"plus-392":[6,"機率","不放回取球",3,"不放回時第二次總數已減少，沿用第一次分母會低估第二次指定球的機率。",""],"plus-393":[6,"立體圖形","空間線段",3,"空間對角線還包含高度，平面對角線只跨過兩個方向。",""],"plus-394":[6,"立體圖形","柱體表面積",2,"表面積要加所有外露面，只算側面會少算兩個底面。",""],"plus-395":[6,"立體圖形","錐體體積",2,"錐體是同底同高柱體體積的三分之一，直接用底面積乘高會多三倍。",""],"plus-396":[1,"整數運算","數線與距離",1,"兩點若分居海平面上下，直接相減兩段長度會漏算其中一段。",""],"plus-397":[1,"整數運算","整數加減",1,"減去負數相當於加上正數，保留原負號會算小。",""],"plus-398":[1,"整數運算","整數四則",1,"先做乘法。若先加再乘，就把沒有括號的第一項也乘進去了。",""],"plus-399":[1,"整數運算","絕對值",2,"絕對值代表距離，向左和向右各有一解。向左得到的是較小解。",""],"plus-400":[1,"整數運算","負數的平方",1,"括號裡的負數平方為正，第二項前的減號不在平方內。",""],"plus-401":[1,"整數運算","指數律",1,"同底數相乘要加指數，相乘指數是乘方再乘方時的規則。",""],"plus-402":[1,"因數與分數","質因數分解",1,"指數是質因數出現的次數，不是所有質因數的個數。",""],"plus-403":[1,"因數與分數","最大公因數",2,"最大袋數須同時整除兩種顆數，取公倍數反而會超出現有數量。",""],"plus-404":[1,"因數與分數","最小公倍數",2,"兩個週期都要走完整數次。公因數比週期小，兩燈還沒再次同時亮。",""],"plus-405":[1,"因數與分數","因數個數",2,"只數質因數會漏掉 1、這個數本身和其他合成因數。",""],"plus-406":[1,"因數與分數","分數加法",1,"分母代表每份大小，分母也相加會改變每份的大小。",""],"plus-407":[1,"因數與分數","分數除法",1,"只把除數取倒數，直接相乘算到的是乘積。",""],"plus-408":[1,"分數運算","分數應用",2,"後一次用量的基準要看題目寫的是全部還是剩下的，兩個分母代表的總量可能不同。",""],"plus-409":[1,"科學記號","科學記號",1,"指數看小數點移動的位數，不能只數末尾的零。",""],"plus-410":[1,"一元一次方程式","代數式代值",1,"代入負數時連同負號加括號，負數的平方為正，但一次項仍要保留負號。",""],"plus-411":[1,"一元一次方程式","合併同類項",1,"括號外的負號要分配給每一項，常數不能與 x 的係數合併。",""],"plus-412":[1,"一元一次方程式","一元一次方程式",2,"只移動常數卻沒有合併等號兩邊的 x 項，得到的還不是一份 x。",""],"plus-413":[1,"一元一次方程式","列式解應用題",1,"運費只收一次，未先扣掉就平分會把運費算入單價。",""],"plus-414":[2,"二元一次聯立方程式","代入消去",2,"代入時要替換整個未知數，求得另一個量後記得確認題目要哪一個。",""],"plus-415":[2,"二元一次聯立方程式","加減消去",2,"消去一個未知數後，另一個未知數的係數也要相加，不能只加等號右邊。",""],"plus-416":[2,"二元一次聯立方程式","票價問題",3,"全按半票算出的差額是補價總額，每張補的是票價差，不能除以全票價。",""],"plus-417":[2,"直角坐標與直線圖形","兩直線交點",2,"交點要同時滿足兩式，代入其中一式得到的 y 值不能當成 x 值。",""],"plus-418":[2,"直角坐標與直線圖形","坐標軸截距",1,"在 y 軸上的點是 x＝0，令 y＝0 求出的是另一個截距。",""],"plus-419":[2,"直角坐標與直線圖形","坐標平移",1,"向左改變橫坐標，向上改變縱坐標。正負方向對調就會移到另一側。",""],"plus-420":[2,"直角坐標與直線圖形","坐標對稱",1,"對稱軸方向的坐標保持不變，兩個坐標都變號是對原點對稱。",""],"plus-421":[2,"比與比例式","比例式",2,"全體對應兩個比值之和，直接用其中一個當分母算出的是部分對部分。",""],"plus-422":[2,"比與比例式","正比",1,"單價固定就成正比，只加長度的差會忽略每公尺的單價。",""],"plus-423":[2,"比與比例式","反比",1,"固定距離下速度越快時間越短，同方向放大兩者會改變總路程。",""],"plus-424":[2,"比與比例式","比例尺",2,"比例尺先得到相同長度單位，公分換公里須再除以十萬。",""],"plus-425":[2,"一元一次不等式","負數不等式",2,"除以負數時要同時反轉不等號，保留原方向會選到另一側的數。",""],"plus-426":[2,"一元一次不等式","整數解",1,"嚴格不等號不含端點，帶等號才計入端點。",""],"plus-427":[2,"一元一次不等式","預算上限",2,"先扣固定支出，剩餘金額只能買整件，四捨五入可能超支。",""],"plus-428":[2,"統計","平均數",2,"平均值乘筆數才是總和，直接從平均值扣已知數沒有意義。",""],"plus-429":[2,"統計","中位數",2,"偶數筆要先排序再平均中間兩個值，只選其中一個會偏大或偏小。",""],"plus-430":[2,"統計","圓形圖",1,"圓心角對應一整圈 360°，把百分率直接當角度會少乘整圈的角度。",""],"plus-431":[0,"梯形面積","平面圖形面積",1,"上下底相加乘高是兩個相同梯形拼成的面積，還要除以二。",""],"plus-432":[3,"乘法公式與多項式","和的平方",1,"一次項來自兩個交叉乘積，漏掉其中一項會少一半。",""],"plus-433":[3,"乘法公式與多項式","平方差公式",1,"和與差相乘得到兩平方之差，把差也寫成加會算得比整數平方更大。",""],"plus-434":[3,"乘法公式與多項式","多項式乘法",2,"一次項係數要把兩個一次項合併，不能混入二次項或常數項。",""],"plus-435":[3,"乘法公式與多項式","多項式減法",1,"減去整個多項式時，括號中每一項的正負都要改變。",""],"plus-436":[3,"乘法公式與多項式","多項式除法",2,"一次除式為零時的代入值才可求餘式，代入相反數會算到另一個值。",""],"plus-437":[3,"平方根與畢氏定理","主平方根",1,"根號表示非負平方根，負根只在求方程的所有解時才一起列出。",""],"plus-438":[3,"平方根與畢氏定理","估算平方根",1,"若整數的平方已超過被開方數，這個整數就太大了。",""],"plus-439":[3,"平方根與畢氏定理","最簡根式",2,"完全平方因數開根號後才移到根號外，原值直接移出會過大。",""],"plus-440":[3,"平方根與畢氏定理","根式乘法",1,"相同非負根式相乘得到被開方數，兩倍根式是相加的結果。",""],"plus-441":[3,"平方根與畢氏定理","畢氏定理",1,"對角線是斜邊，兩邊平方和還要開根號才是長度。",""],"plus-442":[3,"平方根與畢氏定理","直角邊長",2,"梯子是斜邊，求直角邊用平方差。用平方和會算得比梯子更長。",""],"plus-443":[3,"平方根與畢氏定理","兩點距離",2,"坐標差要分別平方，兩段位移絕對值相加算的是繞直角的路程。",""],"plus-444":[3,"因式分解","平方差分解",1,"兩個因式的常數要互為相反數，否則展開會多出一次項。",""],"plus-445":[3,"因式分解","十字交乘",2,"因式內兩個常數的和對應一次項係數，乘積才是常數項。",""],"plus-446":[3,"因式分解","提公因式",1,"提出的因式要能乘回原來每一項，只看次方而忽略係數不能還原。",""],"plus-447":[3,"一元二次方程式","因式分解解方程",2,"讓每個因式等於零，直接照抄括號內的常數會把根的符號弄反。",""],"plus-448":[3,"一元二次方程式","配方法",2,"配方要把一次項係數減半再平方，只減半得到的是括號裡的數。",""],"plus-449":[3,"一元二次方程式","二次方程應用",3,"方程的負根無法代表實際長度，還要辨認長、寬中哪一個較短。",""],"plus-450":[4,"數列與級數","等差數列",1,"第 n 項與首項之間只有 n－1 段，多加一次公差就到了下一項。",""],"plus-451":[4,"數列與級數","求公差",2,"兩項差要除以項次差，若把兩端都算成間隔就會多一段。",""],"plus-452":[4,"數列與級數","等差級數",3,"末排座位數只代表一排，全部座位需用首末平均乘排數。",""],"plus-453":[4,"數列與級數","等比數列",1,"從首項到第 n 項只乘 n－1 次公比，相加公比則是等差的算法。",""],"plus-454":[4,"一次函數","一次函數代值",1,"代入負的 x 時乘法先做，不能把常數也乘上 x。",""],"plus-455":[4,"一次函數","由兩點求變化率",2,"變化率是縱坐標差除以橫坐標差，倒過來就換了比較基準。",""],"plus-456":[4,"一次函數","一次函數應用",1,"固定費用只收一次，把固定費用乘上時數會重複計費。",""],"plus-457":[4,"三角形的基本性質","三角形內角和",1,"三角形內角和是 180°，已知兩角之和不是剩下的那個角。",""],"plus-458":[4,"三角形的基本性質","三角形外角",2,"外角等於兩個不相鄰內角和，180° 減外角只會得到相鄰內角。",""],"plus-459":[4,"三角形的基本性質","等腰三角形",1,"頂角扣掉後剩下的是兩個底角的總和，只求一角要再平分。",""],"plus-460":[4,"三角形的基本性質","三角形邊長",2,"兩短邊和必須嚴格大於長邊，等於時三點會排成一直線。",""],"plus-461":[4,"三角形的基本性質","多邊形內角和",1,"由一個頂點剖分會得到 n－2 個三角形，乘 n 會多算兩個。",""],"plus-462":[4,"三角形的基本性質","正多邊形外角",1,"外角繞行一周合計 360°，套內角和公式算到的是另一種角。",""],"plus-463":[4,"三角形的基本性質","全等對應邊",1,"按全等式的字母順序找對應頂點，圖上位置相近不一定是對應邊。",""],"plus-464":[4,"平行與四邊形","平行線同側內角",1,"平行線的同側內角互補，直接取相等混淆了同位角。",""],"plus-465":[4,"平行與四邊形","平行四邊形對角線",1,"平行四邊形對角線互相平分，交點到頂點只是一半。",""],"plus-466":[4,"平行與四邊形","菱形面積",1,"兩條對角線乘積是菱形面積的兩倍，不能直接當成底乘高。",""],"plus-467":[4,"線對稱與三角形","中垂線性質",2,"在中垂線上的點到兩端等距，並不表示到中點的距離也相等。",""],"plus-468":[5,"連比與相似形","連比分配",1,"分配總量時要除以全部份數，只除其中一份的比值會高估。",""],"plus-469":[5,"連比與相似形","連比合併",3,"兩個比的共同量要先化成相同份數，未通分就串接會改變比例。",""],"plus-470":[5,"連比與相似形","平行線比例",2,"平行線截比例要用對應線段，部分與全長不能在兩邊混著比。",""],"plus-471":[5,"連比與相似形","相似形周長",1,"周長是長度的總和，跟邊長同倍率，平方倍率適用於面積。",""],"plus-472":[5,"連比與相似形","相似形面積",2,"兩個方向的長度都會縮放，面積只乘一次邊長比會漏一個方向。",""],"plus-473":[5,"連比與相似形","影長測量",2,"同時同地的高度與影長成正比，把影長比顛倒會使高物反而變矮。",""],"plus-474":[5,"連比與相似形","直角三角形相似",3,"相似三角形先按相同角配邊，兩條鄰近線段未必是對應邊。",""],"plus-475":[5,"圓形","弦心距",2,"圓心到弦的垂線平分弦，直角三角形用的是半弦長。",""],"plus-476":[5,"圓形","切線長",2,"切點半徑垂直切線，圓心到外點是斜邊，直接減半徑得不到切線長。",""],"plus-477":[5,"圓形","等切線段",2,"只有同一圓外點引出的兩切線段等長，不能把整條邊都視作切線段。",""],"plus-478":[5,"圓形","圓周角",1,"同弧圓周角只有圓心角的一半，直接抄圓心角會多一倍。",""],"plus-479":[5,"圓形","圓內接四邊形",1,"圓內接四邊形的對角和是 180°，相鄰兩角不一定互補。",""],"plus-480":[5,"圓形","弧長",1,"弧長取圓周長的比例，使用圓面積會得到平方單位。",""],"plus-481":[5,"圓形","扇形面積",1,"扇形面積取整圓面積的比例，使用圓周長算出的是弧長。",""],"plus-482":[5,"三角形的三心","外心性質",1,"外心到三個頂點等距，到三邊等距的是內心。",""],"plus-483":[5,"三角形的三心","內心與面積",2,"以內切圓半徑為高分成三個三角形，周長乘半徑還要除以二。",""],"plus-484":[5,"三角形的三心","重心分中線",2,"重心把中線分成 2 比 1，平分中線的算法不適用。",""],"plus-485":[5,"三角形的三心","角平分線推理",3,"角平分只直接保證兩角相等，別先假設兩段邊長相等。",""],"plus-486":[6,"二次函數","二次函數頂點",1,"頂點式括號內為零時得到頂點的橫坐標，照抄括號內常數容易漏掉變號。",""],"plus-487":[6,"二次函數","對稱軸",1,"對稱軸是直線 x 等於頂點橫坐標，不是頂點的縱坐標。",""],"plus-488":[6,"二次函數","函數最大值",1,"開口向下時平方項至多為零，把頂點橫坐標當最大值會混淆 x 和 y。",""],"plus-489":[6,"二次函數","配方求最小值",2,"配方補進的常數要再扣回，否則會使整條曲線上下平移。",""],"plus-490":[6,"二次函數","對稱點",2,"兩對稱點的橫坐標平均在對稱軸上，把軸當成另一個點只移動了一半。",""],"plus-491":[6,"二次函數","拋物線通過一點",2,"已知點要同時代入 x、y，交換坐標會改變函數的條件。",""],"plus-492":[6,"二次函數","最大面積",3,"頂點的橫坐標表示達到最大值時的尺寸，還要代回才能得到面積。",""],"plus-493":[6,"統計","全距",1,"全距用最大值減最小值，中間兩個四分位數相減只算中間一半。",""],"plus-494":[6,"統計","四分位距",2,"四分位距只看上、下四分位數之差，最大值減最小值是全距。",""],"plus-495":[6,"統計","資料平移",2,"每一筆都移動相同數量時，兩筆的差保持不變，別把平移量也加到差距。",""],"plus-496":[2,"統計與平均數","加權平均數",2,"權重不同就不能直接平均各組平均數，必須按權重計算總量。",""],"plus-497":[6,"機率","古典機率",1,"分母要包含所有等可能結果，只算不符合的結果會變成兩類的比值。",""],"plus-498":[6,"機率","骰子點數",2,"兩顆骰子的交換次序通常是不同結果，只列點數和會忽略出現次數。",""],"plus-499":[6,"機率","餘事件",2,"求至少一次時用 1 減完全沒發生的機率，直接相加可能重複計數。",""],"plus-500":[6,"機率","不放回取球",3,"不放回時第二次總數已減少，沿用第一次分母會低估第二次指定球的機率。",""],"plus-501":[6,"立體圖形","空間線段",3,"空間對角線還包含高度，平面對角線只跨過兩個方向。",""],"plus-502":[6,"立體圖形","柱體表面積",2,"表面積要加所有外露面，只算側面會少算兩個底面。",""],"plus-503":[6,"立體圖形","錐體體積",2,"錐體是同底同高柱體體積的三分之一，直接用底面積乘高會多三倍。",""],"plus-504":[1,"整數運算","數線與距離",1,"兩點若分居海平面上下，直接相減兩段長度會漏算其中一段。",""],"plus-505":[1,"整數運算","整數加減",1,"減去負數相當於加上正數，保留原負號會算小。",""],"plus-506":[1,"整數運算","整數四則",1,"先做乘法。若先加再乘，就把沒有括號的第一項也乘進去了。",""],"plus-507":[1,"整數運算","絕對值",2,"絕對值代表距離，向左和向右各有一解。向左得到的是較小解。",""],"plus-508":[1,"整數運算","負數的平方",1,"括號裡的負數平方為正，第二項前的減號不在平方內。",""],"plus-509":[1,"整數運算","指數律",1,"同底數相乘要加指數，相乘指數是乘方再乘方時的規則。",""],"plus-510":[1,"因數與分數","質因數分解",1,"指數是質因數出現的次數，不是所有質因數的個數。",""],"plus-511":[1,"因數與分數","最大公因數",2,"最大袋數須同時整除兩種顆數，取公倍數反而會超出現有數量。",""],"plus-512":[1,"因數與分數","最小公倍數",2,"兩個週期都要走完整數次。公因數比週期小，兩燈還沒再次同時亮。",""],"plus-513":[1,"因數與分數","因數個數",2,"只數質因數會漏掉 1、這個數本身和其他合成因數。",""],"plus-514":[1,"因數與分數","分數加法",1,"分母代表每份大小，分母也相加會改變每份的大小。",""],"plus-515":[1,"因數與分數","分數除法",1,"只把除數取倒數，直接相乘算到的是乘積。",""],"plus-516":[1,"分數運算","分數應用",2,"後一次用量的基準要看題目寫的是全部還是剩下的，兩個分母代表的總量可能不同。",""],"plus-517":[1,"科學記號","科學記號",1,"指數看小數點移動的位數，不能只數末尾的零。",""],"plus-518":[1,"一元一次方程式","代數式代值",1,"代入負數時連同負號加括號，負數的平方為正，但一次項仍要保留負號。",""],"plus-519":[1,"一元一次方程式","合併同類項",1,"括號外的負號要分配給每一項，常數不能與 x 的係數合併。",""],"plus-520":[1,"一元一次方程式","一元一次方程式",2,"只移動常數卻沒有合併等號兩邊的 x 項，得到的還不是一份 x。",""],"plus-521":[1,"一元一次方程式","列式解應用題",1,"運費只收一次，未先扣掉就平分會把運費算入單價。",""],"plus-522":[2,"二元一次聯立方程式","代入消去",2,"代入時要替換整個未知數，求得另一個量後記得確認題目要哪一個。",""],"plus-523":[2,"二元一次聯立方程式","加減消去",2,"消去一個未知數後，另一個未知數的係數也要相加，不能只加等號右邊。",""],"plus-524":[2,"二元一次聯立方程式","票價問題",3,"全按半票算出的差額是補價總額，每張補的是票價差，不能除以全票價。",""],"plus-525":[2,"直角坐標與直線圖形","兩直線交點",2,"交點要同時滿足兩式，代入其中一式得到的 y 值不能當成 x 值。",""],"plus-526":[2,"直角坐標與直線圖形","坐標軸截距",1,"在 y 軸上的點是 x＝0，令 y＝0 求出的是另一個截距。",""],"plus-527":[2,"直角坐標與直線圖形","坐標平移",1,"向左改變橫坐標，向上改變縱坐標。正負方向對調就會移到另一側。",""],"plus-528":[2,"直角坐標與直線圖形","坐標對稱",1,"對稱軸方向的坐標保持不變，兩個坐標都變號是對原點對稱。",""],"plus-529":[2,"比與比例式","比例式",2,"全體對應兩個比值之和，直接用其中一個當分母算出的是部分對部分。",""],"plus-530":[2,"比與比例式","正比",1,"單價固定就成正比，只加長度的差會忽略每公尺的單價。",""],"plus-531":[2,"比與比例式","反比",1,"固定距離下速度越快時間越短，同方向放大兩者會改變總路程。",""],"plus-532":[2,"比與比例式","比例尺",2,"比例尺先得到相同長度單位，公分換公里須再除以十萬。",""],"plus-533":[2,"一元一次不等式","負數不等式",2,"除以負數時要同時反轉不等號，保留原方向會選到另一側的數。",""],"plus-534":[2,"一元一次不等式","整數解",1,"嚴格不等號不含端點，帶等號才計入端點。",""],"plus-535":[2,"一元一次不等式","預算上限",2,"先扣固定支出，剩餘金額只能買整件，四捨五入可能超支。",""],"plus-536":[2,"統計","平均數",2,"平均值乘筆數才是總和，直接從平均值扣已知數沒有意義。",""],"plus-537":[2,"統計","中位數",2,"偶數筆要先排序再平均中間兩個值，只選其中一個會偏大或偏小。",""],"plus-538":[2,"統計","圓形圖",1,"圓心角對應一整圈 360°，把百分率直接當角度會少乘整圈的角度。",""],"plus-539":[0,"梯形面積","平面圖形面積",1,"上下底相加乘高是兩個相同梯形拼成的面積，還要除以二。",""],"plus-540":[3,"乘法公式與多項式","和的平方",1,"一次項來自兩個交叉乘積，漏掉其中一項會少一半。",""],"plus-541":[3,"乘法公式與多項式","平方差公式",1,"和與差相乘得到兩平方之差，把差也寫成加會算得比整數平方更大。",""],"plus-542":[3,"乘法公式與多項式","多項式乘法",2,"一次項係數要把兩個一次項合併，不能混入二次項或常數項。",""],"plus-543":[3,"乘法公式與多項式","多項式減法",1,"減去整個多項式時，括號中每一項的正負都要改變。",""],"plus-544":[3,"乘法公式與多項式","多項式除法",2,"一次除式為零時的代入值才可求餘式，代入相反數會算到另一個值。",""],"plus-545":[3,"平方根與畢氏定理","主平方根",1,"根號表示非負平方根，負根只在求方程的所有解時才一起列出。",""],"plus-546":[3,"平方根與畢氏定理","估算平方根",1,"若整數的平方已超過被開方數，這個整數就太大了。",""],"plus-547":[3,"平方根與畢氏定理","最簡根式",2,"完全平方因數開根號後才移到根號外，原值直接移出會過大。",""],"plus-548":[3,"平方根與畢氏定理","根式乘法",1,"相同非負根式相乘得到被開方數，兩倍根式是相加的結果。",""],"plus-549":[3,"平方根與畢氏定理","畢氏定理",1,"對角線是斜邊，兩邊平方和還要開根號才是長度。",""],"plus-550":[3,"平方根與畢氏定理","直角邊長",2,"梯子是斜邊，求直角邊用平方差。用平方和會算得比梯子更長。",""],"plus-551":[3,"平方根與畢氏定理","兩點距離",2,"坐標差要分別平方，兩段位移絕對值相加算的是繞直角的路程。",""],"plus-552":[3,"因式分解","平方差分解",1,"兩個因式的常數要互為相反數，否則展開會多出一次項。",""],"plus-553":[3,"因式分解","十字交乘",2,"因式內兩個常數的和對應一次項係數，乘積才是常數項。",""],"plus-554":[3,"因式分解","提公因式",1,"提出的因式要能乘回原來每一項，只看次方而忽略係數不能還原。",""],"plus-555":[3,"一元二次方程式","因式分解解方程",2,"讓每個因式等於零，直接照抄括號內的常數會把根的符號弄反。",""],"plus-556":[3,"一元二次方程式","配方法",2,"配方要把一次項係數減半再平方，只減半得到的是括號裡的數。",""],"plus-557":[3,"一元二次方程式","二次方程應用",3,"方程的負根無法代表實際長度，還要辨認長、寬中哪一個較短。",""],"plus-558":[4,"數列與級數","等差數列",1,"第 n 項與首項之間只有 n－1 段，多加一次公差就到了下一項。",""],"plus-559":[4,"數列與級數","求公差",2,"兩項差要除以項次差，若把兩端都算成間隔就會多一段。",""],"plus-560":[4,"數列與級數","等差級數",3,"末排座位數只代表一排，全部座位需用首末平均乘排數。",""],"plus-561":[4,"數列與級數","等比數列",1,"從首項到第 n 項只乘 n－1 次公比，相加公比則是等差的算法。",""],"plus-562":[4,"一次函數","一次函數代值",1,"代入負的 x 時乘法先做，不能把常數也乘上 x。",""],"plus-563":[4,"一次函數","由兩點求變化率",2,"變化率是縱坐標差除以橫坐標差，倒過來就換了比較基準。",""],"plus-564":[4,"一次函數","一次函數應用",1,"固定費用只收一次，把固定費用乘上時數會重複計費。",""],"plus-565":[4,"三角形的基本性質","三角形內角和",1,"三角形內角和是 180°，已知兩角之和不是剩下的那個角。",""],"plus-566":[4,"三角形的基本性質","三角形外角",2,"外角等於兩個不相鄰內角和，180° 減外角只會得到相鄰內角。",""],"plus-567":[4,"三角形的基本性質","等腰三角形",1,"頂角扣掉後剩下的是兩個底角的總和，只求一角要再平分。",""],"plus-568":[4,"三角形的基本性質","三角形邊長",2,"兩短邊和必須嚴格大於長邊，等於時三點會排成一直線。",""],"plus-569":[4,"三角形的基本性質","多邊形內角和",1,"由一個頂點剖分會得到 n－2 個三角形，乘 n 會多算兩個。",""],"plus-570":[4,"三角形的基本性質","正多邊形外角",1,"外角繞行一周合計 360°，套內角和公式算到的是另一種角。",""],"plus-571":[4,"三角形的基本性質","全等對應邊",1,"按全等式的字母順序找對應頂點，圖上位置相近不一定是對應邊。",""],"plus-572":[4,"平行與四邊形","平行線同側內角",1,"平行線的同側內角互補，直接取相等混淆了同位角。",""],"plus-573":[4,"平行與四邊形","平行四邊形對角線",1,"平行四邊形對角線互相平分，交點到頂點只是一半。",""],"plus-574":[4,"平行與四邊形","菱形面積",1,"兩條對角線乘積是菱形面積的兩倍，不能直接當成底乘高。",""],"plus-575":[4,"線對稱與三角形","中垂線性質",2,"在中垂線上的點到兩端等距，並不表示到中點的距離也相等。",""],"plus-576":[5,"連比與相似形","連比分配",1,"分配總量時要除以全部份數，只除其中一份的比值會高估。",""],"plus-577":[5,"連比與相似形","連比合併",3,"兩個比的共同量要先化成相同份數，未通分就串接會改變比例。",""],"plus-578":[5,"連比與相似形","平行線比例",2,"平行線截比例要用對應線段，部分與全長不能在兩邊混著比。",""],"plus-579":[5,"連比與相似形","相似形周長",1,"周長是長度的總和，跟邊長同倍率，平方倍率適用於面積。",""],"plus-580":[5,"連比與相似形","相似形面積",2,"兩個方向的長度都會縮放，面積只乘一次邊長比會漏一個方向。",""],"plus-581":[5,"連比與相似形","影長測量",2,"同時同地的高度與影長成正比，把影長比顛倒會使高物反而變矮。",""],"plus-582":[5,"連比與相似形","直角三角形相似",3,"相似三角形先按相同角配邊，兩條鄰近線段未必是對應邊。",""],"plus-583":[5,"圓形","弦心距",2,"圓心到弦的垂線平分弦，直角三角形用的是半弦長。",""],"plus-584":[5,"圓形","切線長",2,"切點半徑垂直切線，圓心到外點是斜邊，直接減半徑得不到切線長。",""],"plus-585":[5,"圓形","等切線段",2,"只有同一圓外點引出的兩切線段等長，不能把整條邊都視作切線段。",""],"plus-586":[5,"圓形","圓周角",1,"同弧圓周角只有圓心角的一半，直接抄圓心角會多一倍。",""],"plus-587":[5,"圓形","圓內接四邊形",1,"圓內接四邊形的對角和是 180°，相鄰兩角不一定互補。",""],"plus-588":[5,"圓形","弧長",1,"弧長取圓周長的比例，使用圓面積會得到平方單位。",""],"plus-589":[5,"圓形","扇形面積",1,"扇形面積取整圓面積的比例，使用圓周長算出的是弧長。",""],"plus-590":[5,"三角形的三心","外心性質",1,"外心到三個頂點等距，到三邊等距的是內心。",""],"plus-591":[5,"三角形的三心","內心與面積",2,"以內切圓半徑為高分成三個三角形，周長乘半徑還要除以二。",""],"plus-592":[5,"三角形的三心","重心分中線",2,"重心把中線分成 2 比 1，平分中線的算法不適用。",""],"plus-593":[5,"三角形的三心","角平分線推理",3,"角平分只直接保證兩角相等，別先假設兩段邊長相等。",""],"plus-594":[6,"二次函數","二次函數頂點",1,"頂點式括號內為零時得到頂點的橫坐標，照抄括號內常數容易漏掉變號。",""],"plus-595":[6,"二次函數","對稱軸",1,"對稱軸是直線 x 等於頂點橫坐標，不是頂點的縱坐標。",""],"plus-596":[6,"二次函數","函數最大值",1,"開口向下時平方項至多為零，把頂點橫坐標當最大值會混淆 x 和 y。",""],"plus-597":[6,"二次函數","配方求最小值",2,"配方補進的常數要再扣回，否則會使整條曲線上下平移。",""],"plus-598":[6,"二次函數","對稱點",2,"兩對稱點的橫坐標平均在對稱軸上，把軸當成另一個點只移動了一半。",""],"plus-599":[6,"二次函數","拋物線通過一點",2,"已知點要同時代入 x、y，交換坐標會改變函數的條件。",""],"plus-600":[6,"二次函數","最大面積",3,"頂點的橫坐標表示達到最大值時的尺寸，還要代回才能得到面積。",""],"plus-601":[6,"統計","全距",1,"全距用最大值減最小值，中間兩個四分位數相減只算中間一半。",""],"plus-602":[6,"統計","四分位距",2,"四分位距只看上、下四分位數之差，最大值減最小值是全距。",""],"plus-603":[6,"統計","資料平移",2,"每一筆都移動相同數量時，兩筆的差保持不變，別把平移量也加到差距。",""],"plus-604":[2,"統計與平均數","加權平均數",2,"權重不同就不能直接平均各組平均數，必須按權重計算總量。",""],"plus-605":[6,"機率","古典機率",1,"分母要包含所有等可能結果，只算不符合的結果會變成兩類的比值。",""],"plus-606":[6,"機率","骰子點數",2,"兩顆骰子的交換次序通常是不同結果，只列點數和會忽略出現次數。",""],"plus-607":[6,"機率","餘事件",2,"求至少一次時用 1 減完全沒發生的機率，直接相加可能重複計數。",""],"plus-608":[6,"機率","不放回取球",3,"不放回時第二次總數已減少，沿用第一次分母會低估第二次指定球的機率。",""],"plus-609":[6,"立體圖形","空間線段",3,"空間對角線還包含高度，平面對角線只跨過兩個方向。",""],"plus-610":[6,"立體圖形","柱體表面積",2,"表面積要加所有外露面，只算側面會少算兩個底面。",""],"plus-611":[6,"立體圖形","錐體體積",2,"錐體是同底同高柱體體積的三分之一，直接用底面積乘高會多三倍。",""],"plus-612":[1,"整數運算","數線與距離",1,"兩點若分居海平面上下，直接相減兩段長度會漏算其中一段。",""],"plus-613":[1,"整數運算","整數加減",1,"減去負數相當於加上正數，保留原負號會算小。",""],"plus-614":[1,"整數運算","整數四則",1,"先做乘法。若先加再乘，就把沒有括號的第一項也乘進去了。",""],"plus-615":[1,"整數運算","絕對值",2,"絕對值代表距離，向左和向右各有一解。向左得到的是較小解。",""],"plus-616":[1,"整數運算","負數的平方",1,"括號裡的負數平方為正，第二項前的減號不在平方內。",""],"plus-617":[1,"整數運算","指數律",1,"同底數相乘要加指數，相乘指數是乘方再乘方時的規則。",""],"plus-618":[1,"因數與分數","質因數分解",1,"指數是質因數出現的次數，不是所有質因數的個數。",""],"plus-619":[1,"因數與分數","最大公因數",2,"最大袋數須同時整除兩種顆數，取公倍數反而會超出現有數量。",""],"plus-620":[1,"因數與分數","最小公倍數",2,"兩個週期都要走完整數次。公因數比週期小，兩燈還沒再次同時亮。",""],"plus-621":[1,"因數與分數","因數個數",2,"只數質因數會漏掉 1、這個數本身和其他合成因數。",""],"plus-622":[1,"因數與分數","分數加法",1,"分母代表每份大小，分母也相加會改變每份的大小。",""],"plus-623":[1,"因數與分數","分數除法",1,"只把除數取倒數，直接相乘算到的是乘積。",""],"plus-624":[1,"分數運算","分數應用",2,"後一次用量的基準要看題目寫的是全部還是剩下的，兩個分母代表的總量可能不同。",""],"plus-625":[1,"科學記號","科學記號",1,"指數看小數點移動的位數，不能只數末尾的零。",""],"plus-626":[1,"一元一次方程式","代數式代值",1,"代入負數時連同負號加括號，負數的平方為正，但一次項仍要保留負號。",""],"plus-627":[1,"一元一次方程式","合併同類項",1,"括號外的負號要分配給每一項，常數不能與 x 的係數合併。",""],"plus-628":[1,"一元一次方程式","一元一次方程式",2,"只移動常數卻沒有合併等號兩邊的 x 項，得到的還不是一份 x。",""],"plus-629":[1,"一元一次方程式","列式解應用題",1,"運費只收一次，未先扣掉就平分會把運費算入單價。",""],"plus-630":[2,"二元一次聯立方程式","代入消去",2,"代入時要替換整個未知數，求得另一個量後記得確認題目要哪一個。",""],"plus-631":[2,"二元一次聯立方程式","加減消去",2,"消去一個未知數後，另一個未知數的係數也要相加，不能只加等號右邊。",""],"plus-632":[2,"二元一次聯立方程式","票價問題",3,"全按半票算出的差額是補價總額，每張補的是票價差，不能除以全票價。",""],"plus-633":[2,"直角坐標與直線圖形","兩直線交點",2,"交點要同時滿足兩式，代入其中一式得到的 y 值不能當成 x 值。",""],"plus-634":[2,"直角坐標與直線圖形","坐標軸截距",1,"在 y 軸上的點是 x＝0，令 y＝0 求出的是另一個截距。",""],"plus-635":[2,"直角坐標與直線圖形","坐標平移",1,"向左改變橫坐標，向上改變縱坐標。正負方向對調就會移到另一側。",""],"plus-636":[2,"直角坐標與直線圖形","坐標對稱",1,"對稱軸方向的坐標保持不變，兩個坐標都變號是對原點對稱。",""],"plus-637":[2,"比與比例式","比例式",2,"全體對應兩個比值之和，直接用其中一個當分母算出的是部分對部分。",""],"plus-638":[2,"比與比例式","正比",1,"單價固定就成正比，只加長度的差會忽略每公尺的單價。",""],"plus-639":[2,"比與比例式","反比",1,"固定距離下速度越快時間越短，同方向放大兩者會改變總路程。",""],"plus-640":[2,"比與比例式","比例尺",2,"比例尺先得到相同長度單位，公分換公里須再除以十萬。",""],"plus-641":[2,"一元一次不等式","負數不等式",2,"除以負數時要同時反轉不等號，保留原方向會選到另一側的數。",""],"plus-642":[2,"一元一次不等式","整數解",1,"嚴格不等號不含端點，帶等號才計入端點。",""],"plus-643":[2,"一元一次不等式","預算上限",2,"先扣固定支出，剩餘金額只能買整件，四捨五入可能超支。",""],"plus-644":[2,"統計","平均數",2,"平均值乘筆數才是總和，直接從平均值扣已知數沒有意義。",""],"plus-645":[2,"統計","中位數",2,"偶數筆要先排序再平均中間兩個值，只選其中一個會偏大或偏小。",""],"plus-646":[2,"統計","圓形圖",1,"圓心角對應一整圈 360°，把百分率直接當角度會少乘整圈的角度。",""],"plus-647":[0,"梯形面積","平面圖形面積",1,"上下底相加乘高是兩個相同梯形拼成的面積，還要除以二。",""],"plus-648":[3,"乘法公式與多項式","和的平方",1,"一次項來自兩個交叉乘積，漏掉其中一項會少一半。",""],"plus-649":[3,"乘法公式與多項式","平方差公式",1,"和與差相乘得到兩平方之差，把差也寫成加會算得比整數平方更大。",""],"plus-650":[3,"乘法公式與多項式","多項式乘法",2,"一次項係數要把兩個一次項合併，不能混入二次項或常數項。",""],"plus-651":[3,"乘法公式與多項式","多項式減法",1,"減去整個多項式時，括號中每一項的正負都要改變。",""],"plus-652":[3,"乘法公式與多項式","多項式除法",2,"一次除式為零時的代入值才可求餘式，代入相反數會算到另一個值。",""],"plus-653":[3,"平方根與畢氏定理","主平方根",1,"根號表示非負平方根，負根只在求方程的所有解時才一起列出。",""],"plus-654":[3,"平方根與畢氏定理","估算平方根",1,"若整數的平方已超過被開方數，這個整數就太大了。",""],"plus-655":[3,"平方根與畢氏定理","最簡根式",2,"完全平方因數開根號後才移到根號外，原值直接移出會過大。",""],"plus-656":[3,"平方根與畢氏定理","根式乘法",1,"相同非負根式相乘得到被開方數，兩倍根式是相加的結果。",""],"plus-657":[3,"平方根與畢氏定理","畢氏定理",1,"對角線是斜邊，兩邊平方和還要開根號才是長度。",""],"plus-658":[3,"平方根與畢氏定理","直角邊長",2,"梯子是斜邊，求直角邊用平方差。用平方和會算得比梯子更長。",""],"plus-659":[3,"平方根與畢氏定理","兩點距離",2,"坐標差要分別平方，兩段位移絕對值相加算的是繞直角的路程。",""],"plus-660":[3,"因式分解","平方差分解",1,"兩個因式的常數要互為相反數，否則展開會多出一次項。",""],"plus-661":[3,"因式分解","十字交乘",2,"因式內兩個常數的和對應一次項係數，乘積才是常數項。",""],"plus-662":[3,"因式分解","提公因式",1,"提出的因式要能乘回原來每一項，只看次方而忽略係數不能還原。",""],"plus-663":[3,"一元二次方程式","因式分解解方程",2,"讓每個因式等於零，直接照抄括號內的常數會把根的符號弄反。",""],"plus-664":[3,"一元二次方程式","配方法",2,"配方要把一次項係數減半再平方，只減半得到的是括號裡的數。",""],"plus-665":[3,"一元二次方程式","二次方程應用",3,"方程的負根無法代表實際長度，還要辨認長、寬中哪一個較短。",""],"plus-666":[4,"數列與級數","等差數列",1,"第 n 項與首項之間只有 n－1 段，多加一次公差就到了下一項。",""],"plus-667":[4,"數列與級數","求公差",2,"兩項差要除以項次差，若把兩端都算成間隔就會多一段。",""],"plus-668":[4,"數列與級數","等差級數",3,"末排座位數只代表一排，全部座位需用首末平均乘排數。",""],"plus-669":[4,"數列與級數","等比數列",1,"從首項到第 n 項只乘 n－1 次公比，相加公比則是等差的算法。",""],"plus-670":[4,"一次函數","一次函數代值",1,"代入負的 x 時乘法先做，不能把常數也乘上 x。",""],"plus-671":[4,"一次函數","由兩點求變化率",2,"變化率是縱坐標差除以橫坐標差，倒過來就換了比較基準。",""],"plus-672":[4,"一次函數","一次函數應用",1,"固定費用只收一次，把固定費用乘上時數會重複計費。",""],"plus-673":[4,"三角形的基本性質","三角形內角和",1,"三角形內角和是 180°，已知兩角之和不是剩下的那個角。",""],"plus-674":[4,"三角形的基本性質","三角形外角",2,"外角等於兩個不相鄰內角和，180° 減外角只會得到相鄰內角。",""],"plus-675":[4,"三角形的基本性質","等腰三角形",1,"頂角扣掉後剩下的是兩個底角的總和，只求一角要再平分。",""],"plus-676":[4,"三角形的基本性質","三角形邊長",2,"兩短邊和必須嚴格大於長邊，等於時三點會排成一直線。",""],"plus-677":[4,"三角形的基本性質","多邊形內角和",1,"由一個頂點剖分會得到 n－2 個三角形，乘 n 會多算兩個。",""],"plus-678":[4,"三角形的基本性質","正多邊形外角",1,"外角繞行一周合計 360°，套內角和公式算到的是另一種角。",""],"plus-679":[4,"三角形的基本性質","全等對應邊",1,"按全等式的字母順序找對應頂點，圖上位置相近不一定是對應邊。",""],"plus-680":[4,"平行與四邊形","平行線同側內角",1,"平行線的同側內角互補，直接取相等混淆了同位角。",""],"plus-681":[4,"平行與四邊形","平行四邊形對角線",1,"平行四邊形對角線互相平分，交點到頂點只是一半。",""],"plus-682":[4,"平行與四邊形","菱形面積",1,"兩條對角線乘積是菱形面積的兩倍，不能直接當成底乘高。",""],"plus-683":[4,"線對稱與三角形","中垂線性質",2,"在中垂線上的點到兩端等距，並不表示到中點的距離也相等。",""],"plus-684":[5,"連比與相似形","連比分配",1,"分配總量時要除以全部份數，只除其中一份的比值會高估。",""],"plus-685":[5,"連比與相似形","連比合併",3,"兩個比的共同量要先化成相同份數，未通分就串接會改變比例。",""],"plus-686":[5,"連比與相似形","平行線比例",2,"平行線截比例要用對應線段，部分與全長不能在兩邊混著比。",""],"plus-687":[5,"連比與相似形","相似形周長",1,"周長是長度的總和，跟邊長同倍率，平方倍率適用於面積。",""],"plus-688":[5,"連比與相似形","相似形面積",2,"兩個方向的長度都會縮放，面積只乘一次邊長比會漏一個方向。",""],"plus-689":[5,"連比與相似形","影長測量",2,"同時同地的高度與影長成正比，把影長比顛倒會使高物反而變矮。",""],"plus-690":[5,"連比與相似形","直角三角形相似",3,"相似三角形先按相同角配邊，兩條鄰近線段未必是對應邊。",""],"plus-691":[5,"圓形","弦心距",2,"圓心到弦的垂線平分弦，直角三角形用的是半弦長。",""],"plus-692":[5,"圓形","切線長",2,"切點半徑垂直切線，圓心到外點是斜邊，直接減半徑得不到切線長。",""],"plus-693":[5,"圓形","等切線段",2,"只有同一圓外點引出的兩切線段等長，不能把整條邊都視作切線段。",""],"plus-694":[5,"圓形","圓周角",1,"同弧圓周角只有圓心角的一半，直接抄圓心角會多一倍。",""],"plus-695":[5,"圓形","圓內接四邊形",1,"圓內接四邊形的對角和是 180°，相鄰兩角不一定互補。",""],"plus-696":[5,"圓形","弧長",1,"弧長取圓周長的比例，使用圓面積會得到平方單位。",""],"plus-697":[5,"圓形","扇形面積",1,"扇形面積取整圓面積的比例，使用圓周長算出的是弧長。",""],"plus-698":[5,"三角形的三心","外心性質",1,"外心到三個頂點等距，到三邊等距的是內心。",""],"plus-699":[5,"三角形的三心","內心與面積",2,"以內切圓半徑為高分成三個三角形，周長乘半徑還要除以二。",""],"plus-700":[5,"三角形的三心","重心分中線",2,"重心把中線分成 2 比 1，平分中線的算法不適用。",""],"plus-701":[5,"三角形的三心","角平分線推理",3,"角平分只直接保證兩角相等，別先假設兩段邊長相等。",""],"plus-702":[6,"二次函數","二次函數頂點",1,"頂點式括號內為零時得到頂點的橫坐標，照抄括號內常數容易漏掉變號。",""],"plus-703":[6,"二次函數","對稱軸",1,"對稱軸是直線 x 等於頂點橫坐標，不是頂點的縱坐標。",""],"plus-704":[6,"二次函數","函數最大值",1,"開口向下時平方項至多為零，把頂點橫坐標當最大值會混淆 x 和 y。",""],"plus-705":[6,"二次函數","配方求最小值",2,"配方補進的常數要再扣回，否則會使整條曲線上下平移。",""],"plus-706":[6,"二次函數","對稱點",2,"兩對稱點的橫坐標平均在對稱軸上，把軸當成另一個點只移動了一半。",""],"plus-707":[6,"二次函數","拋物線通過一點",2,"已知點要同時代入 x、y，交換坐標會改變函數的條件。",""],"plus-708":[6,"二次函數","最大面積",3,"頂點的橫坐標表示達到最大值時的尺寸，還要代回才能得到面積。",""],"plus-709":[6,"統計","全距",1,"全距用最大值減最小值，中間兩個四分位數相減只算中間一半。",""],"plus-710":[6,"統計","四分位距",2,"四分位距只看上、下四分位數之差，最大值減最小值是全距。",""],"plus-711":[6,"統計","資料平移",2,"每一筆都移動相同數量時，兩筆的差保持不變，別把平移量也加到差距。",""],"plus-712":[2,"統計與平均數","加權平均數",2,"權重不同就不能直接平均各組平均數，必須按權重計算總量。",""],"plus-713":[6,"機率","古典機率",1,"分母要包含所有等可能結果，只算不符合的結果會變成兩類的比值。",""],"plus-714":[6,"機率","骰子點數",2,"兩顆骰子的交換次序通常是不同結果，只列點數和會忽略出現次數。",""],"plus-715":[6,"機率","餘事件",2,"求至少一次時用 1 減完全沒發生的機率，直接相加可能重複計數。",""],"plus-716":[6,"機率","不放回取球",3,"不放回時第二次總數已減少，沿用第一次分母會低估第二次指定球的機率。",""],"plus-717":[6,"立體圖形","空間線段",3,"空間對角線還包含高度，平面對角線只跨過兩個方向。",""],"plus-718":[6,"立體圖形","柱體表面積",2,"表面積要加所有外露面，只算側面會少算兩個底面。",""],"plus-719":[6,"立體圖形","錐體體積",2,"錐體是同底同高柱體體積的三分之一，直接用底面積乘高會多三倍。",""],"port-26":[2,"統計","存量差",1,"",""],"port-27":[2,"統計","流量逆推",2,"",""],"port-28":[2,"統計","比率與時間",3,"",""],"port-29":[2,"二元一次聯立方程式","聯立應用",3,"",""],"port-30":[5,"相似形","相似與面積",3,"",""],"port-31":[0,"數量與運算","無條件進位與最低運費",3,"",""],"c-01":[0,"記敘文閱讀","轉折與文意主旨",1,"",""],"c-02":[0,"論說文閱讀","論證與對比手法",1,"",""],"c-03":[0,"修辭","譬喻的喻體與本體",1,"",""],"c-04":[0,"樂府詩","古今詞義「走」",1,"今天常說的步行，在古文中多以「行」表達。此處兩兔並跑，才難辨雄雌。","樂府民歌〈木蘭詩〉"],"c-05":[0,"成語","成語語境誤用辨析",1,"",""],"c-06":[0,"記敘文閱讀","短文推論與證據",1,"",""],"c-07":[0,"記敘文閱讀","人物態度轉變",2,"",""],"c-08":[0,"記敘文閱讀","寓意延伸",2,"",""],"c-09":[1,"論語選","文言虛詞「之」判讀",1,"","《論語・學而》首句"],"c-10":[0,"比較閱讀","比較兩段觀點差異",2,"",""],"c-11":[6,"一棵開花的樹","現代詩意象",2,"","席慕蓉〈一棵開花的樹〉"],"c-12":[6,"項鍊","小說伏筆與轉折",2,"若讀者一開始就知道項鍊是假的，便少了末尾反轉的效果。","莫泊桑〈項鍊〉"],"c-13":[4,"為學一首示子姪","文言常見字義「去」",1,"","彭端淑〈為學一首示子姪〉"],"c-14":[0,"複句","轉折句判讀",1,"",""],"c-15":[0,"文言閱讀","文言實詞與文意理解",2,"",""],"c-16":[0,"文言閱讀","文言對話與人物觀點",2,"",""],"c-17":[0,"文言閱讀","文言時間詞與語境",1,"",""],"c-18":[0,"論說文閱讀","議論文論點判讀",3,"",""],"c-19":[0,"論說文閱讀","詞句深層含義",3,"",""],"c-20":[0,"論說文閱讀","寫作策略與結構",3,"",""],"c-21":[0,"抒情散文","感官摹寫與景物",2,"",""],"c-22":[0,"抒情散文","人物情懷推論",2,"",""],"c-23":[0,"抒情散文","修辭辨識：聽覺與嗅覺",2,"",""],"c-24":[0,"文言寓言","文言寓意比較",3,"",""],"c-25":[0,"文言寓言","多音字「鮮」與文意",2,"",""],"c-26":[0,"字形","錯別字辨析",1,"",""],"c-27":[0,"語病","語病與冗詞",1,"",""],"c-28":[0,"標點符號","標點符號運用",1,"",""],"c-29":[0,"文言實詞","文言一詞多義「故」",2,"",""],"c-30":[5,"對聯","對聯平仄與對仗",2,"",""],"c-31":[4,"書信與便條","書信稱謂與敬辭",1,"寫給老師要用適合師長的敬語。祝賀開業或用於平輩的問候，和收信人的身分不合。",""],"c-32":[0,"字音","多音字辨析",2,"",""],"c-33":[0,"論說文閱讀","論說文舉例效力",2,"",""],"c-34":[0,"現代詩","新詩意象解讀",2,"",""],"c-35":[0,"古典詩歌","古詩季節判讀",2,"","蘇軾〈贈劉景文〉"],"c-36":[4,"陋室銘與文言句法","文言倒裝與翻譯",3,"","劉禹錫〈陋室銘〉末句"],"c-37":[6,"曲選","曲選特色",1,"",""],"c-38":[0,"小說","小說視角辨析",1,"",""],"c-39":[0,"修辭","詞性判斷：轉品",2,"",""],"c-40":[0,"論證","邏輯推論：必要與充分",3,"",""],"c-41":[0,"愛蓮說","托物言志與象徵",2,"","周敦頤〈愛蓮說〉"],"c-42":[0,"篇章結構","句子重組與脈絡",3,"",""],"cm-01":[0,"字形","成語用字辨析",1,"",""],"cm-02":[0,"修辭","修辭判讀",1,"",""],"cm-03":[0,"詞義","一詞多義與語境",2,"",""],"cm-04":[0,"標點符號","標點與句讀",2,"",""],"cm-05":[0,"文言寓言","古今詞義「顏色」",1,"","《列子・說符》亡斧寓言"],"cm-06":[0,"文言寓言","主旨寓意",1,"","《列子・說符》亡斧寓言"],"cm-07":[5,"對聯","對聯判斷",1,"",""],"cm-08":[0,"題辭","題辭應用",1,"",""],"cm-09":[0,"散文閱讀","句子主旨",2,"",""],"cm-10":[4,"書信與便條","書信稱謂",1,"",""],"cm-11":[0,"論說文閱讀","議論證據",3,"",""],"cm-12":[0,"論說文閱讀","論點與情境應用",2,"",""],"cm-13":[0,"近體詩","古典詩格律",1,"",""],"cm-14":[0,"論證","邏輯謬誤",3,"",""],"cm-15":[0,"比較閱讀","跨文本比較",3,"",""],"cm-16":[0,"寫作","寫作策略",3,"",""],"cm-17":[0,"文言虛詞","文言虛詞",1,"",""],"cm-18":[0,"修辭","語氣判讀",1,"",""],"wx-0":[1,"修辭","轉化與擬人",1,"句中沒有用另一事物比喻溪水，而是直接賦予它人的動作，因此不用譬喻。",""],"wx-1":[1,"成語","成語「積少成多」",1,"",""],"wx-2":[2,"複句","轉折連詞",1,"",""],"wx-3":[1,"論語選","通假字「說」與「悅」",1,"這裡的「說」不能解成說話，前句談的是溫習後的感受。","《論語・學而》"],"wx-4":[3,"古典詩歌","形容詞轉品為動詞",2,"","王安石〈泊船瓜洲〉"],"wx-5":[4,"論說文閱讀","舉例論證",1,"",""],"wx-6":[0,"岳陽樓記","先憂後樂的胸襟",2,"","范仲淹〈岳陽樓記〉"],"wx-7":[0,"應用文閱讀","告示中的例外條件",1,"",""],"wx-8":[0,"醉翁亭記","結構助詞「之」",2,"","歐陽脩〈醉翁亭記〉"],"wx-9":[0,"論說文閱讀","引述異見與反駁",2,"",""],"wx-10":[0,"小說","物件與人物情感",1,"",""],"wx-11":[0,"複句","同一事件的兩面性",1,"",""],"wx-12":[0,"修辭","對偶與句式結構",1,"",""],"wx-13":[0,"成語","成語「言簡意賅」",1,"",""],"port-1":[0,"記敘文閱讀","敘事線索",3,"",""],"port-2":[0,"記敘文閱讀","態度轉折",3,"",""],"port-3":[0,"記敘文閱讀","跨段推論",3,"",""],"port-4":[0,"文言閱讀","文言實詞「直」",1,"",""],"port-5":[0,"文言閱讀","因果推論",2,"",""],"port-6":[0,"文言閱讀","人物評價",3,"",""],"port-7":[0,"複句","文意轉折",1,"",""],"s13-chinese-3":[3,"修辭","擬人修辭",1,"",""],"s13-chinese-4":[4,"散文閱讀","敘述觀點的轉折",2,"",""],"s-01":[5,"公民・貨幣與支付","科技發展與支付工具",1,"",""],"s-02":[5,"歷史・科學與啟蒙時代","工業革命與工廠制度",1,"",""],"s-03":[5,"地理・中南美洲","中南美洲經濟與產業",2,"",""],"s-04":[1,"地理・臺灣的氣候","臺灣氣候與季風",1,"",""],"s-05":[1,"地理・位置與地圖","地圖比例尺概念",1,"同樣長度在分母較小的圖上代表較短的實際距離，不能只比較分母大小就把比例尺順序顛倒。",""],"s-06":[2,"歷史・日治臺灣","史料判讀：一手與二手",1,"",""],"s-07":[5,"歷史・科學與啟蒙時代","啟蒙與美國法國革命",1,"",""],"s-08":[5,"公民・選擇與成本","機會成本與選擇",3,"",""],"s-09":[3,"公民・權力分立","五權分立與權力制衡",1,"行政院負責提出預算及執行政策，不能自己審議通過所提預算。",""],"s-10":[5,"公民・貨幣與支付","通貨膨脹與購買力",1,"鈔票面額未改變並不表示購買力不變，同樣的錢能買到的商品減少了。",""],"s-11":[0,"地理・地名與環境","臺灣地名與環境",1,"",""],"s-12":[6,"公民・媒體與資訊","媒體識讀",1,"",""],"s-13":[2,"歷史・日治臺灣","日治時期糖業與運輸",1,"",""],"s-14":[5,"公民・市場與價格","需求法則",1,"",""],"s-15":[1,"地理・臺灣的氣候","氣候圖判讀與季風",2,"",""],"s-16":[1,"地理・臺灣的氣候","氣候與農業活動",2,"",""],"s-17":[5,"公民・市場與價格","價格高於均衡與供給過剩",2,"供不應求出現在低於均衡價格時，圖中的 P1 卻在均衡價格以上。",""],"s-18":[5,"公民・市場與價格","需求曲線移動因素",2,"",""],"s-19":[2,"地理・臺灣的人口","高齡社會與人口比例",1,"",""],"s-20":[2,"地理・臺灣的人口","人口轉型政策因應",3,"",""],"s-21":[1,"歷史・清帝國時期的臺灣","清代開港通商背景",2,"",""],"s-22":[1,"歷史・清帝國時期的臺灣","大稻埕與聚落變遷",2,"",""],"s-23":[1,"歷史・清帝國時期的臺灣","早期出口物產與地形",1,"",""],"s-24":[1,"歷史・臺灣史前文化","十三行文化與鐵器",1,"長濱文化的代表是打製石器，圓山與卑南屬新石器時代，都不符合煉鐵線索。",""],"s-25":[1,"地理・位置與地圖","經緯度與時區",1,"加八小時會得到 20:00，那是把換算方向顛倒了。",""],"s-26":[5,"歷史・大航海時代","地理大發現與物種交換",1,"",""],"s-27":[5,"歷史・近代歐洲的興起","歐洲宗教改革與印刷術",1,"",""],"s-28":[5,"歷史・近代歐洲的興起","文藝復興核心精神",1,"",""],"s-29":[4,"公民・法律責任","刑事／民事／行政責任",3,"",""],"s-30":[3,"公民・憲法與人權","憲法基本人權",1,"",""],"s-31":[5,"地理・中南美洲","殖民歷史與宗教傳播",1,"",""],"s-32":[3,"地理・中國的自然環境","東亞季風與雨熱同期",1,"",""],"s-33":[3,"公民・中央與地方政府","地方自治與中央分工",1,"",""],"s-34":[0,"公民・外部成本","外部效果（外部成本）",3,"",""],"s-35":[5,"歷史・科學與啟蒙時代","啟蒙思想與三權分立",1,"",""],"s-36":[1,"歷史・清帝國時期的臺灣","清代臺灣水利與拓墾",1,"",""],"s-37":[5,"公民・分工與貿易","全球化與國際分工",1,"",""],"s-38":[4,"公民・民事權利","智慧財產權與著作權",1,"",""],"s-39":[2,"地理・臺灣的產業","地形類型與聚落",1,"",""],"s-40":[5,"公民・分工與貿易","比較利益原則",3,"",""],"s-41":[2,"歷史・日治臺灣","日治皇民化運動時期",1,"",""],"s-42":[5,"公民・匯率與貿易","匯率變動對出口影響",3,"",""],"sm-01":[1,"地理・臺灣的位置","經緯度",1,"",""],"sm-02":[1,"歷史・臺灣史前文化","史前文化",1,"新石器時代能製陶、磨石，仍不能用來解釋冶鐵爐與鐵渣。",""],"sm-03":[3,"公民・憲法與人權","權利義務",1,"",""],"sm-04":[1,"地理・臺灣的水文","河川特徵",1,"",""],"sm-05":[1,"歷史・清帝國時期的臺灣","清領水利",1,"",""],"sm-06":[3,"公民・中央與地方政府","地方自治",1,"",""],"sm-07":[3,"地理・中國的自然環境","中國氣候",1,"",""],"sm-08":[3,"歷史・隋唐制度","科舉制度",1,"",""],"sm-09":[3,"公民・權力分立","五院權力",1,"",""],"sm-10":[4,"公民・民事契約","法院與訴訟",1,"",""],"sm-11":[3,"歷史・晚清的變革","清末自強與維新",3,"",""],"sm-12":[3,"地理・中國的自然環境","地形與農業",1,"",""],"sm-13":[5,"歷史・科學與啟蒙時代","工業革命",1,"",""],"sm-14":[5,"公民・選擇與成本","機會成本",1,"",""],"sm-15":[5,"地理・歐洲","歐洲聯盟",1,"",""],"sm-16":[5,"公民・貨幣與支付","通貨膨脹",1,"",""],"sm-17":[6,"歷史・戰後世界","冷戰兩極",1,"",""],"sm-18":[5,"公民・分工與貿易","全球化議題",1,"",""],"wx-14":[1,"地理・位置與地圖","地圖比例尺換算",1,"",""],"wx-15":[3,"公民・中央與地方政府","地方議會的預算審議權",1,"",""],"wx-16":[3,"地理・中國的自然環境","夏季季風的水氣來源",1,"",""],"wx-17":[4,"公民・民事契約","借用契約與民事糾紛",1,"",""],"wx-18":[5,"公民・選擇與成本","機會成本與次佳選擇",1,"",""],"wx-19":[5,"公民・分工與貿易","進口關稅與國內生產者",2,"",""],"wx-20":[6,"歷史・戰後世界","冷戰與軍事同盟",1,"",""],"wx-21":[5,"公民・分工與貿易","跨國生產與國際分工",1,"",""],"wx-22":[5,"地理・中南美洲","智利的相對位置",1,"",""],"wx-23":[5,"公民・匯率與貿易","新臺幣升值與進口購買力",2,"",""],"wx-24":[6,"地理・資源與永續","漁業資源保育",1,"",""],"port-14":[0,"地理・統計圖表","長條圖的最大值",1,"",""],"port-15":[0,"地理・統計圖表","往返人次的差額",2,"",""],"port-16":[0,"地理・統計圖表","圖表推論的限制",3,"",""],"port-17":[2,"地理・臺灣的產業","產業分級與加工業",1,"",""],"port-18":[5,"公民・選擇與成本","機會成本",1,"",""],"port-19":[2,"地理・人口與聚落","成長率的比較基準",3,"",""],"s13-social-1":[1,"地理・位置與地圖","比例尺",1,"",""],"s13-social-2":[2,"地理・臺灣的人口","自然增加與社會增加",2,"",""],"s13-social-3":[3,"地理・中國的自然環境","地勢與水系",1,"",""],"s13-social-4":[4,"地理・南亞","南亞季風與地形雨",2,"",""],"n-01":[5,"太空與地球","晝夜長短與地軸傾斜",1,"",""],"n-02":[5,"太空與地球","月食與日地月位置",1,"",""],"n-03":[5,"地球內部的變動與地史","板塊運動與地震",1,"",""],"n-04":[1,"科學方法","實驗設計與變因判斷",1,"",""],"n-05":[3,"基本測量","密度計算與單位",1,"用體積除以質量算出的是密度的倒數，單位也會變成 cm³/g。",""],"n-06":[3,"波動與聲音","聲音傳播與介質",1,"無線電波能穿過真空，聲波需要介質，不能把兩種波混為一談。",""],"n-07":[2,"生物與環境","捕食關係與族群變化",1,"",""],"n-08":[5,"太空與地球","月相與月食條件",1,"",""],"n-09":[3,"溫度與熱","熱傳播方式",1,"傳導和對流都需要介質，無法說明能量如何跨越太陽與地球間的真空。",""],"n-10":[4,"酸鹼鹽","酸鹼指示劑與石蕊試紙",1,"鹼性溶液才會使紅色石蕊試紙變藍，中性溶液不使它變色。",""],"n-11":[6,"電流與生活","電流熱效應與用電安全",1,"",""],"n-12":[6,"複雜多變的天氣","氣團與鋒面",1,"",""],"n-13":[5,"我們身邊的大地","地殼變動與岩石",1,"",""],"n-14":[4,"力與浮力","密度與浮沉判斷",1,"",""],"n-15":[3,"溫度與熱","狀態變化與吸熱潛熱",2,"",""],"n-16":[3,"溫度與熱","沸點判斷與狀態",1,"",""],"n-17":[5,"探索電的世界","並聯電路電壓與電流",3,"",""],"n-18":[6,"電流與生活","總電流與電功率",3,"",""],"n-19":[2,"生物與環境","食物網角色與能量流向",1,"",""],"n-20":[2,"生物與環境","捕食者與食物網的連鎖效應",3,"",""],"n-21":[3,"基本測量","M-V 圖斜率與密度",2,"",""],"n-22":[3,"基本測量","密度換算質量",2,"",""],"n-23":[1,"生物體的營養","酵素活性與溫度實驗",2,"",""],"n-24":[1,"生物體的營養","控制變因與對照組",3,"",""],"n-25":[5,"力與運動","力與加速度：牛頓第二定律",1,"",""],"n-26":[5,"力與運動","自由落體與重力加速度",1,"",""],"n-27":[5,"功與機械應用","力做功與位移",1,"",""],"n-28":[1,"細胞與生命","細胞構造與功能",1,"",""],"n-29":[2,"遺傳","遺傳與顯隱性機率",2,"",""],"n-30":[1,"生物體的營養","光合作用的氣體交換",1,"吸氧和釋出二氧化碳描述的是細胞呼吸，題目指定光合作用。",""],"n-31":[4,"化學反應","化學反應與質量守恆",1,"",""],"n-32":[4,"化學反應","莫耳數概念",1,"18 是每莫耳水的公克數，把樣品質量乘以 18 會把換算方向弄反。",""],"n-33":[4,"酸鹼鹽","酸鹼中和與溫度變化",3,"",""],"n-34":[5,"功與機械應用","槓桿原理與省力",2,"",""],"n-35":[5,"太空與地球","地球自轉與晝夜",1,"",""],"n-36":[5,"太空與地球","潮汐與滿潮週期",3,"",""],"n-37":[6,"複雜多變的天氣","大氣層分層與臭氧",1,"",""],"n-38":[3,"光、影像與顏色","凹凸透鏡成像",1,"",""],"n-39":[5,"地球內部的變動與地史","地震規模與震度",1,"",""],"n-40":[1,"生物體的運輸","人體血液循環路徑",2,"",""],"n-41":[6,"生活中的電與磁","電磁感應條件",1,"",""],"n-42":[3,"物質的世界","物理變化與化學變化",1,"",""],"nm-01":[1,"植物的運輸","氣孔與保衛細胞",1,"",""],"nm-02":[1,"生物體的營養","消化酵素",1,"",""],"nm-03":[2,"遺傳","遺傳與棋盤格",2,"",""],"nm-04":[1,"生物體的營養","光合作用與遮光實驗",1,"溫度和二氧化碳濃度要盡量保持相同，否則無法判斷遮光的效果。",""],"nm-05":[1,"生物體的運輸","血管比較",1,"",""],"nm-06":[1,"協調作用","神經反射",1,"",""],"nm-07":[3,"基本測量","密度與單位",2,"",""],"nm-08":[4,"酸鹼鹽","酸鹼與 pH 值",2,"",""],"nm-09":[3,"光、影像與顏色","光學透鏡",2,"",""],"nm-10":[4,"化學反應","質量守恆",1,"",""],"nm-11":[4,"力與壓力","壓力與面積",1,"",""],"nm-12":[4,"力與浮力","浮力與沉浮",1,"",""],"nm-13":[5,"直線運動","v-t 圖判讀",3,"",""],"nm-14":[5,"功與機械應用","槓桿原理",3,"",""],"nm-15":[5,"力與運動","牛頓第二定律",1,"",""],"nm-16":[5,"地球內部的變動與地史","板塊構造",1,"",""],"nm-17":[6,"複雜多變的天氣","地面天氣圖",3,"",""],"nm-18":[6,"電流與生活","電功率計算",1,"",""],"wx-25":[1,"生物體的營養","光合作用的原料",1,"氧氣是光合作用的產物，不能當作植物製造糖所需的碳來源。",""],"wx-26":[2,"遺傳","顯隱性與子代機率",1,"",""],"wx-27":[3,"基本測量","密度與質量體積比",1,"把體積除以質量會把單位變成毫升／公克，和題目要求相反。",""],"wx-28":[4,"酸鹼鹽","稀釋酸液與酸鹼值",2,"",""],"wx-29":[5,"力與運動","合力與加速度",1,"",""],"wx-30":[6,"生活中的電與磁","電流方向與磁極",1,"",""],"wx-31":[6,"電流與生活","耗電量與度數",2,"",""],"wx-32":[6,"生活中的電與磁","電磁感應",1,"",""],"wx-33":[6,"複雜多變的天氣","等壓線與風速",1,"",""],"wx-34":[6,"電流與生活","電壓電流與功率",1,"",""],"wx-35":[6,"複雜多變的天氣","空氣上升冷卻與凝結",2,"",""],"port-20":[3,"溫度與熱","溫度變化",1,"",""],"port-21":[3,"溫度與熱","比熱",2,"",""],"port-22":[3,"溫度與熱","質量與溫升的關係",3,"",""],"port-23":[3,"光、影像與顏色","光影",1,"",""],"port-24":[5,"直線運動","速度",2,"",""],"port-25":[4,"力與浮力","浮力比較",3,"",""],"s13-science-1":[1,"生物體的營養","光合作用與澱粉生成",1,"",""],"s13-science-2":[2,"遺傳","基因型",1,"",""],"s13-science-3":[3,"基本測量","密度",2,"",""],"s13-science-4":[3,"物質的世界","質量百分濃度",2,"",""]};
+window.audit14={"scanned":1097,"labels":1057,"term":244,"undetermined":117,"changed":1087,"original":10,"refs":14,"difficulty":696,"hints":627};
+for(const [id,v] of Object.entries(catalog14)){
+ const q=byId.get(id),[b,u,t,d,h,ref]=v,s=q.schoolSubject;
+ q.book=b;q.unit=b?L.units(b):'base';if(b)q.grade=6+Math.ceil(b/2);
+ q.concept=t;q.errorTag=t;q.difficulty=d;
+ if(!q.groupId)q.tagLabel=b?L.book[b]+'・'+L.names[s]:'自編・冊次未定';
+ if(h){q.hint14=h;q.clue+='\n易錯提醒　'+h}
+ attach(q,s,{type:'自編',subject:s,edition:editions[s],book:b,unit:(b?L.book[b]+'・':'')+u,concept:t,reference:ref?'選文取材　'+ref:''});
+ for(const k of ['miniCheck','retest'])if(q[k])q[k].source.reference='';
+}
 })();
+</script><script src="listening14.js"></script><script>
 </script><script>window.kiaiSamples=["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4/3a/Db+3v5f/lv+UP0b/8EAtgAFAjoCMQDA//EAhQB3AYoD6ANlAkQBtAAmA0UCYgC2/+3/hv+t/w0BRQKAAm0CtgEXA9oDBARUBEcDsAEWAU8AXgD6ACkCTQINAecALAEWA/QDBAMEAkgBnwE/AtABOQKHAuMCmALvAYECsgIlAo0ABwEWAVkByQBDAWECEAMiAx4DXQKzAjkC8wCkAOMAxQF4AYoALgDGAPYBlgEDAXsB6wB2AGMAjwC6AWIC2wHoABEB0gGmAUkB9//a/v/++P6w/0IA6QDZAd4BxgG4AbUBXgFoAcH//f5x/9j/iQA7AfMBLgLdAa0BdwGBARcBaQAPADUAxABGARMBSAFSAbYB/wGPAScBtADGALIBFAIzApwCoALSAusCxALBAmQCQQIcAogBiwFcAskCTAKCAtgC3wH7AeIBfgFNAR0BOQF8AR0CSgL4AdIBDwL7AZ8BgAHKAaMBWAGPARwCEgIIAkMCVgIzAv8BtwFwAZIAYQC1AAEBZwE9AT0BSwHKAecBgQEbAaEAdgCyAHgAyQAnAT8BXAF8AV8BzAH4AZ8BYgEQAQ0BNAFIARoBRAFCAREB8gA2ATMBEAEkAfIAjwF/ATQBQAFQAewA9QAqAVYBywHIAcMBvAGyAbABpQG1AYsBbgFIARkBdwGZAckB0AGhAZIBXwFxAVQBVQGOAbsB1AHzAQgC/AHxAasBtgGzASQB1wDfANcAuwARAUUBhgG2AaUB1QHpAccBUgEeAR0BFgEhASkBJAFHATUBJAEtASMBfQF2AUwBVwFXAWUBdwG7AbgBjAFhARABxADEALIAkwCbAKAAowDXAFwBnQGuAYcBZAFPATwBIgEeAdcAnQCtAMoA6wAvAUABOQF4AboByQHPAbwBhQFPAUgBEgHRALEAqQC+AOYA7wD+APYA2ADrABQBXQGEAXIBdQGlAZkBaQFgAUYBEAEIARgBNAEuASUBPgFSAYQBfgFnAV8BSwFEAVQBUgFkAWYBWwE0AQsBLAE+AT0BIQE8AYIBiwGsAZ0BeQFuAV8BaQF3AV4BOQEAAfkAHAEgATMBQwFFAWoBfgF+AW0BVwEhAfcAAwH5AOIA1QDdAP8ALQE+AVcBXQFPAT8BRgFVAUcBNAEyAU0BHQH6AAMBCQHxAN4A6AAAASsBQAFAAT8BQwEzASwBPAEoASMBBgHtAAoBFQEiATIBJAEyAVgBUAFOAWIBTQFKAU4BSQEzARcBEgH3AOkA5wDkAO0A5QDaAN8A8gAEARQBFwElARoBAAEYATIBLAESAR0BKAEpATMBHAEQARABGAEVAScBGQH9APMA4wDpAN4A2QDnAMoAuwDNAOsA8QDnAOIA6gD4AOkA7ADnAOcA8gDvAA0BKQEWAfkADAEHAfsADAETAQYB7wDsANgAygDAAKcAsQDBAMMA1ADgAOQA4ADRANYA5gDlANsA1QDVAOQA8QAOARQBCQEHAfcA5QDWAMQA1QDKAMkA7wDtAN8A3QDhAOUAvgCnAKwAuAC+ALQAvwDQAMEA0wDzAAoB/ADcANEAxQC0ALwAywDOALsAsQCyAMoA2QDJAKYAkACBAI8AoACWAKAAoQC3AMkAxADKANEAxACxAJoAtADFAM0A0ADDAMMAvgC/AM4A1ADVANEAvAC2ALMAtQC7AKwAngCaAJgAjwB7AH0AdgBiAF4AdwCTAKAAoQClALgA0ADYANUAyQCzAJgAkgCiAKsAqgC3ALQAqACiAJMAjQB5AFUAUwBiAGAAUwBSAFgAcQCNAJ8AsADCALwAuwC9ALAAoACRAIMAgwCEAIgAlQCZAIgAgwB7AGwAVwBEADUAQgA/AEIAVgB0AIAAdgBvAGkAcwByAHMAegCEAIcAegB6AIgAiQBzAHcAhQCFAIUAiAB4AHMAdABrAFkASwBAADcAMwAuADsAQAA7AD0AQwBDAGQAegCDAIoAjQCQAJQAjAB7AGMAVgBVAEwAWwB0AH8AbQBgAGEAZgBeAEIALwAuAC4AOgBIAFIAVwBlAG8AcABqAFoAWABeAGMAaQB9AH8AcwBoAGgAZABTAEIAOQA+ADQAIgAwAEAANAA0AEYAUABYAGMAVgBMAFAAWABgAHIAcgBbAEgAPABHAEUATwBgAF8AVABPAFUAUgBFAC4AKgBFAFkAYABgAF4AUwBCAD0AMwAjAB0AGgAYACcANABHAE4AUQBHADEALAAwAD0ASgBCAEUAWABVAFcAXABEADEAGgAWABkAIAAvADQAMQA5AD8AOAArADAAMwAnACIAIQAnAC0ALAAsADMANAA5AEEASQBQAEMANwAuACMAHgAgACYAIgAhAC0ALAAuADMAKAAcAAwADwAhACoALAAxAC0AMAAwAC0AJQAcAA8A9//3/w0AFQAYACIAIgAXABgAFwARAAYA+/8JAB4AKQAoACoAJgAcABUAEwARAAgABQAAAA0AHAAZABkALwApACAAHgAdAB4AEgAHAAQADwAUABUAEQAKAAcAAgD6//n/8//1//z/BQAKABoAIAAgAB0AHgAUAAgADQALAAAA/P/9/wYADgAGAAIAAQD+//f/7//1//////8FABYAKAAhABwAGAAGAP7//f8CAAcABQAFAAYACwAKAP3/9f/y//f/+v8FAAwADgAOAA8ADQAPABMAEAD///f/+P/z//D/+/8AAAQABQACAAcAEgATAAoADAANABAADwAGAAEA+//n/+T/6f/p/+n/5P/j/+v/8v/+/wsAFAASAA8ABwD//wYAEQAIAAEAAwALABUAGAARAAkA9//v/+b/5//x/+T/3v/p//b/AwABAAEACQABAO//7//w//P//P/3//r/AwAPABEAGAAbABwAEQAIAAcA///x/+D/3f/k/+X/7v/9/wcACAADAP//BAACAAYA+//2//7/AwAKAAkACQD9//X/7//r/+z/8v/0//j/+/8HABAABAD7//P/7f/j/97/5//x//b/BAAOABMAFwANAAEA9//r/+L/4P/m/+j/6P/s//H/9v/1/+z/6//q/+///P8KAA0ACQABAP3//f/5//v/+v/0//T/+//6//n/8v/i/9b/3P/e/9v/2//d/+f/7f/2//7/AAABAP//8//x//P/8v/w//L/8f/0//v///8BAPn/6f/k/+P/6P/k/+f/5v/l/+j/8f/0//f/9P/t/+T/3P/e/93/2f/U/9v/5P/t//7/CAAMAA4ABwD8//P/7P/k/9b/z//X/9j/3f/i/93/2//W/9b/2f/e/93/3v/p/+//8//5//j/9v/0/+T/3P/e/+L/2v/U/9T/1//c/+L/5P/q/+T/5f/n/+b/7P/t/+j/5P/d/+H/3P/g/9j/1v/N/9H/1f/e/+r/7f/u//D/6//m/+L/4f/i/97/3P/Z/+D/5v/o/+f/3//k/+z/8P/2//T/6f/m/+n/4//g/+D/4//a/9f/2v/d/9v/4P/k/+P/6f/u/+r/5v/e/+L/4f/h/+P/4//k/+X/6P/r/+r/5P/h/9n/1//a/9r/3v8=","BwANAAkA/f8AAAEA+/8AAPn//v8GAAwADgAKACAAAgADAPT/9P/+/8b/CQD0////EAAdACoACAAwACwADgARAAcAFADs/+j/9P/e//X///8DAA4A/v8eAAgAGAAZABQAEADz/xQABADo/+3/8v8CAO7/DgAWAPD/4f/n/xUA6//l/zUAKwAYABcALQAiAO7////u//7/8f/7/0YAOgA+AEcASwBAAPP/4v/d/6P/q/+z/9H/2v8CAB0AHAA4ADcAOwArAC0AOAAGAAYADgAXAAYA9/8OAP//4f/6/wMA7//V/9X/4P/b/+X//P8SABYAGwA4ADUAHgAcABQA/v/q//r//v/v/+//DAAcABsACwAbAA8AAgAAAAYABgDu//b//P/z/+n/7v/6//z/CQAQABQAFwAXACEAIAAkACQAIQAMAPz/9//v/+X/5P/b/+b/7P/w//z/AAD5//n/CQAFAAoACQARABMAEwAcABsAFwAIAP3/+P/0/+//9v8DABUAGAAcACcAIAAWAAkADwAMAAcADQAGAAAAAAAEAAEA/f/1//T/7//o/+r/8P/1////+f/9/wcAEgAQABcAIQAmACYAFgAJAPz/7P/l/+D/5v/y/wQAGAAhABgACgAFAPr/8f/q////DQAaACsAMgAvACQAFwAFAO//2P/L/8j/0f/q/wgAHgApACUAIQAeABsAEwAPABcAHQARAAAA7//i/8D/sv/F/+L/CAAxAFoAcQBhAEoANgAeAP3/4//P/7r/uP/Z////FAAOABUALgA2ADIALQAwADQAOABCAEQAOQAcAP//5P/T/8n/0//o//z/FAAqADsAOQAkABYAEQAJAAgAEgAdABQAAwDt/9z/1P+9/7H/tv/I/+r/FwBAAFsAYwBjAGEARAAdAPz/6P/a/97/+/8RAB8AKAA1ADsAMQAjACAAJQAxAEMAWwBjAFMAMAABANb/s/+t/7z/2f8LAEoAdgCRAK8AuACaAGQALgD8/8j/jf9k/1D/YP99/8L/EgBKAFcAVgBYAEcAKgAuAEwAagCEAJsAnwCDAEQA6/+S/zf/C/8f/07/k//f/0cAswD+ABEB5ACYAC4A1/+q/5b/kf+t//P/OABoAIAAdQAsALz/bf92/57/6P9RAL8A+gAKAe0AlwAAAF3/Bf/r/gD/Wf/y/4cA7AAtAWIBcAEvAcIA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kACGAFsAQgAnAAQA2//n/wAA+//r//L/8//x/wUAHgAgADYATQBNAFAAXQBmAD0ABgAFAA4AAgD4/+7/5/8IACkAUwBYACkAEQAJAAAA//8YADMAFwAJABAAEAAIAPL/9P8ZAEUAYwBtAFkAUgBFADcALAA6AD4AHQADAAIA+P/p/+T/6//9/yoARQBSAFsARgBMAEwANQAYABMAFQAYACwASQBTAEsASAAsAB8AJAAjABwALgA2ADgAJwALAA0ABgD8//T/AQAZACgAKQAtAEMAUQBRAFUARgAoAA8ABAADABIAIAAqAC4APAA5ACQAKwArABYACwD///3/AAACAAwAJQBOAGIAXABSAE0APQAqACEAIQALAP//AQD9//v/AAAPAB0AIgAvADMALQArAC0ARgBiAGoATwA8ADAALQAkAAUA2//A/7z/yf/Z//j/FgApADoATgBZAFUAQwArACYANQBJAEkARgAuACIAHAAKAP3/+//u/+r/+f8VADMAQQA+AC8AFwANABAAFgAYACYAMQA3AEoAWwBTADQAHAAQABUAFwAOAAYA+/8AAPz//f8IAAMAAwAEAAkAJwBBAEoAQQA8ADUAMwAsACkALQAhACAAIQAcAA0ACwAJAAUAAwALABYAGgAYAAsACwAXABsAHQAkADAANgA4AD0ARgBCAD8ALAAhABwADQAKAAUADAAFAAgADQALAA8AGAAhAC0AMwAwADMALgAwAC8AJwAfABoAEwATAA0ADAAIAAMABwAHAA8AGAAdABsAIgAtADQANgAzACwAJQAhABgAFAARABYAFgAoADIAMAAhABAABAD8/wYAEQARAA4AFwAYAB8AJQAnACQAJQAmADEAOgBAAEQANAAoAB0AFQAVABUADAAVABgAGwAhACcAIwAfAB8AIgArAC0ALgAtACYAJQAgACkALwAkABsAFgAZACMAKQAnACQAHwAhACEAFwAOAAoADgAWAB8AIwAjACgAJAAbABoAHwAkACYAJgAqACgAKQAlACAAHgAWAA4AEAAZABYAGgAmACQAIgAlACsAMAAuACYAKAArAC8AJQAbABsAHwAlAC0AKQAuACoAKwArACgAKQAmAB4AGAAUABwAHwAlACMAKwArADAAKQAiAB4AFwASABoAGQAaABgAHwApACoAKwAqACoAKQArAC4ALAAwADEALwAuACwAJAAaABkAFgAaACQAKgAnACYALQA0ADMAMgAsACYAJgAkAB0AHAAYAB0AIQAjACkALgAxADQAOAA+AD8ANwAxACsAJgAuACsAKAAqACUAJgAkACUALgA0ADgAOgBBAEcARAA9ADYAMwAyADMANQAxAC0ALgAvACwANQA4ADgAOQA7ADYANgA5ADsANAAyADIANQA6ADgANgA4AD8AQQBDAEcARQBBADoANAA0ADAAMgA0ADEAMgA1ADoAPgA/AEUARgBLAFIATQBMAEoARQA5ADcANQA3ADgAOAA1ADYAOQA6ADkAPgBDAEQARgBLAE4ATgBMAEYAQgBAAD4AOQA4ADsAQQBGAEcARQBIAEUASABKAEgARQBDAEEAPwA7ADkAPgBCAEIARgBGAEAAPwBCAEMARQBIAEUAPwA7ADYAOQA8AD8APwA+AEUAQwBAAD8AOAA7AD8APgBBAEMAPwA9ADoAPQBFAEEAQABAAEEAQQBHAEoASwBFAEUARwBIAEQAQgBDAEgASgBNAE8AUQBPAEkARwBKAEUASABCAEAARQBDAEYASABKAEgATQBPAE0ATABPAFAATgBKAEQAQwBBAEMARgBHAEIAQgBCAEUARgBJAEYARABFAEQARQBHAEcAQgBCAEQAQAA+ADwAPgBCAEQAQgBCAEEAQQBAAEMAQwBCAD8APQA+AD0AQQBCAEAAPQBAAD8APwA+AD0AOQA8ADoAOQA8ADcAOgA5ADYANwA4ADgAOgA5AD4AQwBFAEQARQBCAEAAPgA7ADsAOQA4ADkAOAA9ADoAPgBAADwAOQA6ADoAPwBAAEAAPQA7ADsAOwA6ADcAOwA8AD4AQABAAD4AQQA/ADkANAAxADIAMwAzADcAOAA3ADUANAA4ADgAOAA4ADoAOQA7ADsAOgA3ADIAMwAyADQANAAyADgAPAA8ADwAOAA2ADwAOgA7ADkANAA0ADUAMwA1ADgAOAA2ADcANQA0ADUANwA3ADUAOAA0ADIAMwAyADEALwAtAC0AMAAxADIAMgA3ADcANwAzADEALwAtAC0ALAApACsAKQAsAC8ALwAsACwAKwAuADMAMQAyAC8ALgAvACsAKQAqAC0ALwAvADMANAAzADEAMgAxAC0ALQAoACYAKQApACcAKwAoACYAKgArAC4ALAAxAC8ALgAvAC0ALQAtACoAJwAmACUAJAAlACoALgAvAC4ALAAmACcAJAAkACUAIwAjACMAJAAmACUAJwAmACQAIwAgAB8AHwAfAB8AHwAjACAAHwAbABsAHAAcABkAGgAbACEAIQAjACYAJAAhACIAIgAhABsAGgAbAB0AHgAdABcAFgAYABwAIAAbAB4AHgAeACMAIAAdAB8AHgAdABsAHgAhACMAIgAhACAAHgAfAB8AHgAfACAAHgAdABsAGgAbABkAGAAYABoAGwAYABoAHAAYABYAFwAWABUAEgAPAA0AEQATABYAFwAYABYAFAAWABYAFgAZABkAFAATABEAEwAQAA4AEAAUABMADgAPAA0ADwAPAA4ADAAPAAwADAANAAwACwAKAAsADgAPAA8AEAAQAAwADgAQABIAEwARAA0AEAAOAAwADQANAAwACQAMAAkADAAMAAwAEAARABMADgANAA4ADAAKAAsADQAOAA0ADgAMAA4AEgAUABEAEgASABAAEAAOABMAFAASABEAEwAPABIADwAPABAADAANABAADwAQAAwADgAPAAsADgASABUAFgATABMAFQAWABQAEgATABMAEwAQABEADQAQABIAEwASAA8AEgAUAA=="];</script><script>/* =========================================================
    彰化星燈遠征隊 — 第 2 週完整五科 RPG 引擎 (Vanilla JS)
    包含：
@@ -11251,7 +11300,7 @@ for(const [i,[s,b,unit,t,p,a,e,m,ma,r,ra]] of rows.entries()){
   const PROFILES_META_KEY = "changhua_starlantern_v12_profiles";
   const TERRITORY_STORE_KEY = "changhua_starlantern_v12_territories";
   const LEADERBOARD_STORE_KEY = "changhua_starlantern_v12_leaderboard";
-  const APP_VERSION = "v13";
+  const APP_VERSION = "v14";
   const FOURTEEN_DAYS_MS = 14 * 86400000;
   const ONE_DAY_MS = 24 * 3600000;
   const HERO_MAX_HP = 100;
@@ -11399,9 +11448,11 @@ for(const [i,[s,b,unit,t,p,a,e,m,ma,r,ra]] of rows.entries()){
         }
       }
       if(!Array.isArray(merged.wrongBook))merged.wrongBook=[];
-      for(const entry of merged.wrongBook){
+      for(const entry of merged.wrongBook){const q=library.byId.get(entry.id);if(q){entry.concept=q.concept;entry.errorTag=q.errorTag}
         if(entry.cleared==null && entry.stage>=3){entry.cleared=true;entry.legacyMastery=true}
       }
+      for(const row of merged.learn10?.log||[]){const q=library.byId.get(row[2]);if(q)row[4]=q.concept}
+      merged.midtermCfg.publisher='all';
       if(merged.activeBattle)safeTown13(merged.activeBattle);restoreOrders(merged.activeBattle);return merged;
     } catch (_) {
       return defaultState();
@@ -11459,12 +11510,12 @@ function getMidtermDaysLeft(){
  const ms=Date.parse(dt+'T00:00:00')-Date.parse(day()+'T00:00:00');
  return Math.round(ms/86400000);
 }
-function inferBook(q){
- if(Number.isInteger(q.book))return q.book;
- if(q.unit==='9a')return 5;
- if(q.unit==='9b')return 6;
- return q.grade===8?3:1;
-}
+function inferBook(q){return q.source?.book||0}
+
+
+
+
+
 function seededRng(seed){
  let s=(Number(seed)||1337)>>>0;
  return ()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296};
@@ -11523,23 +11574,39 @@ function draw(s,boss,opts={}){
    const p=pool(s,true).filter(q=>!q.groupId);
    for(const q of p){if(plan.length>=10)break;plan.push(q)}
   }
- }else if(state.studyGoal==='midterm'&&!boss){
-  // Midterm Strengthening Mode: pre-3-day Wrong Book Sprint OR 80% in-scope + 20% old review
-  const daysLeft=getMidtermDaysLeft();
-  const cfg=state.midtermCfg||{};
-  const chosenSubs=subs.filter(k=>cfg.subjects?.[k]!==false);
-  const subPoolKeys=s==='final'?(chosenSubs.length?chosenSubs:subs):[s];
-  const bookSet=new Set(Object.entries(cfg.books||{}).filter(([,v])=>v).map(([k])=>Number(k)));
-  if(daysLeft!==null&&daysLeft>=0&&daysLeft<=3&&state.wrongBook.length){
-   const wrongCandidates=state.wrongBook.filter(w=>subPoolKeys.includes(w.subject)).map(w=>findQuestionAnywhere(w.subject,w.id)).filter(Boolean);
-   for(const wq of wrongCandidates){if(plan.length>=8)break;if(!plan.some(x=>x.id===wq.id))plan.push(Object.assign({},wq,{_subject:uid(wq)}))}
+ }else if(state.studyGoal==='midterm'){
+  const days=getMidtermDaysLeft(),keys=s==='final'?subs:[s];
+  const all=keys.flatMap(k=>pool(k,true).filter(q=>!q.ai&&inMonth14(q)));
+  const wrong=new Set(days!==null&&days>=0&&days<=3?state.wrongBook.filter(w=>!w.cleared).map(w=>w.id):[]);
+  const groups=new Map();
+  for(const q of all){const id=q.groupId||q.id;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(q)}
+  const weight=g=>g.some(q=>wrong.has(q.id))?1:0;
+  const packs=[...groups.values()].sort((x,y)=>weight(y)-weight(x)),short=all.length<10;
+  const picked=[[]];for(const pack of packs){
+   pack.sort((x,y)=>x.groupIndex-y.groupIndex);
+   for(let n=10;n>=pack.length;n--)if(!picked[n]&&picked[n-pack.length])picked[n]=picked[n-pack.length].concat(pack);
   }
-  const allCand=subPoolKeys.flatMap(k=>pool(k,true).filter(q=>!q.groupId).map(q=>Object.assign({},q,{_subject:k})));
-  const inScope=allCand.filter(q=>bookSet.size===0||bookSet.has(inferBook(q)));
-  const outScope=allCand.filter(q=>bookSet.size>0&&!bookSet.has(inferBook(q)));
-  while(plan.length<8&&inScope.length){const q=inScope.shift();if(!plan.some(x=>x.id===q.id))plan.push(q)}
-  while(plan.length<10&&outScope.length){const q=outScope.shift();if(!plan.some(x=>x.id===q.id))plan.push(q)}
-  while(plan.length<10&&allCand.length){const q=allCand.shift();if(!plan.some(x=>x.id===q.id))plan.push(q)}
+  const scoped=picked[10]||picked.at(-1);
+  if(!scoped.length){showToast('這一科在所選冊次沒有可用題目，請調整科目或冊次。');return []}
+  if(short||scoped.length<10)return scoped.map(q=>q.id);
+  plan.push(...scoped);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  }else if(s==='final'){
   const pairs=[[1,2],[2,3],[1,3],[1,3],[2,3]];
   shuffle(subs).forEach((k,i)=>{const p=pool(k).filter(q=>!q.groupId);for(const d of pairs[i]){const hit=p.find(q=>q.difficulty===d&&!plan.includes(q))||p.find(q=>!plan.includes(q));if(hit)plan.push(hit)}});
@@ -11555,7 +11622,7 @@ function draw(s,boss,opts={}){
   const g=groups.find(a=>!a.some(q=>state.seenIds[s].includes(q.id)))||groups[0];
   if(g){
    const d=Math.max(...g.map(q=>q.difficulty));
-   if(buckets[d]>=g.length){buckets[d]-=g.length;plan.push(...g.sort((a,b)=>a.groupIndex-b.groupIndex).map(q=>({...q,difficulty:d})))}
+   if(buckets[d]>=g.length){buckets[d]-=g.length;plan.push(...g.sort((a,b)=>a.groupIndex-b.groupIndex).map(x=>({...x,order14:d})))}
   }
   const take=(q)=>{plan.push(q);buckets[q.difficulty]--};
   // Mix question formats: guarantee visual/audio/applied variety when available
@@ -11569,15 +11636,16 @@ function draw(s,boss,opts={}){
     take(pick);arr=arr.filter(x=>x!==pick)
    }
   }
+  if(plan.length<10)for(const q of p){if(plan.length>=10)break;if(!plan.includes(q)&&!q.groupId)plan.push(q)}
  }
  if(plan.some(q=>!q)||plan.length!==10){showToast('這個範圍的題數不足，請增加單元。');return []}
- if(!isDuel&&recent.length===10&&plan.every(q=>recent.includes(q.id))){
+ if(!isDuel&&state.studyGoal!=="midterm"&&recent.length===10&&plan.every(q=>recent.includes(q.id))){
    for(const [i,q] of plan.entries()){
      const v=!q.groupId&&banks[q.schoolSubject||s]?.find(x=>x.difficulty===q.difficulty&&!x.groupId&&!recent.includes(x.id));
      if(v){plan[i]=v;break}
    }
  }
- const deck=(isDuel?plan:plan.sort((x,y)=>x.difficulty-y.difficulty||Number(!!y.groupId)-Number(!!x.groupId))).map(q=>q.id);
+ const deck=(isDuel||state.studyGoal==='midterm'?plan:plan.sort((x,y)=>{const rank=q=>q.order14||q.difficulty;return rank(x)-rank(y)||Number(!!y.groupId)-Number(!!x.groupId)})).map(q=>q.id);
  if(!isDuel)db().last[s]=deck;return deck
 }
 function mix(list){
@@ -12546,7 +12614,7 @@ const score=(()=>{
     }
     return a;
   }
-  function stopSpeech() {speechToken++;clearTimeout(speechDelay);score.duck(false);
+  function stopSpeech() {speechToken++;if(clip14){clip14.onerror=clip14.onplaying=clip14.onended=null;clip14.pause();clip14=null}clearTimeout(speechDelay);score.duck(false);
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
     timerPausedByAudio = false;
   }
@@ -12699,7 +12767,7 @@ stopTimer();stopMockTimer();stopSpeech();clearDefeatTimer();mockState=null;
         const stars = ["fangyuan", "roundhouse", "lukang", "xihu", "tianwei"].reduce((a, k) => a + (st.stageStars?.[k] || 0), 0);
         const wrongCnt = (st.wrongBook || []).filter((w) => !w.cleared).length;
         const terCnt = TER.ownedBy(p.id).length;
-        const goalTxt = st.studyGoal === "midterm" ? "📝 月考加強" : "🗺 會考複習";
+        const goalTxt = st.studyGoal === "midterm" ? "📝 月考加強" : "🗺 會考總複習（跨冊）";
         return `
           <div class="v12-subpanel" style="border-color:${isAct ? "#059669" : "#d6be8c"}; background:${isAct ? "#ecfdf5" : "#fffcf4"};">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -13377,7 +13445,7 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
           ? `🔥 考前 ${dLeft} 天！已啟動「錯題總複習衝刺模式」（優先複習錯題本）`
           : `📝 月考加強模式${dLeft !== null && dLeft >= 0 ? `（倒數 ${dLeft} 天）` : ""}`;
         document.getElementById("exam-banner-sub").textContent =
-          `強化科目：${subNames}｜版本：${cfg.publisher || "全版本"}｜冊別：${bookNames}｜出題：80% 範圍內 ＋ 20% 舊複習`;
+          `強化科目：${subNames}｜版本：數學康軒，其餘南一｜冊別：${bookNames}｜出題：只出所選冊次`;
       } else {
         examBanner.hidden = true;
       }
@@ -13389,7 +13457,7 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
     const modePill = document.getElementById("hub-mode-pill");
     modePill.className = state.mode === "exam" ? "mode-pill exam" : "mode-pill";
     const enabledCount = Object.values(state.enabledUnits).filter(Boolean).length;
-    modePill.textContent = (state.studyGoal === "midterm" ? "📝 月考加強｜" : "🗺 會考複習｜") + (state.mode === "exam"
+    modePill.textContent = (state.studyGoal === "midterm" ? "📝 月考加強｜" : "🗺 會考總複習（跨冊）｜") + (state.mode === "exam"
       ? `進度考（${enabledCount} 範圍）`
       : `平日練習（${enabledCount} 範圍）`);
     // Resume banner
@@ -13529,7 +13597,7 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
   function ensureOptionOrder(ab, q) {
     if (!ab.optionOrders) ab.optionOrders = {};
     const existing = ab.optionOrders[q.id];
-    if (Array.isArray(existing) && existing.length === q.options.length) {
+    if (Array.isArray(existing) && existing.length === q.options.length && new Set(existing).size===existing.length && existing.every(i=>Number.isInteger(i)&&i>=0&&i<q.options.length)) {
       return existing;
     }
     const order = makeShuffledOrder(q.options.length);
@@ -13545,6 +13613,12 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
     if(!extraOpts.duelMeta&&learn.debt().length)return learn.remediate(()=>startBattle(townId,preferAlt,sagaBoss,extraOpts));
     const town=getTown(townId),battleSubject=sagaBoss?sagaBoss.subject:town.subject;
     const deck=buildDeck(battleSubject,preferAlt,sagaBoss,{poolType:extraOpts.poolType,seed:extraOpts.seed,mixFive:extraOpts.mixFive});
+    if(deck.length>0&&deck.length<10&&state.studyGoal==='midterm'){
+      const selected=deck.map(id=>library.byId.get(id)).map(q=>({...q,_subject:q.schoolSubject}));
+      stopTimer();stopSpeech();stopMockTimer();
+      mockState={examId:'short-'+Date.now(),short14:true,subject:battleSubject,questions:selected,optionOrders:learn.mix(selected),answers:selected.map(()=>null),flags:selected.map(()=>false),index:0,timeLeft:Math.max(120,90*selected.length),completed:false};
+      showToast('本冊共 '+deck.length+' 題，改用月考短卷。短卷不計佔領與通關獎勵。');return renderMockExam();
+    }
     if(deck.length!==10)return;
     const firstQ = findQuestionAnywhere(battleSubject, deck[0]);
     const isExam = state.mode === "exam";
@@ -13576,7 +13650,7 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
       mode: state.mode,
       enabledUnitsSnapshot: Object.assign({}, state.enabledUnits),
       deck,
-      optionOrders,orderVersion:12,
+      optionOrders,orderVersion:14,month14:state.studyGoal==='midterm'&&extraOpts.poolType!=='duel'?Object.keys(state.midtermCfg.books).filter(i=>state.midtermCfg.books[i]).map(Number):null,
       index: 0,
       heroMaxHp,
       heroHp: heroMaxHp,
@@ -13665,6 +13739,18 @@ if(ab.pending13){showView('battle');playTransitions13(ab);return}
     step()
   }
 
+  function first14(ab,i){
+    const v=voyage.active(ab)?ab.first?.[i]:null;
+    return typeof v==='boolean'?{isCorrect:v}:ab.answers[i]
+  }
+  function total14(ab){return ab.deck.filter((_,i)=>first14(ab,i)?.isCorrect).length}
+  function paint14(ab){
+    const track=document.getElementById('course-track');
+    track.innerHTML='<div><b>本場首答</b><span>'+total14(ab)+' 題答對　／　'+ab.deck.length+' 題</span></div><div class="track-bars">'+ab.deck.map((id,i)=>{
+     const a=first14(ab,i);const d=findQuestionAnywhere(ab.subject,id)?.difficulty||2;
+     return '<span class="'+(a?(a.isCorrect?'got':'missed'):i===ab.index?'current':'level'+d)+'">'+(a?(a.isCorrect?'✓':'×'):i+1)+'</span>'
+    }).join('')+'</div><small>進階題傷害 +3、挑戰題 +6。'+(ab.mode==='exam'?'進度考不掉裝備。':'連對 3 題掉裝備、5 題解鎖造型、8 題獲得特效。')+'</small>'; 
+  }
   function renderBattle() {
     const ab = state.activeBattle;
     if (!ab) return renderHub();
@@ -13675,11 +13761,11 @@ if(ab.pending13){showView('battle');playTransitions13(ab);return}
     const panel=document.getElementById('quest-panel');
     panel.scrollTop=0;
     panel.classList.toggle('reviewing',!!ab.awaitingNext);
-    const track=document.getElementById('course-track');
-    track.innerHTML='<div><b>本場進度</b><span>'+ab.answers.filter(a=>a.isCorrect).length+' 題答對　／　'+ab.deck.length+' 題</span></div><div class="track-bars">'+ab.deck.map((id,i)=>{
-     const a=ab.answers[i];const d=findQuestionAnywhere(ab.subject,id)?.difficulty||2;
-     return '<span class="'+(a?(a.isCorrect?'got':'missed'):i===ab.index?'current':'level'+d)+'">'+(a?(a.isCorrect?'✓':'×'):i+1)+'</span>'
-    }).join('')+'</div><small>進階題傷害 +3、挑戰題 +6。'+(ab.mode==='exam'?'進度考不掉裝備。':'連對 3 題掉裝備、5 題解鎖造型、8 題獲得特效。')+'</small>'; 
+    paint14(ab);
+
+
+
+
     document.getElementById("battle-stage").dataset.hero=getActiveHeroObj().id;
     evo.paintActor(ab.mode==="exam"||ab.bonusMode?null:(q._subject||ab.subject));
     const useCleanStage = !!town.cleanStageReady;
@@ -13916,7 +14002,7 @@ const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
     const lvSpan = document.getElementById("battle-hero-lv");
     if (bXpFill) bXpFill.style.width = `${xpInfo.pct}%`;
     if (lvSpan) lvSpan.textContent = `Lv.${xpInfo.lv}`;
-    const correctCount = ab.answers.filter((a) => a.isCorrect).length;
+    const correctCount = total14(ab);
     const projected = correctCount >= 10 ? 3 : correctCount >= 9 ? 2 : correctCount >= 8 ? 1 : 0;
     document.querySelectorAll("#battle-star-ribbon .star-icon").forEach((s, i) => s.classList.toggle("lit", i < projected));
     document.getElementById("battle-q-progress").textContent = ab.bonusMode
@@ -14071,7 +14157,7 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
        else ab.heroHp=Math.max(0,ab.heroHp-bossAtk)
       }
       if(isCorrect&&!ab.afterKO&&[2,3,5,8].includes(getStreakFromAnswers(ab.answers)))playSfx("tier");
-      score.follow(ab);updateBattleBars(ab);saveState()
+      score.follow(ab);paint14(ab);updateBattleBars(ab);saveState()
     };
     if (ab.bonusMode) {
       remember(qSubj,q.id,ab.poolType==='duel'); ab.bonusAnswered = true;
@@ -14104,7 +14190,9 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
       order: order.slice(), correct: q.answer,
       isTimeout: !!isTimeout, isCorrect, concept: q.concept, errorTag: q.errorTag
     };
+    if(firstTry){ab.firstAnswers14??={};ab.firstAnswers14[ab.index]={...ab.answers[ab.index]}}
     ab.awaitingNext = true;
+    paint14(ab);
     if (isCorrect) {
       const streak = getStreakFromAnswers(ab.answers);
       ab.maxCombo = Math.max(ab.maxCombo || 0, streak);
@@ -14165,7 +14253,7 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
       const streakBadge = streakNow >= 2 ? `<span class="review-meta-chip">連擊 x${streakNow}（×${calcComboMultiplier(streakNow)}）</span>` : "";
       card.innerHTML = `
         <div class="feedback-head"><div class="feedback-title">✨ 答對了！${moveNote} −${dmgNum} HP ${bossDownNote}</div>${streakBadge}</div>
-        <div class="feedback-clue"><strong>解題重點：</strong>${escapeHtml(q.clue)}${source13(q)}${q.audioScript ? `<div style="margin-top:4px; color:#0f766e;"><strong>聽力原文：</strong>${escapeHtml(q.audioScript)}</div>` : ""}</div>
+        <div class="feedback-clue"><div class="feedback-choices">正確答案：<strong>(${correctLetter}) ${escapeHtml(q.options[q.answer])}</strong></div><strong>解題重點：</strong>${escapeHtml(q.clue)}${source13(q)}${q.audioScript ? `<div style="margin-top:4px; color:#0f766e;"><strong>聽力原文：</strong>${escapeHtml(q.audioScript)}</div>` : ""}</div>
         <div class="feedback-footer"><button type="button" class="rpg-btn jade" id="btn-next-q">${nextLabel}</button></div>
       `;
     } else {
@@ -14189,6 +14277,9 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
     const resultTitle=card.querySelector(".feedback-title");
     if(resultTitle&&ab.afterKO)resultTitle.textContent=(isCorrect?"答對了！":ansRecord.isTimeout?"逾時":"答錯了")+"　本段敵人已倒下，這題照常計分。";
     else if(resultTitle&&ab.lastBossSkill)resultTitle.prepend("【"+ab.lastBossSkill+"】");
+    const digits=document.getElementById('course-track').cloneNode(true);digits.id='feedback-progress14';digits.querySelector('small')?.remove();
+    if(!ab.bonusMode && first14(ab,ab.index)?.isCorrect!==isCorrect)digits.firstElementChild.firstElementChild.textContent='重答不改首答分數';
+    card.prepend(digits);
     mount.appendChild(card);
     learn.enforce(card,q,ab);voyage.note(card,ab);
     document.getElementById("btn-next-q").addEventListener("click", advanceBattle);
@@ -14288,7 +14379,7 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
     const bank = DATA.questions[subj];
     const missedConcepts = new Set(missed.map((a) => a.concept));
     const usedIds = new Set(ab.deck);
-    const permitted=[...bank.alt,...bank.core].filter(q=>allowed.has(q.unit)&&(!q.ai||ab.mode!=="exam")&&!usedIds.has(q.id));
+    const permitted=[...bank.alt,...bank.core].filter(q=>(ab.month14?ab.month14.includes(q.source?.book):allowed.has(q.unit))&&(!q.ai||ab.mode!=="exam")&&!usedIds.has(q.id));
     const match=permitted.filter(q=>missedConcepts.has(q.concept));
     return fresh(match.length?match:permitted,subj)[0]||findQuestionAnywhere(subj,missed[0].qId);
   }
@@ -14327,20 +14418,20 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
 
     const reviewHtml = ab.deck.map((qId, idx) => {
       const q = findQuestionAnywhere(ab.subject, qId);
-      const a = ab.answers[idx];
+      const a = ab.firstAnswers14?.[idx]||ab.answers[idx];
       if (!q || !a) return "";
       const dispChosen = a.isTimeout ? null : (a.order ? a.order.indexOf(a.chosen) : a.chosen);
       const dispCorrect = a.order ? a.order.indexOf(q.answer) : q.answer;
       const chosenTxt = a.isTimeout ? "逾時" : `(${LETTERS[dispChosen >= 0 ? dispChosen : a.chosen]}) ${escapeHtml(q.options[a.chosen])}`;
       return `
-        <article class="review-item ${a.isCorrect ? "" : "wrong"}">
+        <article class="review-item ${first14(ab,idx).isCorrect ? "" : "wrong"}">
           <div class="review-item-head">
             <span>第 ${idx + 1} 題｜${escapeHtml(q.concept)}</span>
-            <span class="review-meta-chip">${a.isCorrect ? "✓ 正確" : `✗ ${escapeHtml(q.errorTag)}`}</span>
+            <span class="review-meta-chip">${first14(ab,idx).isCorrect ? "✓ 正確" : `✗ ${escapeHtml(q.errorTag)}`}</span>
           </div>
           <div style="font-weight:700; margin-bottom:4px;">${escapeHtml(q.prompt)}</div>
           <div style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:4px;">
-            你的選擇：<strong>${chosenTxt}</strong> ｜ 正解：<strong style="color:#15803d;">(${LETTERS[dispCorrect >= 0 ? dispCorrect : q.answer]}) ${escapeHtml(q.options[q.answer])}</strong>
+            ${first14(ab,idx).isCorrect!==a.isCorrect?'重答選擇（原首答紀錄不完整）':'首答選擇'}：<strong>${chosenTxt}</strong> ｜ 正解：<strong style="color:#15803d;">(${LETTERS[dispCorrect >= 0 ? dispCorrect : q.answer]}) ${escapeHtml(q.options[q.answer])}</strong>
           </div>
           <div>${escapeHtml(q.clue)}${source13(q)}</div>
         </article>`;
@@ -14905,7 +14996,7 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <strong>第 ${mockState.index + 1} / ${mockState.questions.length} 題</strong>
           <span class="grade-chip ${gCls}">國${q.grade === 7 ? "七" : q.grade === 8 ? "八" : "九"}</span>
-          <span class="stage-tag">${escapeHtml(SUBJECT_LABEL[q._subject] || "")}｜${escapeHtml(q.concept)}</span>
+          <span class="stage-tag">${escapeHtml(SUBJECT_LABEL[q._subject] || "")}｜${mockState.short14?'月考短卷・'+library.book[q.book]+'・':''}${escapeHtml(q.concept)}</span>
           ${q.isMock ? `<span class="diff-chip d3">模擬考</span>` : ""}
         </div>
         <div style="display:flex; align-items:center; gap:10px;">
@@ -15010,8 +15101,8 @@ const note=document.getElementById('mock-audio-note');speak13(q.audioScript,.92,
     const band = calcMockBand(pct);
     const solo=voyage.subjects.includes(mockState.subject),dd=voyage.daily(),mul=solo&&mockState.subject===dd.weak?2:1;
     if(solo)dd.times[mockState.subject]=(dd.times[mockState.subject]||0)+1;
-    const earnedStars = (pct >= 80 ? 3 : pct >= 65 ? 2 : pct >= 50 ? 1 : 0)*mul;
-    const xpGain = Math.round((30+correct*6)*mul*(solo&&dd.times[mockState.subject]>2?.5:1));
+    const earnedStars = mockState.short14?0:(pct >= 80 ? 3 : pct >= 65 ? 2 : pct >= 50 ? 1 : 0)*mul;
+    const xpGain = mockState.short14?0:Math.round((30+correct*6)*mul*(solo&&dd.times[mockState.subject]>2?.5:1));
     awardXp(xpGain);
     state.walletStars = (state.walletStars || 0) + earnedStars;
     state.dailyEarnedStars = (state.dailyEarnedStars || 0) + earnedStars;
@@ -15127,6 +15218,13 @@ const note=document.getElementById('mock-audio-note');speak13(q.audioScript,.92,
     });
   }
   /* ---- CURRICULUM FILTER & MIDTERM EXAM MODAL (v12) ---- */
+  function inMonth14(q,cfg=state.midtermCfg){
+    return !!q?.source?.book&&!!cfg.books[q.source.book]&&!!cfg.subjects[q.schoolSubject]
+  }
+  function previewMonth14(){
+    const pool=library.all().filter(q=>!q.ai&&inMonth14(q));
+    document.getElementById('counts14').textContent=Object.keys(state.midtermCfg.subjects).filter(k=>state.midtermCfg.subjects[k]).map(s=>SUBJECT_LABEL[s]+' '+pool.filter(q=>q.schoolSubject===s).length+' 題').join('　')+'。少於 10 題改用短卷，0 題請加選冊次。對戰碼沿用獨立題池。'
+  }
   function openFilterModal() {
     timerPausedByModal = true;
     const isExam = state.mode === "exam";
@@ -15171,7 +15269,7 @@ const note=document.getElementById('mock-audio-note');speak13(q.audioScript,.92,
             state.midtermCfg.subjects[cb.dataset.ms] = true; cb.checked = true;
             showToast("至少需勾選一個月考科目！");
           }
-          saveState();
+          saveState();previewMonth14();
         };
       });
     }
@@ -15188,11 +15286,11 @@ const note=document.getElementById('mock-audio-note');speak13(q.audioScript,.92,
             state.midtermCfg.books[cb.dataset.mb] = true; cb.checked = true;
             showToast("至少需勾選一個冊別！");
           }
-          saveState();
+          saveState();previewMonth14();
         };
       });
     }
-    const mount = document.getElementById("unit-toggles-mount");
+previewMonth14();    const mount = document.getElementById("unit-toggles-mount");
     mount.innerHTML = DATA.units.map((u) => `
       <label class="toggle-row">
         <span>${escapeHtml(u.label)}</span>
@@ -15217,7 +15315,7 @@ const note=document.getElementById('mock-audio-note');speak13(q.audioScript,.92,
     if (document.getElementById("view-hub").classList.contains("active")) renderHub();
   }
   /* ---- TTS Listening ---- */
-  let speechToken=0,speechDelay;
+  let clip14=null,speechToken=0,speechDelay;
   function speak13(script,rate,onFailure,onEnd){
     stopSpeech();const token=speechToken;
     const finish=failed=>{
@@ -15225,18 +15323,38 @@ const note=document.getElementById('mock-audio-note');speak13(q.audioScript,.92,
       stopSpeech();
       if(failed){onFailure();showToast('語音無法播放，已自動展開題稿。')}else onEnd?.()
     };
+    const native14=()=>{
+    if(token!==speechToken)return;
     try{
       const synth=window.speechSynthesis;
       if(!synth||!window.SpeechSynthesisUtterance)return finish(true);
       const u=new SpeechSynthesisUtterance(script);
       u.lang='en-US';u.rate=rate;
-      const voice=synth.getVoices?.().find(v=>/^en-US/i.test(v.lang));
+      const voices=synth.getVoices?.()||[],voice=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en[-_]/i.test(v.lang));if(voices.length&&!voice)return finish(true);
       if(voice)u.voice=voice;
       u.onend=()=>finish(false);u.onerror=()=>finish(true);
       u.onstart=()=>{if(token!==speechToken)return;clearTimeout(speechDelay);speechDelay=setTimeout(()=>finish(true),Math.max(15000,script.length*210/rate))};
       timerPausedByAudio=true;score.duck(true);
       speechDelay=setTimeout(()=>finish(true),5000);synth.speak(u)
     }catch{finish(true)}
+    };
+    const id=library.all().find(q=>q.audioScript===script)?.id,mp3=window.listening14?.[id];
+    if(!mp3)return native14();
+    timerPausedByAudio=true;score.duck(true);
+    let sound,started=false;
+    const fallback=()=>{
+     if(token!==speechToken||sound!==clip14)return;
+     clearTimeout(speechDelay);clip14=null;
+     if(sound){sound.onerror=sound.onended=sound.onplaying=null;sound.pause()}
+     native14()
+    };
+    try{
+      sound=clip14=new Audio('data:audio/mpeg;base64,'+mp3);
+      sound.playbackRate=rate;sound.onended=()=>finish(false);sound.onerror=fallback;
+      sound.onplaying=()=>{started=true;clearTimeout(speechDelay);speechDelay=setTimeout(fallback,Math.max(15000,script.length*210/rate))};
+      speechDelay=setTimeout(()=>{if(!started)fallback()},5000);
+      sound.play()?.catch(fallback);
+    }catch{if(sound)fallback();else native14()}
   }
   function speakScript(rate){
     const ab=state.activeBattle,q=ab&&currentQuestionObj(ab);
@@ -15464,7 +15582,7 @@ const note=document.getElementById('mock-audio-note');speak13(q.audioScript,.92,
       state.studyGoal = "gaokao"; saveState(); openFilterModal(); showToast("已切回會考總複習模式（14天防重複＋18週題包）");
     });
     document.getElementById("btn-goal-midterm").addEventListener("click", () => {
-      state.studyGoal = "midterm"; saveState(); openFilterModal(); showToast("已切換為月考加強模式（80%範圍內＋20%舊複習）");
+      state.studyGoal = "midterm"; saveState(); openFilterModal(); showToast("已切換為月考加強模式（只出勾選冊次）");
     });
     const openPlayers = () => { playSfx("click"); PROFILES.renderModal(); document.getElementById("modal-players").classList.add("open"); };
     const openTerritories = () => { playSfx("click"); TER.renderVaultModal(); document.getElementById("modal-territories").classList.add("open"); };
@@ -15527,7 +15645,7 @@ const note=document.getElementById('mock-audio-note');speak13(q.audioScript,.92,
       startBattle(targetTown, true);
     });
     window.__v12 = { TER, ARENA, PROFILES, score, learn, voyage };
-window.__v13=window.__v12;
+window.__v14=window.__v13=window.__v12;
     ["modal-heroes", "modal-settings", "modal-zoom", "modal-filter", "modal-review", "modal-players", "modal-territories"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) {
@@ -15717,7 +15835,7 @@ for(const [s,name] of Object.entries(L.names)){
  const qs=arr.filter(q=>q.schoolSubject===s),d=el('details',''),dist=el('div','');dist.className='dist';
  d.append(el('summary',name+'　'+qs.length+' 題'),dist);
  for(const b of [1,2,3,4,5,6,0]){
- const title=L.book[b]||'冊次待核',group=qs.filter(q=>q.source.book===b);
+ const title=L.book[b]||'自編・冊次未定',group=qs.filter(q=>q.source.book===b);
  dist.append(el('span',title+'　'+group.length+' 題'));
  if(!group.length)continue;
  const x=el('details',''),counts=new Map();
@@ -15729,7 +15847,7 @@ for(const [s,name] of Object.entries(L.names)){
  $('ai-out').disabled=!L.saved.length;
 }
 function topics(){
- const bank=GAME_DATA.questions[sub.value],matches=q=>!q.ai&&(q.book?q.book===+book.value:q.grade===Math.ceil(+book.value/2)+6&&q.unit===scope());
+ const bank=GAME_DATA.questions[sub.value],matches=q=>!q.ai&&q.source?.book===+book.value;
  const pool=bank.core.concat(bank.alt).filter(matches);
  const own=pool.filter(q=>q.book).map(q=>q.concept);
  const wrong=H.getWrong().filter(x=>x.subject===sub.value&&pool.some(q=>q.id===x.id)).map(x=>x.concept);
