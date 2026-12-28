@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>彰化星燈遠征隊 v12｜五科會考・領土爭霸・月考加強</title>
+  <title>彰化星燈遠征隊 v13｜五科會考・領土爭霸・月考加強</title>
   <meta name="description" content="家庭自學版，五科練習、錯題複測與星燈冒險。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Crect x='11' y='5' width='10' height='3' rx='1' fill='%23f9e29c'/%3E%3Crect x='8' y='8' width='16' height='15' rx='5' fill='%23f59e0b' stroke='%23f9e29c' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='7' rx='2' fill='%23fef3c7'/%3E%3Crect x='12' y='23' width='8' height='3' rx='1' fill='%23f9e29c'/%3E%3C/svg%3E" />
 
@@ -4258,6 +4258,15 @@ body:has(#view-battle.active) #topbar{display:none}
 .v12-diminish-pill[hidden], #midterm-config-box[hidden], #exam-countdown-banner[hidden] {
   display: none !important;
 }
+.source13{display:block;color:#195461;background:#eaf6f5;border-left:3px solid #168781;border-radius:6px;font-size:13px;line-height:1.55;padding:6px 9px;margin:6px 0;overflow-wrap:anywhere}
+#unit13 details,.history13{padding:9px;border:1px solid #bab4a4;margin:6px 0;border-radius:9px}
+#unit13 summary,.history13 summary{cursor:pointer;font-weight:800}
+#unit13 p,.history13 p{margin:6px 0;line-height:1.6;overflow-wrap:anywhere}
+#unit13 .dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:4px;font-size:14px}
+#unit13 .dist span{background:#173658;color:white;padding:6px;border-radius:5px}
+#battle-backdrop.fury13 #actor-boss-img{filter:contrast(1.3) saturate(1.6) drop-shadow(0 0 10px #ff3914)!important}
+#battle-backdrop.fury13 #boss-phase-badge{background:#8f2011;color:#fff1c5}
+#battle-backdrop.fury13 #actor-boss{scale:1.09;transform-origin:center bottom}
 .battle-stage.v12-shake .battle-backdrop {
   animation: v12StageShake 240ms cubic-bezier(.36,.07,.19,.97);
 }
@@ -4289,7 +4298,7 @@ body:has(#view-battle.active) #topbar{display:none}
         </span>
         <span>
           <div class="brand-title">彰化星燈遠征隊</div>
-          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v12</div>
+          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v13</div>
         </span>
       </button>
 
@@ -4845,9 +4854,9 @@ body:has(#view-battle.active) #topbar{display:none}
   <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="settings-title">遊戲設定 ・ v12</h3>
+        <h3 id="settings-title">遊戲設定 ・ v13</h3>
         <button type="button" class="nav-btn ghost" id="btn-close-settings">關閉</button>
-      </div><div class="volume11"><label>配樂音量<input type="range" min="0" max="100" id="musicVol"></label><label>音效音量<input type="range" min="0" max="100" id="fxVol"></label><button id="mute11" type="button">全部靜音</button></div><details open class="update11"><summary>v12 更新內容</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考複習／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
+      </div><div class="volume11"><label>配樂音量<input type="range" min="0" max="100" id="musicVol"></label><label>音效音量<input type="range" min="0" max="100" id="fxVol"></label><button id="mute11" type="button">全部靜音</button></div><details open class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考複習／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
       <label class="toggle-row">
         <span>🏴‍☠️ 海上餐廳使用上傳概念圖（魯夫與夥伴）</span>
         <input type="checkbox" id="opt-use-concept" checked />
@@ -8139,12 +8148,26 @@ const profiles={
 };
 const $=id=>document.getElementById(id),key=b=>b.waveVersion?b.townId:b.sagaBossId==='b15'?'tianwei':b.townId;
 const active=b=>(!b.waveVersion||b.wave===2)&&(!!b.bossAwakened||(b.bossHp>0&&b.bossHp*2<=b.bossMaxHp));
-function strike(b,dmg){
- const old=b.bossHp,was=active(b);
- b.bossHp=Math.max(0,old-dmg);
- b.bossAwakened=was||active(b);
- return {isKO:old>0&&b.bossHp===0,transforms:!was&&b.bossAwakened}
+function thresholds(b,dmg){
+ if((b.waveVersion&&b.wave!==2)||b.bossHp<=0||!b.bossMaxHp)return [];
+ const hp=Math.max(0,b.bossHp-dmg),seen=b.phase13||(b.bossAwakened?2:1);
+ return [2,3].filter(n=>n>seen&&hp<=b.bossMaxHp/(n===2?2:4))
 }
+function strike(b,dmg){
+ const old=b.bossHp,steps=thresholds(b,dmg),target=Math.max(0,old-dmg);
+ if(steps.length){
+  b.pending13={steps,target};
+  b.bossHp=Math.max(1,Math.min(old,Math.floor(b.bossMaxHp/(steps[0]===2?2:4))));
+ }else b.bossHp=target;
+ b.bossAwakened=active(b);
+ return {isKO:old>0&&!b.bossHp,transforms:steps.length>0}
+}
+
+
+
+
+
+
 function form(b){if(b.waveVersion&&b.wave<2)return window.crewForm(b);
  const k=key(b),base=GAME_DATA.bossMeta[k],set=BOSS_FRAMES[k];
  if(!active(b)||!set)return base;
@@ -8165,10 +8188,13 @@ function paint(b){
   $('actor-boss').classList.toggle('crew-fallen',!live&&b.wave<2)
  }
  if(aw&&live)$('battle-boss-name').textContent+=' Ⅱ';
+const furious=aw&&live&&b.phase13===3;
+$('battle-backdrop').classList.toggle('fury13',furious);
+if(furious){badge.textContent='Ⅲ 狂暴　◆　'+p[2];$('battle-boss-name').textContent=b.bossDisplayName+' Ⅲ'}
 }
 const pool=new Map(),load=src=>{if(!pool.has(src)){let i=new Image();i.src=src;pool.set(src,i)}return pool.get(src)};
 const clip=x=>Math.min(1,Math.max(0,x)),pi=Math.PI,tau=2*pi;
-function sequence(canvas,{k,hero,mode='both',preview=false,dmg='',hpRatio=.5,start,hit,done}){
+function sequence(canvas,{k,hero,mode='both',preview=false,fury=false,dmg='',hpRatio=.5,start,hit,done}){
  const [name,phase,skill,col]=profiles[k],frames=BOSS_FRAMES[k];
  const [base,idle,attack,player]=[GAME_DATA.bossMeta[k].idle,frames.idle,frames.attack,hero].map(load);
  const change=mode==='strike'?0:preview?1750:610,cast=mode==='transform'?0:preview?2050:1020;
@@ -8219,7 +8245,7 @@ function sequence(canvas,{k,hero,mode='both',preview=false,dmg='',hpRatio=.5,sta
    const y=432-((t*590+i*61)%387),x=712+Math.cos(i*71+t*3)*(103+i%9*9);
    line([[x,y],[x+3,y-12-i%8*4]],i%4?col:'#fff1be',1+i%4)
   }
-  actor(base,712,410-rise*14,size,0,1-v);actor(idle,712,410-rise*14,size,0,v);
+  if(fury){c.save();c.filter="contrast(1.35) saturate(1.8)";actor(idle,712,410,290+rise*49,0,1);c.restore();for(let j=0;j<12;j++){const x=706+Math.sin(j*51)*173;line([[x,430],[x+28,310-rise*126],[x-14,270-rise*201]],j%2?"#ff4519":"#ffe650",3+rise*3,14)}}else actor(base,712,410-rise*14,size,0,1-v);if(!fury)actor(idle,712,410-rise*14,size,0,v);
   const flash=Math.max(0,1-Math.abs(t-.5)*6);
   if(flash){c.save();c.globalAlpha=flash;light(712,258,280);line([[712,68],[712,427]],'#fffce4',flash*105,38);c.restore()}
   burst(712,256,(t-.5)*2,272);
@@ -8319,7 +8345,7 @@ function sequence(canvas,{k,hero,mode='both',preview=false,dmg='',hpRatio=.5,sta
    const changing=dt<change||!cast;
    if(changing)morph(clip(dt/change));else attackScene(clip((dt-change)/cast));
    c.fillStyle='#071427df';c.fillRect(0,0,960,76);c.fillStyle=col;c.fillRect(0,74,960,3);
-   label(changing?'半血覺醒　◆　'+phase:name+'　◆　'+skill,480,54,39,changing?'#fff4d2':col);
+   label(changing?(fury?'Ⅲ 狂暴解放　◆　':'Ⅱ 半血覺醒　◆　')+phase:name+'　◆　'+skill,480,54,39,changing?'#fff4d2':col);
    if(dt>=cast+change)end();else handle=requestAnimationFrame(draw)
   }catch(e){console.error(e);end()}
  }
@@ -8334,7 +8360,7 @@ function live(opt,finish){
   canvas.remove();stage.classList.remove('show-ultimate');busy=false;finish()
  }})
 }
-function transform(b,h,finish){live({k:key(b),hero:h.idle,hpRatio:b.bossHp/b.bossMaxHp,mode:'transform'},finish)}
+function transform(b,h,finish){live({fury:b.phase13===3,k:key(b),hero:h.idle,hpRatio:b.bossHp/b.bossMaxHp,mode:'transform'},finish)}
 function attack(o,finish){live({k:o.awakened,hero:o.heroSource,mode:'strike',hit:o.onImpact,dmg:o.dmgText},finish)}
 function init(hook){
  const box=$('boss-codex'),arena=$('phase-arena'),nav=$('phase-nav'),play=$('phase-play');
@@ -8363,7 +8389,7 @@ function init(hook){
  if(location.hash==='#bosses')requestAnimationFrame(open);
  window.addEventListener('hashchange',()=>{if(location.hash==='#bosses'&&!box.open&&$('view-hub').classList.contains('active'))open()})
 }
-return {init,form,key,active,paint,strike,transform,attack,sequence,profiles,get busy(){return busy}}
+return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,profiles,get busy(){return busy}}
 })();
 </script><script>/* =========================================================
    彰化星燈遠征隊 — MRPG 動作戰鬥動畫與連擊奧義特效引擎
@@ -11150,6 +11176,64 @@ for(const q of list)for(const t of [q.miniCheck,q.retest]){
 }
 })();
 
+</script><script>(()=>{
+const L=window.library, D=window.GAME_DATA;
+const editions=Object.fromEntries(D.towns.map(t=>[t.subject,t.subject==='social'?'版本待核（原標南億）':t.publisher]));
+const byId=new Map(), clean=x=>typeof x==='string'&&x.trim().length>0&&x.length<=100&&!/[<>]/.test(x);
+function validSource(r){
+ const v=r?.source;
+ return !!(v&&['自編','課本單元','歷屆會考改編'].includes(v.type)&&v.subject===r.s&&v.book===r.b&&clean(v.edition)&&clean(v.unit)&&clean(v.concept)&&
+ (v.type==='自編'||clean(v.reference)))
+}
+function label(q){
+ const v=q?.source;if(!v)return '舊題來源待核對';
+ return [v.type,L.names[v.subject]+'・'+v.edition,v.unit,'觀念 '+v.concept,v.reference].filter(Boolean).join(' ｜ ')
+}
+function attach(q,s,v){
+ const b=q.book||(q.unit==='9a'?5:q.unit==='9b'?6:0);
+ const period=b?L.book[b]:({7:'七年級',8:'八年級',9:'九年級'}[q.grade]||'跨年級')+'（冊次待核）';
+ const concept=q.concept||q.errorTag||'綜合應用';
+ q.source=v||{type:'自編',subject:s,edition:editions[s],book:b,unit:period+'・'+(q.errorTag||concept),concept,reference:q.ai?'既有匯入練習，原始出處待核':'專案練習題，原始出處待核'};
+ q.schoolSubject=s;byId.set(q.id,q);
+ for(const k of ['miniCheck','retest'])if(q[k])q[k].source={...q.source,concept:q.source.concept+(k==='miniCheck'?'・小測':'・變式')};
+}
+const approved=new Map(L.saved.map(r=>[r.id,r]));
+for(const [s,bank] of Object.entries(D.questions))for(const q of bank.core.concat(bank.alt)){
+ const r=approved.get(q.id);attach(q,s,validSource(r)?r.source:null)
+}
+for(const r of L.saved)if(!validSource(r)&&byId.has(r.id))r.source=byId.get(r.id).source;
+for(const r of window.WRITING)r.source={type:'自編',subject:'math',edition:editions.math,book:r.b,unit:L.book[r.b]+'・非選練筆',concept:'列式與推理',reference:'專案練習題，原始出處待核'};
+const oldValid=L.valid,add=L.add;
+L.valid=r=>oldValid(r)&&validSource(r);
+L.add=r=>{
+ if(!L.valid(r)||!/^ai-[a-z0-9-]{6,60}$/.test(r.id)||byId.has(r.id)||!add(r))return false;
+ attach(D.questions[r.s].alt.at(-1),r.s,r.source);return true
+};
+L.byId=byId;L.label=label;L.validSource=validSource;
+// Only count explicit semesters, never infer upper vs lower from a grade.
+const rows=[
+['chinese',3,'修辭','轉化','夜市散場，最後一盞燈打了個呵欠。作者用哪種修辭讓街景帶有人的動作？','擬人|排比|反問|引用','打呵欠是人的動作，作者把燈當成人來寫。','哪句運用了擬人？','風在催我回家|風像刀一樣冷|風從巷口吹來|風速每秒三米','哪句和「燈打呵欠」寫法相近？','海浪親吻沙灘|海浪如白馬|海浪高三米|何處沒有海浪'],
+['chinese',4,'文意判讀','轉折','我原以為，記住每條街名才叫熟悉故鄉。後來祖母搬走了，街名一個也沒改，我卻在巷口迷了路。作者真正失去的是什麼？','與人相連的歸屬感|辨認路標的能力|地方的歷史資料|祖母的住址','街名不變，人卻離去，迷路暗示情感上的失落。','「卻」在文中有何作用？','凸顯預期與感受相反|補充原因|依序列舉|提出假設','球場整修後更漂亮了，昔日隊友卻都不在。作者說「少了最重要的風景」，指什麼？','共同活動的夥伴|觀眾席|球場外觀|整修費用'],
+['social',1,'臺灣地理','比例尺','圖上 1 公分代表實際 0.5 公里。從學校沿直路走到圖上 4 公分外的公園，實際走多遠？','2 公里|8 公里|0.125 公里|4.5 公里','每公分代表 0.5 公里，4 × 0.5＝2。','0.5 公里等於多少公尺？','500|50|5000|5','圖上 2 公分代表 3 公里，圖上 6 公分代表幾公里？','9|4|12|18'],
+['social',2,'臺灣地理','人口變動','某鄉一年出生 60 人、死亡 80 人、遷入 100 人、遷出 50 人。人口總數如何變動？','增加 30 人|減少 20 人|增加 50 人|減少 70 人','自然增加 −20 人，社會增加 50 人，合計增加 30 人。','自然增加人數怎麼算？','出生減死亡|遷入減遷出|出生加死亡|出生減遷出','某鎮自然增加 25 人，遷入 30 人，遷出 70 人。人口淨變化？','減少 15 人|增加 25 人|增加 65 人|減少 40 人'],
+['social',3,'東亞地理','地勢與水系','一條河由青藏高原發源，最後注入東海。從地勢判斷，這條河的主流大致往哪裡流？','向東|向西|向北入北冰洋|向南入印度洋','上游在西部高原，下游在東部沿海，整體由西向東。','河流向下游流動，河床海拔整體如何改變？','降低|升高|不變|先升後保持不變','河口在西岸，源頭在東部山地，主流大致流向？','向西|向東|向北|向南'],
+['social',4,'區域地理','季風與降雨','南亞某地夏季盛行由海洋吹向陸地的風，遇山地抬升。何處最容易形成地形雨？','迎風坡|背風坡|地下洞穴|封閉室內','潮溼空氣在迎風坡上升、冷卻凝結形成降雨。','海風吹向陸地通常能帶來什麼？','水氣|岩漿|地震波|地熱','某山東面臨海，溼潤東風吹來，其他條件相同哪裡較易降雨？','東坡|西坡|西側雨影區|兩坡一定相同'],
+['science',1,'生物','光合作用','同一葉片局部遮光，經充分去澱粉後照光，再脫色滴碘液。僅受光區呈藍黑，結果支持什麼？','光影響澱粉生成|遮光使葉綠素立刻消失|碘液能製造澱粉|只有暗處能行光合作用','碘液遇澱粉呈藍黑，兩區差異為有無照光。','碘液呈藍黑色代表檢出何物？','澱粉|蛋白質|氧氣|油脂','同一盆植物兩片相似葉都受光，要單獨比較有無光照影響，應如何改設？','僅遮住其中一片|兩片都遮光|兩片同時施肥|只改一片葉的溫度'],
+['science',2,'遺傳','基因型','豌豆高莖 T 對矮莖 t 為完全顯性。兩株基因型 Tt 的豌豆雜交，子代為矮莖的機率？','1/4|1/2|3/4|1','雙親各有一半機會提供 t，兩者同時提供 t 為 1/4。','哪種基因型呈矮莖？','tt|Tt|TT|全部皆是','相同條件下，Tt 與 tt 雜交，子代高莖機率？','1/2|1/4|3/4|1'],
+['science',3,'物質性質','密度','空杯質量 40 克，裝入 60 毫升液體後共 88 克。液體密度為每毫升幾克？','0.8|1.47|1.25|0.67','先扣杯重，液體質量 48 克，再除以 60 毫升。','本題液體本身的質量為幾克？','48|88|40|128','容器重 30 克，加 50 毫升液體後共重 90 克。密度為每毫升幾克？','1.2|1.8|0.6|0.83'],
+['science',4,'溶液','質量百分濃度','將 10 克食鹽完全溶於 90 克水，再加入 100 克水。最後食鹽質量百分濃度？','5%|10%|11.1%|50%','溶液共 200 克，鹽仍是 10 克，10 ÷ 200 × 100%＝5%。','加純水稀釋過程中哪個量不變？','食鹽質量|溶液質量|水的質量|濃度','20 克糖溶於 80 克水，再加 150 克水，糖完全溶解，質量百分濃度？','8%|20%|25%|10%']
+];
+function item(prompt,list,n,clue){
+ const options=list.split('|'),answer=n%4;options.splice(answer,0,options.shift());
+ return {prompt,options,answer,clue}
+}
+for(const [i,[s,b,unit,t,p,a,e,m,ma,r,ra]] of rows.entries()){
+ const id='s13-'+s+'-'+b,source={type:'自編',subject:s,edition:editions[s],book:b,unit:L.book[b]+'・'+unit,concept:t};
+ const q={...item(p,a,i,e),id,unit:L.units(b),book:b,grade:6+Math.ceil(b/2),concept:t,errorTag:unit,tagLabel:unit,kind:p.length>60?'reading':'short',difficulty:2,miniCheck:item(m,ma,i+1,e),retest:item(r,ra,i+2,'回想原題的解法，重新判讀條件。')};
+ if(!validSource({s,b,source})||byId.has(id)||L.known.has(L.norm(p)))throw Error(id);
+ attach(q,s,source);L.known.add(L.norm(p));D.questions[s].alt.push(q)
+}
+})();
 </script><script>window.kiaiSamples=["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4/3a/Db+3v5f/lv+UP0b/8EAtgAFAjoCMQDA//EAhQB3AYoD6ANlAkQBtAAmA0UCYgC2/+3/hv+t/w0BRQKAAm0CtgEXA9oDBARUBEcDsAEWAU8AXgD6ACkCTQINAecALAEWA/QDBAMEAkgBnwE/AtABOQKHAuMCmALvAYECsgIlAo0ABwEWAVkByQBDAWECEAMiAx4DXQKzAjkC8wCkAOMAxQF4AYoALgDGAPYBlgEDAXsB6wB2AGMAjwC6AWIC2wHoABEB0gGmAUkB9//a/v/++P6w/0IA6QDZAd4BxgG4AbUBXgFoAcH//f5x/9j/iQA7AfMBLgLdAa0BdwGBARcBaQAPADUAxABGARMBSAFSAbYB/wGPAScBtADGALIBFAIzApwCoALSAusCxALBAmQCQQIcAogBiwFcAskCTAKCAtgC3wH7AeIBfgFNAR0BOQF8AR0CSgL4AdIBDwL7AZ8BgAHKAaMBWAGPARwCEgIIAkMCVgIzAv8BtwFwAZIAYQC1AAEBZwE9AT0BSwHKAecBgQEbAaEAdgCyAHgAyQAnAT8BXAF8AV8BzAH4AZ8BYgEQAQ0BNAFIARoBRAFCAREB8gA2ATMBEAEkAfIAjwF/ATQBQAFQAewA9QAqAVYBywHIAcMBvAGyAbABpQG1AYsBbgFIARkBdwGZAckB0AGhAZIBXwFxAVQBVQGOAbsB1AHzAQgC/AHxAasBtgGzASQB1wDfANcAuwARAUUBhgG2AaUB1QHpAccBUgEeAR0BFgEhASkBJAFHATUBJAEtASMBfQF2AUwBVwFXAWUBdwG7AbgBjAFhARABxADEALIAkwCbAKAAowDXAFwBnQGuAYcBZAFPATwBIgEeAdcAnQCtAMoA6wAvAUABOQF4AboByQHPAbwBhQFPAUgBEgHRALEAqQC+AOYA7wD+APYA2ADrABQBXQGEAXIBdQGlAZkBaQFgAUYBEAEIARgBNAEuASUBPgFSAYQBfgFnAV8BSwFEAVQBUgFkAWYBWwE0AQsBLAE+AT0BIQE8AYIBiwGsAZ0BeQFuAV8BaQF3AV4BOQEAAfkAHAEgATMBQwFFAWoBfgF+AW0BVwEhAfcAAwH5AOIA1QDdAP8ALQE+AVcBXQFPAT8BRgFVAUcBNAEyAU0BHQH6AAMBCQHxAN4A6AAAASsBQAFAAT8BQwEzASwBPAEoASMBBgHtAAoBFQEiATIBJAEyAVgBUAFOAWIBTQFKAU4BSQEzARcBEgH3AOkA5wDkAO0A5QDaAN8A8gAEARQBFwElARoBAAEYATIBLAESAR0BKAEpATMBHAEQARABGAEVAScBGQH9APMA4wDpAN4A2QDnAMoAuwDNAOsA8QDnAOIA6gD4AOkA7ADnAOcA8gDvAA0BKQEWAfkADAEHAfsADAETAQYB7wDsANgAygDAAKcAsQDBAMMA1ADgAOQA4ADRANYA5gDlANsA1QDVAOQA8QAOARQBCQEHAfcA5QDWAMQA1QDKAMkA7wDtAN8A3QDhAOUAvgCnAKwAuAC+ALQAvwDQAMEA0wDzAAoB/ADcANEAxQC0ALwAywDOALsAsQCyAMoA2QDJAKYAkACBAI8AoACWAKAAoQC3AMkAxADKANEAxACxAJoAtADFAM0A0ADDAMMAvgC/AM4A1ADVANEAvAC2ALMAtQC7AKwAngCaAJgAjwB7AH0AdgBiAF4AdwCTAKAAoQClALgA0ADYANUAyQCzAJgAkgCiAKsAqgC3ALQAqACiAJMAjQB5AFUAUwBiAGAAUwBSAFgAcQCNAJ8AsADCALwAuwC9ALAAoACRAIMAgwCEAIgAlQCZAIgAgwB7AGwAVwBEADUAQgA/AEIAVgB0AIAAdgBvAGkAcwByAHMAegCEAIcAegB6AIgAiQBzAHcAhQCFAIUAiAB4AHMAdABrAFkASwBAADcAMwAuADsAQAA7AD0AQwBDAGQAegCDAIoAjQCQAJQAjAB7AGMAVgBVAEwAWwB0AH8AbQBgAGEAZgBeAEIALwAuAC4AOgBIAFIAVwBlAG8AcABqAFoAWABeAGMAaQB9AH8AcwBoAGgAZABTAEIAOQA+ADQAIgAwAEAANAA0AEYAUABYAGMAVgBMAFAAWABgAHIAcgBbAEgAPABHAEUATwBgAF8AVABPAFUAUgBFAC4AKgBFAFkAYABgAF4AUwBCAD0AMwAjAB0AGgAYACcANABHAE4AUQBHADEALAAwAD0ASgBCAEUAWABVAFcAXABEADEAGgAWABkAIAAvADQAMQA5AD8AOAArADAAMwAnACIAIQAnAC0ALAAsADMANAA5AEEASQBQAEMANwAuACMAHgAgACYAIgAhAC0ALAAuADMAKAAcAAwADwAhACoALAAxAC0AMAAwAC0AJQAcAA8A9//3/w0AFQAYACIAIgAXABgAFwARAAYA+/8JAB4AKQAoACoAJgAcABUAEwARAAgABQAAAA0AHAAZABkALwApACAAHgAdAB4AEgAHAAQADwAUABUAEQAKAAcAAgD6//n/8//1//z/BQAKABoAIAAgAB0AHgAUAAgADQALAAAA/P/9/wYADgAGAAIAAQD+//f/7//1//////8FABYAKAAhABwAGAAGAP7//f8CAAcABQAFAAYACwAKAP3/9f/y//f/+v8FAAwADgAOAA8ADQAPABMAEAD///f/+P/z//D/+/8AAAQABQACAAcAEgATAAoADAANABAADwAGAAEA+//n/+T/6f/p/+n/5P/j/+v/8v/+/wsAFAASAA8ABwD//wYAEQAIAAEAAwALABUAGAARAAkA9//v/+b/5//x/+T/3v/p//b/AwABAAEACQABAO//7//w//P//P/3//r/AwAPABEAGAAbABwAEQAIAAcA///x/+D/3f/k/+X/7v/9/wcACAADAP//BAACAAYA+//2//7/AwAKAAkACQD9//X/7//r/+z/8v/0//j/+/8HABAABAD7//P/7f/j/97/5//x//b/BAAOABMAFwANAAEA9//r/+L/4P/m/+j/6P/s//H/9v/1/+z/6//q/+///P8KAA0ACQABAP3//f/5//v/+v/0//T/+//6//n/8v/i/9b/3P/e/9v/2//d/+f/7f/2//7/AAABAP//8//x//P/8v/w//L/8f/0//v///8BAPn/6f/k/+P/6P/k/+f/5v/l/+j/8f/0//f/9P/t/+T/3P/e/93/2f/U/9v/5P/t//7/CAAMAA4ABwD8//P/7P/k/9b/z//X/9j/3f/i/93/2//W/9b/2f/e/93/3v/p/+//8//5//j/9v/0/+T/3P/e/+L/2v/U/9T/1//c/+L/5P/q/+T/5f/n/+b/7P/t/+j/5P/d/+H/3P/g/9j/1v/N/9H/1f/e/+r/7f/u//D/6//m/+L/4f/i/97/3P/Z/+D/5v/o/+f/3//k/+z/8P/2//T/6f/m/+n/4//g/+D/4//a/9f/2v/d/9v/4P/k/+P/6f/u/+r/5v/e/+L/4f/h/+P/4//k/+X/6P/r/+r/5P/h/9n/1//a/9r/3v8=","BwANAAkA/f8AAAEA+/8AAPn//v8GAAwADgAKACAAAgADAPT/9P/+/8b/CQD0////EAAdACoACAAwACwADgARAAcAFADs/+j/9P/e//X///8DAA4A/v8eAAgAGAAZABQAEADz/xQABADo/+3/8v8CAO7/DgAWAPD/4f/n/xUA6//l/zUAKwAYABcALQAiAO7////u//7/8f/7/0YAOgA+AEcASwBAAPP/4v/d/6P/q/+z/9H/2v8CAB0AHAA4ADcAOwArAC0AOAAGAAYADgAXAAYA9/8OAP//4f/6/wMA7//V/9X/4P/b/+X//P8SABYAGwA4ADUAHgAcABQA/v/q//r//v/v/+//DAAcABsACwAbAA8AAgAAAAYABgDu//b//P/z/+n/7v/6//z/CQAQABQAFwAXACEAIAAkACQAIQAMAPz/9//v/+X/5P/b/+b/7P/w//z/AAD5//n/CQAFAAoACQARABMAEwAcABsAFwAIAP3/+P/0/+//9v8DABUAGAAcACcAIAAWAAkADwAMAAcADQAGAAAAAAAEAAEA/f/1//T/7//o/+r/8P/1////+f/9/wcAEgAQABcAIQAmACYAFgAJAPz/7P/l/+D/5v/y/wQAGAAhABgACgAFAPr/8f/q////DQAaACsAMgAvACQAFwAFAO//2P/L/8j/0f/q/wgAHgApACUAIQAeABsAEwAPABcAHQARAAAA7//i/8D/sv/F/+L/CAAxAFoAcQBhAEoANgAeAP3/4//P/7r/uP/Z////FAAOABUALgA2ADIALQAwADQAOABCAEQAOQAcAP//5P/T/8n/0//o//z/FAAqADsAOQAkABYAEQAJAAgAEgAdABQAAwDt/9z/1P+9/7H/tv/I/+r/FwBAAFsAYwBjAGEARAAdAPz/6P/a/97/+/8RAB8AKAA1ADsAMQAjACAAJQAxAEMAWwBjAFMAMAABANb/s/+t/7z/2f8LAEoAdgCRAK8AuACaAGQALgD8/8j/jf9k/1D/YP99/8L/EgBKAFcAVgBYAEcAKgAuAEwAagCEAJsAnwCDAEQA6/+S/zf/C/8f/07/k//f/0cAswD+ABEB5ACYAC4A1/+q/5b/kf+t//P/OABoAIAAdQAsALz/bf92/57/6P9RAL8A+gAKAe0AlwAAAF3/Bf/r/gD/Wf/y/4cA7AAtAWIBcAEvAcIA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kACGAFsAQgAnAAQA2//n/wAA+//r//L/8//x/wUAHgAgADYATQBNAFAAXQBmAD0ABgAFAA4AAgD4/+7/5/8IACkAUwBYACkAEQAJAAAA//8YADMAFwAJABAAEAAIAPL/9P8ZAEUAYwBtAFkAUgBFADcALAA6AD4AHQADAAIA+P/p/+T/6//9/yoARQBSAFsARgBMAEwANQAYABMAFQAYACwASQBTAEsASAAsAB8AJAAjABwALgA2ADgAJwALAA0ABgD8//T/AQAZACgAKQAtAEMAUQBRAFUARgAoAA8ABAADABIAIAAqAC4APAA5ACQAKwArABYACwD///3/AAACAAwAJQBOAGIAXABSAE0APQAqACEAIQALAP//AQD9//v/AAAPAB0AIgAvADMALQArAC0ARgBiAGoATwA8ADAALQAkAAUA2//A/7z/yf/Z//j/FgApADoATgBZAFUAQwArACYANQBJAEkARgAuACIAHAAKAP3/+//u/+r/+f8VADMAQQA+AC8AFwANABAAFgAYACYAMQA3AEoAWwBTADQAHAAQABUAFwAOAAYA+/8AAPz//f8IAAMAAwAEAAkAJwBBAEoAQQA8ADUAMwAsACkALQAhACAAIQAcAA0ACwAJAAUAAwALABYAGgAYAAsACwAXABsAHQAkADAANgA4AD0ARgBCAD8ALAAhABwADQAKAAUADAAFAAgADQALAA8AGAAhAC0AMwAwADMALgAwAC8AJwAfABoAEwATAA0ADAAIAAMABwAHAA8AGAAdABsAIgAtADQANgAzACwAJQAhABgAFAARABYAFgAoADIAMAAhABAABAD8/wYAEQARAA4AFwAYAB8AJQAnACQAJQAmADEAOgBAAEQANAAoAB0AFQAVABUADAAVABgAGwAhACcAIwAfAB8AIgArAC0ALgAtACYAJQAgACkALwAkABsAFgAZACMAKQAnACQAHwAhACEAFwAOAAoADgAWAB8AIwAjACgAJAAbABoAHwAkACYAJgAqACgAKQAlACAAHgAWAA4AEAAZABYAGgAmACQAIgAlACsAMAAuACYAKAArAC8AJQAbABsAHwAlAC0AKQAuACoAKwArACgAKQAmAB4AGAAUABwAHwAlACMAKwArADAAKQAiAB4AFwASABoAGQAaABgAHwApACoAKwAqACoAKQArAC4ALAAwADEALwAuACwAJAAaABkAFgAaACQAKgAnACYALQA0ADMAMgAsACYAJgAkAB0AHAAYAB0AIQAjACkALgAxADQAOAA+AD8ANwAxACsAJgAuACsAKAAqACUAJgAkACUALgA0ADgAOgBBAEcARAA9ADYAMwAyADMANQAxAC0ALgAvACwANQA4ADgAOQA7ADYANgA5ADsANAAyADIANQA6ADgANgA4AD8AQQBDAEcARQBBADoANAA0ADAAMgA0ADEAMgA1ADoAPgA/AEUARgBLAFIATQBMAEoARQA5ADcANQA3ADgAOAA1ADYAOQA6ADkAPgBDAEQARgBLAE4ATgBMAEYAQgBAAD4AOQA4ADsAQQBGAEcARQBIAEUASABKAEgARQBDAEEAPwA7ADkAPgBCAEIARgBGAEAAPwBCAEMARQBIAEUAPwA7ADYAOQA8AD8APwA+AEUAQwBAAD8AOAA7AD8APgBBAEMAPwA9ADoAPQBFAEEAQABAAEEAQQBHAEoASwBFAEUARwBIAEQAQgBDAEgASgBNAE8AUQBPAEkARwBKAEUASABCAEAARQBDAEYASABKAEgATQBPAE0ATABPAFAATgBKAEQAQwBBAEMARgBHAEIAQgBCAEUARgBJAEYARABFAEQARQBHAEcAQgBCAEQAQAA+ADwAPgBCAEQAQgBCAEEAQQBAAEMAQwBCAD8APQA+AD0AQQBCAEAAPQBAAD8APwA+AD0AOQA8ADoAOQA8ADcAOgA5ADYANwA4ADgAOgA5AD4AQwBFAEQARQBCAEAAPgA7ADsAOQA4ADkAOAA9ADoAPgBAADwAOQA6ADoAPwBAAEAAPQA7ADsAOwA6ADcAOwA8AD4AQABAAD4AQQA/ADkANAAxADIAMwAzADcAOAA3ADUANAA4ADgAOAA4ADoAOQA7ADsAOgA3ADIAMwAyADQANAAyADgAPAA8ADwAOAA2ADwAOgA7ADkANAA0ADUAMwA1ADgAOAA2ADcANQA0ADUANwA3ADUAOAA0ADIAMwAyADEALwAtAC0AMAAxADIAMgA3ADcANwAzADEALwAtAC0ALAApACsAKQAsAC8ALwAsACwAKwAuADMAMQAyAC8ALgAvACsAKQAqAC0ALwAvADMANAAzADEAMgAxAC0ALQAoACYAKQApACcAKwAoACYAKgArAC4ALAAxAC8ALgAvAC0ALQAtACoAJwAmACUAJAAlACoALgAvAC4ALAAmACcAJAAkACUAIwAjACMAJAAmACUAJwAmACQAIwAgAB8AHwAfAB8AHwAjACAAHwAbABsAHAAcABkAGgAbACEAIQAjACYAJAAhACIAIgAhABsAGgAbAB0AHgAdABcAFgAYABwAIAAbAB4AHgAeACMAIAAdAB8AHgAdABsAHgAhACMAIgAhACAAHgAfAB8AHgAfACAAHgAdABsAGgAbABkAGAAYABoAGwAYABoAHAAYABYAFwAWABUAEgAPAA0AEQATABYAFwAYABYAFAAWABYAFgAZABkAFAATABEAEwAQAA4AEAAUABMADgAPAA0ADwAPAA4ADAAPAAwADAANAAwACwAKAAsADgAPAA8AEAAQAAwADgAQABIAEwARAA0AEAAOAAwADQANAAwACQAMAAkADAAMAAwAEAARABMADgANAA4ADAAKAAsADQAOAA0ADgAMAA4AEgAUABEAEgASABAAEAAOABMAFAASABEAEwAPABIADwAPABAADAANABAADwAQAAwADgAPAAsADgASABUAFgATABMAFQAWABQAEgATABMAEwAQABEADQAQABIAEwASAA8AEgAUAA=="];</script><script>/* =========================================================
    彰化星燈遠征隊 — 第 2 週完整五科 RPG 引擎 (Vanilla JS)
    包含：
@@ -11167,7 +11251,7 @@ for(const q of list)for(const t of [q.miniCheck,q.retest]){
   const PROFILES_META_KEY = "changhua_starlantern_v12_profiles";
   const TERRITORY_STORE_KEY = "changhua_starlantern_v12_territories";
   const LEADERBOARD_STORE_KEY = "changhua_starlantern_v12_leaderboard";
-  const APP_VERSION = "v12";
+  const APP_VERSION = "v13";
   const FOURTEEN_DAYS_MS = 14 * 86400000;
   const ONE_DAY_MS = 24 * 3600000;
   const HERO_MAX_HP = 100;
@@ -11318,12 +11402,25 @@ for(const q of list)for(const t of [q.miniCheck,q.retest]){
       for(const entry of merged.wrongBook){
         if(entry.cleared==null && entry.stage>=3){entry.cleared=true;entry.legacyMastery=true}
       }
-      restoreOrders(merged.activeBattle);return merged;
+      if(merged.activeBattle)safeTown13(merged.activeBattle);restoreOrders(merged.activeBattle);return merged;
     } catch (_) {
       return defaultState();
     }
   }
   let state = loadState();
+  function source13(q){return '<small class="source13">'+escapeHtml(library.label(q))+'</small>'}
+  function safeTown13(ab){
+    if(ab.waveVersion>=11){
+      ab.first??=(ab.answers||[]).map(a=>!!a?.isCorrect);ab.paid??=[];ab.checked??={};
+      if(!Number.isInteger(ab.wave))ab.wave=ab.index<3?0:ab.index<6?1:2;
+    }
+    const t=getTown(ab.townId);
+    if(t)return t;
+    const lookup=DATA.territories.find(n=>n.id===ab.territoryId);
+    const fallback=getTown(lookup?.baseTownId)||DATA.towns.find(x=>x.subject===ab.subject)||DATA.towns[0];
+    if(!lookup)ab.unknownTown13=true;
+    ab.townId=fallback.id;return fallback
+  }
 const learn=(()=>{
 const $=id=>document.getElementById(id),esc=escapeHtml,subs=Object.keys(library.names);
 const full=s=>[...DATA.questions[s].core,...DATA.questions[s].alt];
@@ -11392,7 +11489,7 @@ function draw(s,boss,opts={}){
  const isDuelSeen=q=>isDuel&&(state.duelSeenIds||[]).includes(q.id);
  const banks={};
  function pool(k,ignoreScope=false){
-  let raw=full(k).filter(q=>(ignoreScope||ok.has(q.unit))&&(!q.ai||state.mode!=='exam'&&!boss&&!isDuel));
+  let raw=full(k).filter(q=>(!isDuel||!q.id.startsWith("s13-"))&&(ignoreScope||ok.has(q.unit))&&(!q.ai||state.mode!=='exam'&&!boss&&!isDuel));
   if(raw.length<10)raw=full(k).filter(q=>!q.ai);
   // 18-week pack unlocking: week >= 13 prioritizes later 9a/9b packs too; early weeks prefer core packs while respecting unit toggles
   const orderList=rng?seededShuffle(raw.slice().sort((a,b)=>a.id.localeCompare(b.id)),rng):fresh(raw,k);
@@ -11564,7 +11661,7 @@ function reward(ab,streak){
   ab.lootText=streak+' 連擊　獲得「'+drop.name+'」・已收入裝備庫';
   (ab.drops??=[]).push(drop.name)
  }else{
-  ab.lootText=streak+' 連擊　此類已集滿，額外獲得 10 EXP';
+ab.lootText=streak+' 連擊　此類已集滿，額外獲得 '+Math.round(10*voyage.factor(ab,true))+' EXP';
   voyage.gain(ab,10)
  }
 }
@@ -11586,9 +11683,9 @@ function remediate(after,entry){
   if(fullQ.svgKey)extra+=DATA.svgs[fullQ.svgKey]?.markup||'';
   if(fullQ.audioScript)extra+='<button class="rpg-btn navy" id="repeat-voice">播放英聽</button><details><summary>顯示題稿</summary>'+esc(fullQ.audioScript)+'</details>'
  }
- show('出航前訂正　剩 '+debt().length+' 題','<p class="coach-label">'+esc(SUBJECT_LABEL[cur.subject])+'　'+esc(cur.concept)+'</p><h3>'+(changed?'② 換情境再試一次':'① 獨立重答原題')+'</h3>'+extra+'<div class="quick-quiz" id="repair"></div><p id="repair-foot">兩步都答對才能解除。可分次回來完成，訂正不改首次分數。</p>');
+ show('出航前訂正　剩 '+debt().length+' 題','<p class="coach-label">'+esc(SUBJECT_LABEL[cur.subject])+'　'+esc(cur.concept)+'</p><h3>'+(changed?'② 換情境再試一次':'① 獨立重答原題')+'</h3>' +source13(fullQ)+extra+'<div class="quick-quiz" id="repair"></div><p id="repair-foot">兩步都答對才能解除。可分次回來完成，訂正不改首次分數。</p>');
  const voice=$('repeat-voice');
- if(voice)voice.onclick=()=>{if(!window.speechSynthesis)return;stopSpeech();const u=new SpeechSynthesisUtterance(fullQ.audioScript);u.lang='en-US';score.duck(true);u.addEventListener('end',()=>score.duck(false));u.addEventListener('error',()=>score.duck(false));speechSynthesis.speak(u)};
+if(voice)voice.onclick=()=>speak13(fullQ.audioScript,1,()=>{voice.nextElementSibling.open=true;voice.textContent="語音失敗，已展開題稿"})
  transfer($('repair'),data,()=>{
    if(changed&&!cur.cleared){
     cur.cleared=true;cur.recalled=false;cur.stage=3;cur.lastReview=day();cur.clearedAt=day();
@@ -11615,6 +11712,9 @@ function report(){
   const top=[...tags].sort((x,y)=>y[1]-x[1]).slice(0,3);
   const count=arr=>arr.filter(r=>!r[3]).length;
   html+='<article class="report-row" '+(s===voyage.daily().weak?'style="border:2px solid #c32c39;color:#a52626"':'')+'><div><b>'+(s===voyage.daily().weak?'弱科 ・ ':'')+esc(SUBJECT_LABEL[s])+'</b><strong>'+fmt(a)+'</strong><span>本週 '+(recent.length-count(recent))+' / '+recent.length+' 題</span></div><div class="study-meter"><i style="width:'+(a||0)+'%"></i></div><p>上週 '+fmt(b)+' → 本週 '+fmt(a)+'　'+trend+'　｜　累計 '+fmt(rate(p))+'</p><p>答錯次數　'+count(last)+' → '+count(recent)+'　｜　本週訂正 '+all.filter(r=>r[5]==='repair'&&r[0]>=now).length+'　｜　待還 '+debt().filter(e=>e.subject===s).length+'</p><div class="report-tags">'+(top.map(([name,n])=>'<span>'+esc(name)+' × '+n+'</span>').join('')||(recent.length?'本週沒有答錯':'本週還未作答'))+'</div></article>'
+if(p.length)html+='<details class="history13"><summary>'+esc(SUBJECT_LABEL[s])+' 逐題來源與單元（'+p.length+'）</summary>'+p.slice().reverse().map(r=>{
+const q=library.byId.get(r[2]);return '<p>'+esc(r[0])+'　'+(r[3]?'✓':'✗')+'　'+esc(q?.prompt||r[4])+source13(q)+'</p>'
+}).join('')+'</details>'
  }
  show('家長學習報告',html)
 }
@@ -11746,13 +11846,13 @@ function form(b){
  return {ready:true,name:b.bossDisplayName,avatar:idle,idle,attack:CREW_IMAGES[i+1],hurt:idle,ko:idle,scale:b.wave?1.05:.89}
 }
 function init(b){
- b.waveVersion=12;b.first=[];b.paid=[];b.picked={};b.originalName=towns[num(b)].bossName;
+ b.waveVersion=13;b.stageCoins13=0;b.dailyCoins13=0;b.first=[];b.paid=[];b.picked={};b.originalName=towns[num(b)].bossName;
  count(b);
  enter(b,0)
 }
 function enter(b,w){
  const r=row(b),st=getBossStats(b.townId);
- Object.assign(b,{wave:w,index:starts[w],bossAwakened:false,afterKO:false,lastBossSkill:'',bossDisplayName:w===2?b.originalName:r[w*3+1],bossAtk:[10,18,st.atk][w],bossMaxHp:[18,28,48+num(b)*2][w],customBossMove:w===2?st.moveName:r[w*3+3],bossFxTheme:w===2?st.fxTheme:['spear','claw','sand','thunder','string','kanabo'][num(b)],intro:w!==0,awaitingNext:false,quote:'',retry:false});
+ Object.assign(b,{wave:w,index:starts[w],bossAwakened:false,phase13:1,pending13:null,afterKO:false,lastBossSkill:'',bossDisplayName:w===2?b.originalName:r[w*3+1],bossAtk:[10,18,st.atk][w],bossMaxHp:[18,28,48+num(b)*2][w],customBossMove:w===2?st.moveName:r[w*3+3],bossFxTheme:w===2?st.fxTheme:['spear','claw','sand','thunder','string','kanabo'][num(b)],intro:w!==0,awaitingNext:false,quote:'',retry:false});
  b.bossHp=b.bossMaxHp;
  const q=currentQuestionObj(b);b.timeLeft=b.timeLimit=q.passageBody?120:q.svgKey||w===2?90:45
 }
@@ -11802,7 +11902,8 @@ function mark(b,sub,q,ok){
  if(!active(b))return true;
  count(b);let first=b.first[b.index]===undefined;
  if(first){
-  b.first[b.index]=ok;b.prize=b.timeout11?"":activity(sub,q,ok)||"";
+  const startCoins=state.walletStars;b.first[b.index]=ok;b.prize=b.timeout11?"":activity(sub,q,ok)||"";
+b.dailyCoins13=(b.dailyCoins13||0)+state.walletStars-startCoins;
  }else b.prize='';
  return first
 }
@@ -11814,7 +11915,7 @@ function hit(b,dmg){
    if(b.wave===2)b.quote=row(b)[12];
    else if(!b.paid[b.wave]){
     b.paid[b.wave]=true;
-    const coins=(1+b.wave)*factor(b);pay(coins);
+    const coins=(1+b.wave)*factor(b);pay(coins);b.stageCoins13=(b.stageCoins13||0)+coins;
     const xp=gain(b,b.wave?15:8);
     b.quote=levels[b.wave]+'擊破！　星幣 +'+coins+'　經驗 +'+xp
    }
@@ -11837,7 +11938,7 @@ function note(card,b){
  let el=document.createElement('div');el.className='loot-text';el.textContent=(b.wave===2&&b.quote?b.originalName+'「'+b.quote+'」':b.quote)+' '+(b.prize||'');card.prepend(el)
  }
 }
-return {daily,activity,mark,hit,damage,step,count,subjects,init,form,active,openScene,levels,logWin,lamp,factor,gain,dashboard,note,ends,isDiminished};
+return {defeatLine:b=>active(b)?row(b)[12]:"守關王已倒下",daily,activity,mark,hit,damage,step,count,subjects,init,form,active,openScene,levels,logWin,lamp,factor,gain,dashboard,note,ends,isDiminished};
 })();
 
 
@@ -12445,7 +12546,7 @@ const score=(()=>{
     }
     return a;
   }
-  function stopSpeech() {score.duck(false);
+  function stopSpeech() {speechToken++;clearTimeout(speechDelay);score.duck(false);
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
     timerPausedByAudio = false;
   }
@@ -12560,6 +12661,7 @@ const score=(()=>{
       const clean = String(name || "").trim().slice(0, 16);
       if (!clean) { showToast("請輸入玩家暱稱！"); return false; }
       saveState();
+stopTimer();stopMockTimer();stopSpeech();clearDefeatTimer();mockState=null;
       const meta = getProfilesMeta();
       const id = `p${Date.now().toString(36)}`;
       meta.list.push({ id, name: clean, color: PALETTE[meta.list.length % PALETTE.length], createdAt: todayStr() });
@@ -12680,11 +12782,12 @@ const score=(()=>{
     }
     function resolveBattle(ab, firstCorrect, elapsedSec) {
       if (!ab || !ab.territoryId) return null;
-      const ter = getTer(ab.territoryId);
+      const ter=getList().find(t=>t.id===ab.territoryId);if(!ter)return null;
       const prof = getActiveProfile();
       const m = loadMap();
       const existing = m[ter.id];
       const won = ab.bossHp <= 0 || firstCorrect >= 7;
+if(existing&&existing.ownerId!==prof.id&&(ab.territoryMode!=='seize'||isProtected(existing)))return {action:'rival',terName:ter.name,reason:isProtected(existing)?'此地仍在保護期內':'已有其他玩家駐守，需從地圖發起奪地'};
       if (ab.territoryMode === "seize" && existing && existing.ownerId !== prof.id) {
         const defAcc = existing.bestAccuracy || 7;
         const defSec = existing.bestTimeSec || 180;
@@ -12704,6 +12807,7 @@ const score=(()=>{
         if (ab.weakBonus) {
           const bonusXp = 25;
           awardXp(bonusXp);
+ab.xpEarned=(ab.xpEarned||0)+bonusXp;
         }
         return { action: "seize_failed", terName: ter.name, rivalName: existing.ownerName, beat: false, firstCorrect, elapsedSec, defAcc, defSec };
       }
@@ -13520,6 +13624,7 @@ const score=(()=>{
       showToast("上次戰鬥體力已歸零，已自動返回廣場！");
       return;
     }
+if(ab.pending13){showView('battle');playTransitions13(ab);return}
     if(ab.completed){renderSettlement();return}
     if(!ab.awaitingNext&&learn.debt().length&&(!voyage.active(ab)||ab.wave===2&&ab.index===6))return learn.remediate(resumeBattle);
     if (!ab.bonusMode && ab.answers.filter(Boolean).length === ab.deck.length && !ab.awaitingNext) {
@@ -13532,6 +13637,34 @@ const score=(()=>{
     return findQuestionAnywhere(ab.subject, ab.deck[ab.index]);
   }
   /* ---- BATTLE RENDER ---- */
+  function playTransitions13(b){
+    const pending=b.pending13;
+    if(!pending||state.activeBattle!==b||BossPhase.busy)return;
+    const step=()=>{
+      if(state.activeBattle!==b||b.pending13!==pending)return;
+      const phase=pending.steps[0];
+      if(!phase){
+        delete b.pending13;
+        b.bossHp=pending.target;
+        if(!b.bossHp){
+          b.quote=voyage.defeatLine(b);playSfx('ko');
+          BattleFX.setPose('boss','ko');
+          document.getElementById('actor-boss').classList.add('is-ko')
+        }else if(b.phase13===3)b.quote='狂暴解放！接下來這招，你擋得住嗎？';
+        updateBattleBars(b);saveState();
+        if(document.getElementById('view-battle').classList.contains('active'))renderBattle();
+        return
+      }
+      b.phase13=phase;b.bossAwakened=true;
+      b.bossHp=Math.max(1,Math.min(b.bossHp,Math.floor(b.bossMaxHp/(phase===2?2:4))));
+      updateBattleBars(b);saveState();
+      const next=()=>{pending.steps.shift();step()};
+      if(!state.settings.motion){next();return}
+      playSfx('gear');BossPhase.transform(b,getActiveHeroObj(),next)
+    };
+    step()
+  }
+
   function renderBattle() {
     const ab = state.activeBattle;
     if (!ab) return renderHub();
@@ -13621,7 +13754,7 @@ const score=(()=>{
     bossActor.dataset.pose = ab.bossHp <= 0 ? "ko" : "idle";
     bossActor.classList.toggle("is-ko", ab.bossHp <= 0);
     BossPhase.paint(ab);
-    const qSubjLabel = ab.duelMeta ? "⚔ 五科戰帖對決" : ab.subject === "final" && q._subject ? `${SUBJECT_LABEL[q._subject]}・終章` : (ab.territoryId ? TER.getTer(ab.territoryId).name : town.subjectLabel);
+    const qSubjLabel = ab.duelMeta ? "⚔ 五科戰帖對決" : ab.subject === "final" && q._subject ? `${SUBJECT_LABEL[q._subject]}・終章` : (DATA.territories.some(t=>t.id===ab.territoryId) ? TER.getTer(ab.territoryId).name : town.subjectLabel);
     document.getElementById("quest-subject-ribbon").textContent = ab.bonusMode ? "同觀念補攻" : qSubjLabel;
     const modePill = document.getElementById("battle-mode-pill");
     if (ab.mode === "exam") {
@@ -13695,11 +13828,11 @@ const score=(()=>{
     const fallbackBtn = document.getElementById("btn-audio-fallback");
     if (q.audioScript) {
       audioBar.hidden = false;
-      const canSpeech = "speechSynthesis" in window;
+const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
       fallbackBtn.hidden=false;
       document.getElementById("audio-status").textContent = ab.awaitingNext
         ? `逐字稿：${q.audioScript}`
-        : canSpeech ? "點擊播放音檔，播放期間自動停表。" : "此裝置不支援語音，請點擊右側顯示題稿。";
+: !canSpeech||ab.failedAudioId===q.id ? '語音無法播放，已顯示題稿。 '+q.audioScript : '點擊播放音檔，播放期間自動停表。';
     } else {
       audioBar.hidden = true;
     }
@@ -13857,14 +13990,14 @@ const score=(()=>{
         const useSagaMove = !moveObj?.evolved && !moveObj?.signature && tierIdx === 0 && hero.id === "luffy" && ab?.customLuffyMove;
         window.BattleFX.playHeroAttack({
           dmgText,
-          isKO,
+          isKO:isKO&&!BossPhase.thresholds(ab,ab.lastDmgDealt).length,
           heroIsKO,
           bossIsKO,
           move: moveObj,power:tierIdx+1,
-          dramatic:!!(ab&&(!ab.waveVersion||ab.wave===2)&&(isKO||(!BossPhase.active(ab)&&(ab.bossHp-ab.lastDmgDealt)*2<=ab.bossMaxHp))),
+          dramatic:!!(ab&&(!ab.waveVersion||ab.wave===2)&&(isKO||BossPhase.thresholds(ab,ab.lastDmgDealt).length||(!BossPhase.active(ab)&&(ab.bossHp-ab.lastDmgDealt)*2<=ab.bossMaxHp))),
           moveName: useSagaMove ? ab.customLuffyMove : moveObj?.name,
           onImpact: () => {
-            playSfx("hit",tierIdx+1);if(isKO)playSfx("ko");
+            playSfx("hit",tierIdx+1);if(isKO&&!BossPhase.thresholds(ab,ab.lastDmgDealt).length)playSfx("ko");
             if (onImpact) onImpact();
           },
           onDone: () => { if (onDone) onDone(); }
@@ -13918,7 +14051,6 @@ const score=(()=>{
     }
     const hero=getActiveHeroObj();
     const lv = getHeroXpInfo().lv;
-    let morph=false;
     ab.afterKO=ab.bossHp<=0;
     const bossAtk = ab.afterKO?0:ab.bossAtk || getBossStats(ab.townId).atk;
     ab.lastBossSkill=!isCorrect&&!ab.afterKO&&BossPhase.active(ab)?BossPhase.profiles[BossPhase.key(ab)][2]:"";
@@ -13929,13 +14061,13 @@ const score=(()=>{
       if(!impacted)updateBarsOnly();saveState();
       const visible=()=>state.activeBattle===ab&&document.getElementById('view-battle').classList.contains('active');
       if(!visible())return;
-      if(morph&&state.settings.motion){playSfx('gear');BossPhase.transform(ab,hero,()=>{if(visible())renderBattle()})}else renderBattle();
+if(ab.pending13)playTransitions13(ab);else renderBattle();
     };
     let impacted=false;
     const updateBarsOnly = () => {
       if(impacted||state.activeBattle!==ab)return;impacted=true;
       if(!ab.afterKO){
-       if(isCorrect)morph=voyage.hit(ab,ab.lastDmgDealt);
+       if(isCorrect)voyage.hit(ab,ab.lastDmgDealt);
        else ab.heroHp=Math.max(0,ab.heroHp-bossAtk)
       }
       if(isCorrect&&!ab.afterKO&&[2,3,5,8].includes(getStreakFromAnswers(ab.answers)))playSfx("tier");
@@ -13949,7 +14081,7 @@ const score=(()=>{
       ab.bonusCorrect = isCorrect;
       ab.awaitingNext = true;
       if (isCorrect) {
-        const dmg = calcHeroAttackDmg(1, lv, hero);
+        const dmg = Math.max(ab.bossHp,calcHeroAttackDmg(1, lv, hero));
         const moveObj = hero?.moves?.[0];
         ab.lastMoveName = moveObj?.name || "";
         ab.lastDmgDealt = dmg;
@@ -14033,7 +14165,7 @@ const score=(()=>{
       const streakBadge = streakNow >= 2 ? `<span class="review-meta-chip">連擊 x${streakNow}（×${calcComboMultiplier(streakNow)}）</span>` : "";
       card.innerHTML = `
         <div class="feedback-head"><div class="feedback-title">✨ 答對了！${moveNote} −${dmgNum} HP ${bossDownNote}</div>${streakBadge}</div>
-        <div class="feedback-clue"><strong>解題重點：</strong>${escapeHtml(q.clue)}${q.audioScript ? `<div style="margin-top:4px; color:#0f766e;"><strong>聽力原文：</strong>${escapeHtml(q.audioScript)}</div>` : ""}</div>
+        <div class="feedback-clue"><strong>解題重點：</strong>${escapeHtml(q.clue)}${source13(q)}${q.audioScript ? `<div style="margin-top:4px; color:#0f766e;"><strong>聽力原文：</strong>${escapeHtml(q.audioScript)}</div>` : ""}</div>
         <div class="feedback-footer"><button type="button" class="rpg-btn jade" id="btn-next-q">${nextLabel}</button></div>
       `;
     } else {
@@ -14050,7 +14182,7 @@ const score=(()=>{
           <span>你的選擇：<strong>${chosenText}</strong></span>
           <span style="color:#15803d;">正確答案：<strong>${correctText}</strong></span>
         </div>
-        <div class="feedback-clue"><strong>解題線索：</strong>${escapeHtml(q.clue)}${q.audioScript ? `<div style="margin-top:4px; color:#7f1d1d;"><strong>聽力原文：</strong>${escapeHtml(q.audioScript)}</div>` : ""}</div>
+        <div class="feedback-clue"><strong>解題線索：</strong>${escapeHtml(q.clue)}${source13(q)}${q.audioScript ? `<div style="margin-top:4px; color:#7f1d1d;"><strong>聽力原文：</strong>${escapeHtml(q.audioScript)}</div>` : ""}</div>
         <div class="feedback-footer"><button type="button" class="rpg-btn navy" id="btn-next-q">${nextLabel}</button></div>
       `;
     }
@@ -14063,7 +14195,7 @@ const score=(()=>{
   }
   function advanceBattle() {
     const ab = state.activeBattle;
-    if (!ab||!ab.awaitingNext||!learn.passed(ab)||window.BattleFX?.isBusy()) return;
+    if (!ab||ab.pending13||!ab.awaitingNext||!learn.passed(ab)||window.BattleFX?.isBusy()) return;
     playSfx("click"); stopSpeech();
     if(document.getElementById("coach-dialog").open)return;if(voyage.step(ab))return;
     if(ab.heroHp<=0){
@@ -14125,7 +14257,16 @@ const score=(()=>{
     const firstRight = voyage.active(ab)?ab.first.filter(Boolean).length:ab.answers.filter((a) => a.isCorrect).length;
     const elapsedSec = Math.max(1, Math.round((Date.now() - (ab.startedAtMs || Date.now())) / 1000));
     ab.elapsedSec = elapsedSec;
-    ab.terOutcome = ab.territoryId && !ab.duelMeta ? TER.resolveBattle(ab, firstRight, elapsedSec) : null;
+    if(!ab.duelMeta){
+      const site=DATA.territories.find(t=>t.id===(ab.territoryId||ab.townId)&&t.baseTownId===ab.townId);
+      if(!site||ab.unknownTown13||(ab.poolType==='duel'&&ab.territoryMode!=='seize')||(!ab.territoryId&&ab.territoryMode==='seize')){
+        ab.terOutcome={action:'unknown',reason:'舊存檔缺少可核對的據點，未插旗。請重打指定據點。'}
+      }else{
+        ab.territoryId=site.id;
+        ab.terOutcome=TER.resolveBattle(ab,firstRight,elapsedSec)
+      }
+    }
+    ab.receipt13={number:ab.number,dim:voyage.isDiminished(ab),xp:voyage.factor(ab,true),coins:voyage.factor(ab),stages:ab.stageCoins13??(ab.paid?.some(Boolean)?null:0),extra:(ab.dailyCoins13||0)+(ab.gotChest?1:0)+(ab.evReward?.coins||0)};
     ab.duelOutcome = ab.duelMeta ? ARENA.finishDuelBattle(ab, firstRight, elapsedSec) : null;
     state.history.unshift({
       battleId: ab.battleId, date: todayStr(), townId: ab.townId,
@@ -14161,6 +14302,13 @@ const score=(()=>{
     saveState(); renderBattle();
   }
   /* ---- SETTLEMENT VIEW ---- */
+  function receipt13(b){
+ const r=b.receipt13;
+ const times=r.number&&b.subject!=='final'?'同科第 '+r.number+' 場，':'';
+ const factor=r.dim?'經驗 ×0.5'+(r.coins===2?'，弱科 ×2，合計 ×1':''):'經驗 ×'+r.xp;
+ const coin=r.stages==null?'舊存檔缺少分段明細，結算實領 +'+b.awardedDelta:'戰鬥實領 +'+(r.stages+b.awardedDelta)+'（分段 '+r.stages+'、通關 '+b.awardedDelta+'）';
+ return '<div class="v12-subpanel" id="receipt13"><strong>'+times+factor+'　星幣 ×'+r.coins+'</strong><br>經驗實領 +'+b.xpEarned+' EXP　星幣'+coin+'<br><small>每日與進化另計 +'+r.extra+' 星幣。每筆經驗四捨五入。</small></div>'
+  }
   function renderSettlement() {
     const ab = state.activeBattle;
     if (!ab) return renderHub();
@@ -14194,7 +14342,7 @@ const score=(()=>{
           <div style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:4px;">
             你的選擇：<strong>${chosenTxt}</strong> ｜ 正解：<strong style="color:#15803d;">(${LETTERS[dispCorrect >= 0 ? dispCorrect : q.answer]}) ${escapeHtml(q.options[q.answer])}</strong>
           </div>
-          <div>${escapeHtml(q.clue)}</div>
+          <div>${escapeHtml(q.clue)}${source13(q)}</div>
         </article>`;
     }).join("");
     const bossName = ab.bossDisplayName || town.bossName;
@@ -14206,6 +14354,7 @@ const score=(()=>{
     const lvUpHtml = endLv > startLv ? `<div class="levelup-pill">🎉 LEVEL UP! Lv.${startLv} → Lv.${endLv}</div>` : "";
     const terOutcomeHtml = ab.terOutcome ? (() => {
       const o = ab.terOutcome;
+if(o.action==='unknown'||o.action==='rival')return '<div class="v12-subpanel">'+escapeHtml(o.reason)+(o.action==='unknown'?' <button class="rpg-btn" id="retry13">重打 '+escapeHtml(town.townName)+'</button>':'')+'</div>';
       const msg = o.action === "claimed" ? `🚩 成功插旗佔領【${escapeHtml(o.terName)}】（24h 保護期啟動，每日答對指定題數領星幣！）`
         : o.action === "seized" ? `🔥 奪地成功！你以 ${o.firstCorrect}/10 (${o.elapsedSec}s) 擊敗 ${escapeHtml(o.rivalName)} (${o.defAcc}/10, ${o.defSec}s)，成功佔領【${escapeHtml(o.terName)}】！`
         : o.action === "seize_failed" ? `🛡 奪地惜敗：你 ${o.firstCorrect}/10 (${o.elapsedSec}s) vs ${escapeHtml(o.rivalName)} ${o.defAcc}/10 (${o.defSec}s)${ab.weakBonus ? "（已發放弱勢挑戰雙倍鼓勵經驗！）" : ""}`
@@ -14237,11 +14386,12 @@ const score=(()=>{
           ${storyLine ? `<div class="story-quote">${escapeHtml(storyLine)}</div>` : ""}
         </div>
         ${terOutcomeHtml}${duelOutcomeHtml}
+${ab.receipt13?receipt13(ab):''}
         <div class="result-score-grid">
           <div class="score-box"><div class="label">首次答對</div><div class="val">${firstCorrect} / ${ab.deck.length}</div></div>
           <div class="score-box"><div class="label">最高連擊</div><div class="val" style="color:#be123c;">x${ab.maxCombo || 0}</div></div>
           <div class="score-box"><div class="label">獲得經驗 EXP</div><div class="val" style="color:#1d4ed8;">+${ab.xpEarned || 0}</div></div>
-          <div class="score-box"><div class="label">關卡星幣 / 餘額</div><div class="val" style="color:${ab.awardedDelta > 0 ? "#15803d" : "var(--ink-muted)"};">${ab.completed ? (ab.awardedDelta > 0 ? `+${ab.awardedDelta}` : "0") : "待判"} / ${state.walletStars || 0}★</div></div>
+          <div class="score-box"><div class="label">通關差額 / 目前餘額</div><div class="val" style="color:${ab.awardedDelta > 0 ? "#15803d" : "var(--ink-muted)"};">${ab.completed ? (ab.awardedDelta > 0 ? `+${ab.awardedDelta}` : "0") : "待判"} / ${state.walletStars || 0}★</div></div>
         </div>
         ${evo.rewardBox(ab.evReward,ab.gotChest)}
         ${chaseHtml}
@@ -14257,6 +14407,7 @@ const score=(()=>{
         </div>
       </section>`;
     document.getElementById("btn-today-done")?.addEventListener("click", () => { playSfx("click"); renderTodayDone(town, firstCorrect, displayStars); });
+document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnlocked(town))startBattle(town.id,true,null,{territoryId:town.id,territoryMode:'conquest'});else renderHub()});
     document.getElementById("btn-replay-new")?.addEventListener("click", () => { playSfx("click"); startBattle(ab.townId,true,DATA.bossSaga.find(b=>b.id===ab.sagaBossId)); });
     document.getElementById("btn-go-gacha")?.addEventListener("click", () => { playSfx("click"); renderGacha(); });
   }
@@ -14819,14 +14970,14 @@ const score=(()=>{
     });
     document.getElementById("mock-diagram-btn")?.addEventListener("click", () => openDiagramZoom(q.svgKey));
     document.getElementById("mock-audio-btn")?.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) {
-        document.getElementById("mock-audio-note").textContent = `文字備援：${q.audioScript}`;
-        return;
-      }
-      stopSpeech();
-      const u = new SpeechSynthesisUtterance(q.audioScript);
-      u.lang = "en-US"; u.rate = 0.92;
-      try { score.duck(true);u.addEventListener('end',()=>score.duck(false));u.addEventListener('error',()=>score.duck(false));speechSynthesis.speak(u); } catch (_) {}
+const note=document.getElementById('mock-audio-note');speak13(q.audioScript,.92,()=>{note.textContent='語音失敗，已自動顯示題稿。';note.previousElementSibling.open=true})
+
+
+
+
+
+
+
     });
     document.getElementById("btn-mock-prev")?.addEventListener("click", () => { if (mockState.index > 0) { mockState.index--; renderMockExam(); } });
     document.getElementById("btn-mock-next")?.addEventListener("click", () => { if (mockState.index < mockState.questions.length - 1) { mockState.index++; renderMockExam(); } });
@@ -14901,7 +15052,7 @@ const score=(()=>{
           <div style="font-size:0.8rem; color:#475569; margin-bottom:4px;">
             你的答案：<strong>${chosen === null ? "未作答" : `(${LETTERS[dispC]}) ${escapeHtml(q.options[chosen])}`}</strong> ｜ 正解：<strong style="color:#15803d;">(${LETTERS[dispA]}) ${escapeHtml(q.options[q.answer])}</strong>
           </div>
-          <div>${escapeHtml(q.clue)}</div>
+          <div>${escapeHtml(q.clue)}${source13(q)}</div>
         </article>`;
     }).join("");
     mount.innerHTML = `
@@ -14963,7 +15114,7 @@ const score=(()=>{
           上次作答：<strong>${w.chosen === null || w.chosen === undefined ? "逾時" : `${escapeHtml(w.options[w.chosen])}`}</strong>
           ｜ 正解：<strong style="color:#15803d;">${escapeHtml(w.options[w.answer])}</strong>
         </div>
-        <div style="margin-bottom:8px;"><strong>解題線索：</strong>${escapeHtml(w.clue)}</div>
+        <div style="margin-bottom:8px;"><strong>解題線索：</strong>${escapeHtml(w.clue)}${source13(library.byId.get(w.id))}</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="rpg-btn jade" data-practice-wrong="${escapeHtml(w.id)}" style="padding:4px 10px; font-size:0.78rem;">🔁 同觀念複測</button>
         </div>
@@ -15066,40 +15217,72 @@ const score=(()=>{
     if (document.getElementById("view-hub").classList.contains("active")) renderHub();
   }
   /* ---- TTS Listening ---- */
-  function speakScript(rate) {
-    const ab = state.activeBattle;
-    if (!ab) return;
-    const q = currentQuestionObj(ab);
-    if (!q || !q.audioScript) return;
-    if (!("speechSynthesis" in window)) {
-      ab.audioFallbackShown = true;
-      document.getElementById("btn-audio-fallback").hidden = false;
-      showToast("此裝置不支援語音合成，請使用文字備援。");
-      return;
-    }
-    stopSpeech();
-    const utter = new SpeechSynthesisUtterance(q.audioScript);
-    utter.lang = "en-US";
-    utter.rate = rate;
-    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    const enVoice = voices.find((v) => v.lang?.toLowerCase().startsWith("en-us")) || voices.find((v) => v.lang?.toLowerCase().startsWith("en"));
-    if (enVoice) utter.voice = enVoice;
-    timerPausedByAudio = true;score.duck(true);
-    updateTimerDisplay(ab);
-    document.getElementById("audio-status").textContent = "🔊 播放中（已暫停計時）…";
-    utter.onend = () => {
-      timerPausedByAudio = false;score.duck(false); updateTimerDisplay(ab);
-      if (!ab.awaitingNext) document.getElementById("audio-status").textContent = "播放完畢，請繼續作答（可再重播）。";
+  let speechToken=0,speechDelay;
+  function speak13(script,rate,onFailure,onEnd){
+    stopSpeech();const token=speechToken;
+    const finish=failed=>{
+      if(token!==speechToken)return;
+      stopSpeech();
+      if(failed){onFailure();showToast('語音無法播放，已自動展開題稿。')}else onEnd?.()
     };
-    utter.onerror = () => {
-      timerPausedByAudio = false;score.duck(false); ab.audioFallbackShown = true;
-      document.getElementById("btn-audio-fallback").hidden = false;
-      updateTimerDisplay(ab);
-      document.getElementById("audio-status").textContent = "語音播放失敗，可點擊右側備援顯示題稿。";
-    };
-    try { window.speechSynthesis.speak(utter); }
-    catch (_) { timerPausedByAudio = false;score.duck(false); ab.audioFallbackShown = true; updateTimerDisplay(ab); }
+    try{
+      const synth=window.speechSynthesis;
+      if(!synth||!window.SpeechSynthesisUtterance)return finish(true);
+      const u=new SpeechSynthesisUtterance(script);
+      u.lang='en-US';u.rate=rate;
+      const voice=synth.getVoices?.().find(v=>/^en-US/i.test(v.lang));
+      if(voice)u.voice=voice;
+      u.onend=()=>finish(false);u.onerror=()=>finish(true);
+      u.onstart=()=>{if(token!==speechToken)return;clearTimeout(speechDelay);speechDelay=setTimeout(()=>finish(true),Math.max(15000,script.length*210/rate))};
+      timerPausedByAudio=true;score.duck(true);
+      speechDelay=setTimeout(()=>finish(true),5000);synth.speak(u)
+    }catch{finish(true)}
   }
+  function speakScript(rate){
+    const ab=state.activeBattle,q=ab&&currentQuestionObj(ab);
+    if(!q?.audioScript)return;
+    const line=document.getElementById('audio-status');
+    line.textContent='播放中，已暫停計時…';
+    const show=text=>{if(ab===state.activeBattle&&currentQuestionObj(ab)?.id===q.id){updateTimerDisplay(ab);line.textContent=text}};
+    speak13(q.audioScript,rate,()=>{
+      ab.failedAudioId=q.id;show('播放失敗，已切換題稿。 '+q.audioScript)
+    },()=>show('播放完畢，可重播或顯示題稿。'));
+    updateTimerDisplay(ab)
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   /* ---- Modals ---- */
   function openSettings() {
     timerPausedByModal = true;
@@ -15344,6 +15527,7 @@ const score=(()=>{
       startBattle(targetTown, true);
     });
     window.__v12 = { TER, ARENA, PROFILES, score, learn, voyage };
+window.__v13=window.__v12;
     ["modal-heroes", "modal-settings", "modal-zoom", "modal-filter", "modal-review", "modal-players", "modal-territories"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) {
@@ -15501,8 +15685,9 @@ const score=(()=>{
 @media(max-width:600px){#study-strip{padding:10px}#study-strip .rpg-btn{font-size:14px;padding:8px 10px}#study .page{padding:12px}}
 </style>
 <dialog id="study" aria-labelledby="study-title">
-<header><b id="study-title">✦ 家長出題室</b><button id="close-study">關閉</button></header>
+<header><b id="study-title">✦ 題庫統計與加練</b><button id="close-study">關閉</button></header>
 <div class="page"><div class="tags" id="library-stats"></div>
+<section id="unit13"></section><details><summary>匯入來源規格</summary>每題除原欄位外須有 source，包含 type（自編、課本單元或歷屆會考改編）、subject（同 s）、book（同 b）、edition、unit、concept。課本和歷屆改編須加 reference，請確認已自行改寫。</details>
 <div class="fields"><label>科目<select id="ai-sub"></select></label><label>範圍<select id="ai-book"></select></label></div>
 <label>練習重點<select id="ai-topic"></select></label>
 <p id="scope-note"></p>
@@ -15527,6 +15712,19 @@ L.book.slice(1).forEach((v,i)=>book.add(new Option(v,i+1)));
 const scope=()=>{const b=+book.value;return L.units(b)};
 function stats(){
  const arr=L.all();$('library-stats').replaceChildren(...Object.entries(L.names).map(([s,t])=>el('span',t+' '+[...GAME_DATA.questions[s].core,...GAME_DATA.questions[s].alt].length)),el('span','已收錄 AI '+L.saved.length));
+const target=$('unit13');target.replaceChildren(el('p','共 '+arr.length+' 題。點各科查看冊次與單元。版本依專案設定，並非出版社原題。沒有明確冊次的舊題另列。'));
+for(const [s,name] of Object.entries(L.names)){
+ const qs=arr.filter(q=>q.schoolSubject===s),d=el('details',''),dist=el('div','');dist.className='dist';
+ d.append(el('summary',name+'　'+qs.length+' 題'),dist);
+ for(const b of [1,2,3,4,5,6,0]){
+ const title=L.book[b]||'冊次待核',group=qs.filter(q=>q.source.book===b);
+ dist.append(el('span',title+'　'+group.length+' 題'));
+ if(!group.length)continue;
+ const x=el('details',''),counts=new Map();
+ for(const q of group){const u=q.source.unit;counts.set(u,(counts.get(u)||0)+1)}
+ x.append(el('summary',title+' · '+counts.size+' 個單元'));for(const [u,n] of counts)x.append(el('p',u+'　'+n+' 題'));d.append(x)
+ }target.append(d)
+}
  $('ai-saved').replaceChildren(...L.saved.slice().reverse().map(r=>{const d=el('details','');d.append(el('summary',L.names[r.s]+'・'+L.book[r.b]+'　'+r.q),el('p',r.a[0]+'　'+r.e));return d}));
  $('ai-out').disabled=!L.saved.length;
 }
@@ -15547,14 +15745,14 @@ sub.onchange=book.onchange=()=>{topics()};
 function present(rows){
  const seen=new Set(L.known);const incoming=rows.filter(r=>{if(!L.valid(r)||seen.has(L.norm(r.q)))return false;seen.add(L.norm(r.q));return true});
  list.replaceChildren();ok.hidden=!incoming.length;
- msg.textContent=incoming.length?'待審 '+incoming.length+' 題。請逐題核對答案、解析與範圍，只勾選確認無誤的題目。':'沒有合格的新題，請換個觀念。';
+ msg.textContent=incoming.length?'待審 '+incoming.length+' 題。請逐題核對答案、解析與範圍，只勾選確認無誤的題目。':'未收錄。請檢查來源欄位、選項及是否重複。';
  incoming.forEach((r,i)=>{
   const box=el('article','');box.className='candidate';
   const ck=el('input','');ck.type='checkbox'; const l=el('label','');l.append(ck,' 確認收錄');
-  box.append(el('small',L.names[r.s]+'｜'+L.book[r.b]+'｜'+r.t),el('b',(i+1)+'. '+r.q),el('div',r.a.join('　／　')),el('p','正解　'+r.a[0]+'　'+r.e),l);list.append(box)
+  box.append(el('small',L.label(r)),el('b',(i+1)+'. '+r.q),el('div',r.a.join('　／　')),el('p','正解　'+r.a[0]+'　'+r.e),l);list.append(box)
  });
  ok.onclick=()=>{
-  const rows=incoming.filter((r,i)=>list.children[i].querySelector('input').checked&&!L.known.has(L.norm(r.q))).map(({q,t,a,e,s,b})=>({q,t,a,e,s,b,id:'ai-'+crypto.randomUUID()}));
+  const rows=incoming.filter((r,i)=>list.children[i].querySelector('input').checked&&!L.known.has(L.norm(r.q))).map(({q,t,a,e,s,b,source})=>({q,t,a,e,s,b,source,id:'ai-'+crypto.randomUUID()}));
   if(!rows.length){msg.textContent='請先勾選要收錄的題目。';return}
   if(L.saved.length+rows.length>500){msg.textContent='此裝置已達 500 題上限。';return}
   try{localStorage.setItem('wx/approved',JSON.stringify(L.saved.concat(rows)))}catch{msg.textContent='儲存失敗，請檢查瀏覽器的儲存空間。';return}
@@ -15576,7 +15774,7 @@ go.onclick=async()=>{
 $('ai-out').onclick=()=>{const a=el('a','');a.download='starlantern-questions.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(L.saved)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('ai-in').onclick=()=>$('ai-file').click();
 $('ai-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;reset();try{if(f.size>2000000)throw Error();present(JSON.parse(await f.text()).slice(0,500))}catch{msg.textContent='檔案格式不符，請使用此遊戲匯出的題庫。'}e.target.value=''};
-window.WRITING.forEach((r,i)=>{const d=el('details','');d.append(el('summary',L.book[r.b]+'・'+(i+1)+'　'+r.q),el('p',r.e));$('math-written').append(d)});
+window.WRITING.forEach((r,i)=>{const d=el('details','');d.append(el('summary',L.label(r)+'・'+(i+1)+'　'+r.q),el('p',r.e));$('math-written').append(d)});
 })();
 </script>
 
