@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>彰化星燈遠征隊 v14｜五科會考・領土爭霸・月考加強</title>
+  <title>彰化星燈遠征隊 v15｜五科會考・領土爭霸・月考加強</title>
   <meta name="description" content="家庭自學版，五科練習、錯題複測與星燈冒險。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Crect x='11' y='5' width='10' height='3' rx='1' fill='%23f9e29c'/%3E%3Crect x='8' y='8' width='16' height='15' rx='5' fill='%23f59e0b' stroke='%23f9e29c' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='7' rx='2' fill='%23fef3c7'/%3E%3Crect x='12' y='23' width='8' height='3' rx='1' fill='%23f9e29c'/%3E%3C/svg%3E" />
 
@@ -4271,9 +4271,18 @@ body:has(#view-battle.active) #topbar{display:none}
 #unit13 p,.history13 p{margin:6px 0;line-height:1.6;overflow-wrap:anywhere}
 #unit13 .dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:4px;font-size:14px}
 #unit13 .dist span{background:#173658;color:white;padding:6px;border-radius:5px}
-#battle-backdrop.fury13 #actor-boss-img{filter:contrast(1.3) saturate(1.6) drop-shadow(0 0 10px #ff3914)!important}
-#battle-backdrop.fury13 #boss-phase-badge{background:#8f2011;color:#fff1c5}
-#battle-backdrop.fury13 #actor-boss{scale:1.09;transform-origin:center bottom}
+#battle-backdrop.fury13 #actor-boss-img{filter:drop-shadow(0 3px 2px #16253c88) drop-shadow(0 0 5px var(--phase))!important}
+#battle-backdrop.fury13 #boss-phase-badge{background:#23152d;color:#fff1c5;border-color:var(--phase)}
+#battle-backdrop.fury13 #actor-boss{width:32%;transform-origin:center bottom}
+#boss-codex #tabs15{display:flex;gap:8px;margin-top:14px}
+#tabs15 button{flex:1}
+#boss-codex #tabs15 button[aria-pressed=true]{background:#ffda91;color:#331b10;border-color:#ffeeca}
+#boss-codex #phase-nav button[aria-pressed=true]{border-color:var(--tint);background:#314467}
+#boss-codex .phase-versus figcaption{white-space:nowrap}
+@media(max-width:520px){#boss-codex #tabs15 button{font-size:13px;padding:8px 3px}#boss-codex .phase-versus figcaption{padding:3px 5px;font-size:12px}#boss-codex .phase-versus strong{padding:4px 6px}}
+
+
+
 .battle-stage.v12-shake .battle-backdrop {
   animation: v12StageShake 240ms cubic-bezier(.36,.07,.19,.97);
 }
@@ -4305,7 +4314,7 @@ body:has(#view-battle.active) #topbar{display:none}
         </span>
         <span>
           <div class="brand-title">彰化星燈遠征隊</div>
-          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v14</div>
+          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v15</div>
         </span>
       </button>
 
@@ -4861,9 +4870,9 @@ body:has(#view-battle.active) #topbar{display:none}
   <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="settings-title">遊戲設定 ・ v14</h3>
+        <h3 id="settings-title">遊戲設定 ・ v15</h3>
         <button type="button" class="nav-btn ghost" id="btn-close-settings">關閉</button>
-      </div><div class="volume11"><label>配樂音量<input type="range" min="0" max="100" id="musicVol"></label><label>音效音量<input type="range" min="0" max="100" id="fxVol"></label><button id="mute11" type="button">全部靜音</button></div><details open class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
+      </div><div class="volume11"><label>配樂音量<input type="range" min="0" max="100" id="musicVol"></label><label>音效音量<input type="range" min="0" max="100" id="fxVol"></label><button id="mute11" type="button">全部靜音</button></div><details open class="update11"><summary>v15　六王狂暴進化</summary><p>每位守關王都有全新的第三型態和專屬招式。首度降至 25% 時，答對會格擋狂暴必殺技，接下來答錯才會受傷。圖鑑可自由重播，保留原題庫及進度。</p><button type="button" class="rpg-btn navy" id="review15">觀看六王狂暴圖鑑</button></details><details class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
       <label class="toggle-row">
         <span>🏴‍☠️ 海上餐廳使用上傳概念圖（魯夫與夥伴）</span>
         <input type="checkbox" id="opt-use-concept" checked />
@@ -8143,6 +8152,217 @@ function theatre(hook){
 }
 window.Signature={names,list,skin,ultimate,battle,theatre,sequence};
 })();
+</script><script src="fury-art15.js"></script><script>// Third form art, keyed by the original town ID. Poses are individually illustrated.
+window.Fury15=(()=>{
+const specs={
+ fangyuan:['艦砲戰皇','鐵壁・烈陽齊射','#ffc657','#b44a19','鎖定砲擊'],
+ roundhouse:['白鬃獵皇','月蝕・十字獵殺','#ffe4aa','#9340a8','殘影突襲'],
+ lukang:['冥砂法老','冥河・砂刃葬潮','#fbd776','#0e867e','黃金沙暴'],
+ xihu:['四臂天雷神','天鼓・六重雷獄','#77eeff','#2851f8','雷鼓連擊'],
+ tianwei:['緋翼傀儡王','緋羽・千絲絞籠','#ff9dce','#d01e6a','絲線收束'],
+ baguashan:['紫焰天龍','滅海・龍炎吐息','#d7b2ff','#7130d9','龍焰貫穿']
+};
+const art=window.FURY_SPRITES,cache=new Map(),pi=Math.PI,tau=pi*2;
+const clamp=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,part=(t,a,b)=>clamp((t-a)/(b-a)),ease=x=>x*x*(3-2*x),out=t=>1-(1-t)**3;
+function image(url){if(cache.has(url))return cache.get(url);const img=new Image();img.src=url;cache.set(url,img);return img}
+function form(k){
+ const [idle,charge,attack,hurt]=art[k];return {ready:true,idle,charge,attack,hurt,ko:hurt,avatar:idle,scale:1.10,name:specs[k][0]}
+}
+function sequence(canvas,opt){
+ const {k,hero,heroHurt,mode,preview,start,hit,done,dmg,blocked}=opt;
+ const [formName,skill,light,dark,discipline]=specs[k],idx=Object.keys(specs).indexOf(k);
+ const [idle,charge,attack,recoil,old,player,injured,back]=[...art[k],BOSS_FRAMES[k].idle,hero,heroHurt||hero,GAME_DATA.bossMeta[k].cleanBg].map(image);
+ const ctx=canvas.getContext('2d'),C=ctx;
+ const entrance=mode!=='strike',duration=entrance?(preview?1500:900):0;
+ const wind=preview?2210:entrance?1370:1300,impact=.56,freeze=preview?108:85;
+ let closed=false,raf=0,first,landed=false;
+ const stop=()=>{closed=true;cancelAnimationFrame(raf)};
+ const contact=()=>{if(!landed){landed=true;hit?.()}};
+ function finish(){if(closed)return;stop();try{contact()}finally{done?.()}}
+ const shadow=(x,y,w)=>{C.save();C.fillStyle='#02071888';C.beginPath();C.ellipse(x,y,w,12,0,0,tau);C.fill();C.restore()};
+ function sprite(im,x,y,h,max,alpha=1,ang=0,bright=0){
+  if(!im.naturalWidth||alpha<=0)return;
+  let s=Math.min(h/im.naturalHeight,max/im.naturalWidth),w=im.naturalWidth*s,H=im.naturalHeight*s;
+  C.save();C.translate(x,y);C.rotate(ang);C.globalAlpha*=alpha;
+  if(bright)C.filter='brightness('+(1+bright*2)+')';
+  C.drawImage(im,-w/2,-H,w,H);C.restore()
+ }
+ function label(m,x,y,sz,color='#fff',align='center'){
+  C.save();C.font='900 '+sz+'px "Microsoft JhengHei",sans-serif';C.textAlign=align;C.lineWidth=6;C.lineJoin='round';C.strokeStyle='#050a1e';C.strokeText(m,x,y);C.fillStyle=color;C.fillText(m,x,y);C.restore()
+ }
+ function line(p,color,w,glow=0){
+  C.save();C.strokeStyle=color;C.lineWidth=w;C.lineJoin='round';C.lineCap='round';
+  if(glow){C.shadowColor=color;C.shadowBlur=glow}
+  C.beginPath();p.forEach(([x,y],i)=>i?C.lineTo(x,y):C.moveTo(x,y));C.stroke();C.restore()
+ }
+ function halo(x,y,r,col=light,intensity=1){
+  if(r<=0)return;C.save();C.globalAlpha*=intensity;
+  const g=C.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.19,col);g.addColorStop(1,col+'00');C.fillStyle=g;C.fillRect(x-r,y-r,r*2,r*2);C.restore()
+ }
+ function orb(x,y,r,color){C.beginPath();C.arc(x,y,r,0,tau);C.fillStyle=color;C.fill()}
+ function ellipse(x,y,w,h,col,th=2,angle=0){C.beginPath();C.ellipse(x,y,w,h,angle,0,tau);C.strokeStyle=col;C.lineWidth=th;C.stroke()}
+ function bolt(x,y,X,Y,j,sz,col=light){
+  const pts=[[x,y]];for(let i=1;i<10;i++){let p=i/10;pts.push([lerp(x,X,p)+Math.cos(j+i*47)*22,lerp(y,Y,p)+Math.sin(i*75+j)*10])}
+  pts.push([X,Y]);line(pts,col,sz*2.6,12);line(pts,'#fff',sz)
+ }
+ function ring(x,y,r,t){
+  C.save();C.translate(x,y);C.rotate(t);ellipse(0,0,r,r,light+'cc',2);ellipse(0,0,r-15,r-15,light+'77',5);
+  for(let i=0;i<28;i++){C.rotate(tau/28);line([[0,-r-7],[0,-r+(i%7?6:24)]],light,2)}
+  C.restore()
+ }
+ function sparks(x,y,t,n,col=light){
+  if(t<=0||t>=1)return;C.save();C.globalAlpha*=1-t;
+  for(let i=0;i<n;i++){let a=i*2.4,l=(58+i*71%180)*out(t),u=Math.cos(a),v=Math.sin(a);
+   const X=x+u*l,Y=y+v*l+90*t*t;line([[X,Y],[X-u*(6+i%19),Y-v*(6+i%19)]],i%3?col:'#fff',2+i%4)}
+  C.restore()
+ }
+ function blade(x,y,rot,rx,ry,col){
+  C.save();C.translate(x,y);C.rotate(rot);C.fillStyle=col;C.shadowColor=light;C.shadowBlur=15;C.beginPath();C.moveTo(0,-ry);C.quadraticCurveTo(-rx*2,0,0,ry);C.quadraticCurveTo(-rx*1.35,0,0,-ry);C.fill();C.restore()
+ }
+ function background(t,ev){
+  C.fillStyle='#071025';C.fillRect(-1300,-700,3600,1900);
+  if(back.naturalWidth){const z=Math.max(1160/back.naturalWidth,560/back.naturalHeight);C.save();C.globalAlpha=.60;C.drawImage(back,480-back.naturalWidth*z/2,490-back.naturalHeight*z,back.naturalWidth*z,back.naturalHeight*z);C.restore()}
+  const g=C.createLinearGradient(0,0,0,480);g.addColorStop(0,'#030917f2');g.addColorStop(.6,dark+'4d');g.addColorStop(1,'#030817ef');
+  C.fillStyle=g;C.fillRect(-300,0,1560,480);
+  for(let i=0;i<35;i++){
+   const x=(i*177%967),y=435-((i*83+t*120)%367);
+   line([[x,y],[x+2,y-3-i%6]],i%2?light+'ad':'#fff9',1+i%2)
+  }
+  if(!ev&&t>.28&&t<.79){C.save();C.globalAlpha=.26*Math.sin(pi*part(t,.28,.79));for(let i=0;i<32;i++){
+    let x=(i*217-1300*t+1800)%1150,y=100+i*79%330;line([[x,y],[x+90+i*13%150,y-8]],i%5?light:'#fff',2+i%4)
+  }C.restore()}
+ }
+ function title(ev){
+  C.fillStyle='#040c20ed';C.fillRect(-500,0,1960,69);C.fillStyle=light;C.fillRect(0,68,960,3);
+  label('Ⅲ  '+(ev?'狂暴進化':formName),26,46,31,light,'left');
+  label(ev?formName:skill,930,47,38,'#fff8e3','right')
+ }
+ function transform(t){
+  const r=part(t,.03,.42),v=part(t,.31,.46);
+  background(t,true);shadow(698,412,128);halo(695,265,225,dark,.86);ring(698,251,140+18*Math.sin(pi*t),t*1.6);
+  for(let j=0;j<3;j++)ellipse(698,410-((t+j*.33)%1)*308,166,16,light+'bb',2);
+  shadow(178,410,76);sprite(player,178,408,202,216);
+  if(t<.35)sprite(old,698,412,278,351,1-r*.3,0,r);
+  else if(t<.52)sprite(charge,698,410,292,379,1,0,1-v);
+  else sprite(idle,695,414,325,397);
+  if(t<.57)halo(698,255,215,light,Math.sin(pi*part(t,.19,.57)));
+  sparks(694,256,part(t,.36,.91),36);
+  C.fillStyle='#050e21dc';C.fillRect(0,428,960,52);
+  label('HP '+Math.round((opt.hpRatio??.25)*100)+'%    ◆    '+discipline,480,464,28,light);
+  title(true)
+ }
+ function strike(t){
+  background(t,false);
+  const prep=part(t,.04,.31),dash=ease(part(t,.30,.52)),ret=ease(part(t,.72,.96)),power=dash*(1-ret),stun=part(t,impact,.92),pulse=Math.sin(pi*stun),target=185;
+  let bx=711+prep*16*(1-dash),by=407,side=0,cap=402,h=312;
+  let pose=t<.10||t>.88?idle:t<.33||t>.77?charge:attack;
+  if(idx===0){bx-=116*power;h=pose===attack?270:304;cap=430}
+  if(idx===1){bx-=277*power;by-=Math.sin(pi*power)*90+power*26;h=pose===charge?232:pose===attack?246:310;cap=435}
+  if(idx===2){bx-=174*power;by-=Math.sin(pi*power)*43}
+  if(idx===3){by-=24+36*Math.sin(pi*prep)*(1-dash);bx-=62*power}
+  if(idx===4){by-=44*power;bx-=81*power}
+  if(idx===5){by-=24;bx-=53*power;cap=458;h=pose===attack?301:314}
+  C.save();const quake=part(t,.56,.69);if(quake>0&&quake<1)C.translate(Math.sin(quake*51)*10*(1-quake),Math.cos(quake*34)*8*(1-quake));
+  shadow(bx,413,115);shadow(175,412,85);
+  if(t<.42)halo(bx,249,220*prep,dark,.8);
+  const hitX=target+8;
+  if(idx===1&&power>.04){
+   for(let j=3;j>0;j--){sprite(attack,bx+j*92,by-j*18,232,413,.35/j);line([[bx-76,by-j*41],[bx+360,by-j*45-65]],light+'99',j*3)}
+  }
+  if(idx===3&&t<.79)for(let j=0;j<6;j++){
+    const a=j*pi/3+t*3,X=bx+Math.cos(a)*181,Y=248+Math.sin(a)*142;
+    halo(X,Y,38,light);ellipse(X,Y,21,21,light,3);
+    if(t>.19&&t<.51)bolt(X,Y,bx,228,j*3+Math.floor(t*23),2)
+  }
+  if(idx===4&&t>.08&&t<.82){
+    const rad=lerp(242,78,ease(part(t,.30,.63))),top=lerp(256,91,prep);
+    C.save();C.globalAlpha=1-part(t,.71,.82);
+    for(let j=-5;j<=5;j++){let x=target+rad*j/5;
+     C.beginPath();C.moveTo(target,top);C.quadraticCurveTo(x,146,x,414);C.lineWidth=3;C.strokeStyle=j%2?light:'#fff';C.stroke()}
+    C.restore();ellipse(target,414,rad,21,light,3)
+  }
+  sprite(pose,bx,by,h,cap,1,side);
+  let px=175-(blocked?9:49)*pulse;
+  sprite(!blocked&&pulse>.12?injured:player,px,410-(blocked?0:38)*pulse,199,207,1,-pulse*(blocked?.03:.24),pulse*.4);
+  const live=t>.28&&t<.89,fade=1-part(t,.72,.89);
+  C.save();C.globalAlpha=fade;
+  if(idx===0){
+   if(t>.15&&t<.6){ring(hitX,312,122-prep*44,t*2);line([[hitX,217],[hitX,407]],'#ff5744',2);line([[hitX-100,312],[hitX+100,312]],'#ff5744',2)}
+   if(live)for(let j=0;j<3;j++){
+    const u=part(t,.31+j*.052,.56+j*.052),x=lerp(bx-112,hitX+j*15,u),y=lerp(196+j*29,318,u)-Math.sin(pi*u)*(31+j*25);
+    if(u>0&&u<1){line([[x+99,y-19],[x,y]],'#ff7515',18,20);orb(x,y,11,'#fff1bc');halo(x,y,45)}
+    if(u===1){let dt=part(t,.56+j*.052,.86);halo(x,312,137*Math.sin(pi*dt),'#ff7d0c');ellipse(x,311,122*dt,122*dt,light,4)}
+   }
+  }else if(idx===1&&live){
+   for(let j=0;j<2;j++){
+    const m=part(t,.405+j*.09,.6+j*.09);
+    if(m>0)for(let n=-1;n<2;n++){const ang=j?-.64:.64;blade(234+n*24,300,ang,76*m,146*m,j?'#f8e1ff':'#ffdf8c')}
+   }
+  }else if(idx===2&&live){
+   const center=lerp(460,hitX,dash);const v=part(t,.30,.56);
+   for(let j=0;j<24;j++){const u=(t*2.3+j/24)%1,w=(34+118*u)*v,y=417-u*302*v;
+    ellipse(center+Math.sin(u*6+t*12)*28,y,w,13+11*u,j%3?'#ffc560a3':'#ffe9b5',3+j%6,Math.sin(u*7)*.16);
+    orb(center+Math.sin(t*38+j*6)*w,y,2+j%7,'#875531')}
+   blade(center+144,263,-.28,113*v,171*v,'#fff2bc');
+  }else if(idx===3&&live){
+   for(let j=0;j<6;j++){const u=part(t,.305+j*.04,.56+j*.04);if(!u)continue;
+    const x=hitX+(j-2.5)*45,y=74+u*319;
+    bolt(x+70,68,x,y,j*4+Math.floor(t*45),j===2?6:3);halo(x,y,51,light);
+   }
+   if(t>.53)ellipse(hitX,400,182*out(part(t,.53,.78)),29,'#efffff',7)
+  }else if(idx===4&&live){
+   for(let j=0;j<9;j++){
+    let Y=156+j*23,x=lerp(bx-90,hitX-99,ease(part(t,.29+j*.009,.56+j*.009)));
+    line([[bx-64,239+j*4],[x,Y]],j%2?'#fff4f9':light,2+j%3,6);
+    if(t>.5)line([[hitX-126,Y],[hitX+124,492-Y]],light,3)
+   }
+   for(let i=0;i<18;i++){const x=(i*43+772-t*413)%668,y=130+(t*310+i*71)%274;C.save();C.translate(x,y);C.rotate(i+t*6);C.fillStyle=i%2?'#fe658e':'#ffddeb';C.beginPath();C.ellipse(0,0,4,17,0,0,tau);C.fill();C.restore()}
+  }else if(idx===5){
+   const x=bx-166,y=by-166;
+   if(t>.14&&t<.7)halo(t<.33?bx-88:x,y,86*prep,'#ff8530');
+   if(live){const u=part(t,.336,.56),X=lerp(x,hitX,u),Y=lerp(y,321,u);
+    for(let j=0;j<6;j++){const a=(6-j)*12;line([[x,y],[X,Y]],['#7014bb','#cd39fa','#fb3a52','#ff9c28','#fff0ac','#fff'][j],a,15)}
+    for(let j=0;j<22;j++){
+     const v=(t*4+j/22)%1;orb(lerp(x,X,v),lerp(y,Y,v)+Math.sin(v*13+t*17)*(24+v*31),6+v*9,j%2?'#ffbd38':'#ef5e23')
+    }
+    halo(X,Y,78,'#ff6b26')
+   }
+  }
+  C.restore();
+  if(t>=impact){
+   if(blocked&&t<.83){
+    C.save();C.globalAlpha=fade;ellipse(240,309,64,111,'#6ceaff',10,.08);ellipse(241,309,54,99,'#fff',3,.08);
+    C.restore()
+   }
+   sparks(blocked?265:172,308,part(t,.56,.89),32);
+   if(t<.91)label(blocked?'格擋成功':dmg||'命中',180,174-out(stun)*36,blocked?32:49,blocked?'#a0ffff':'#ffc2a2')
+  }
+  C.restore();title(false)
+ }
+ function frame(now){
+  if(closed)return;
+  try{
+   if(first===undefined){first=now;const r=canvas.getBoundingClientRect();canvas.width=1200;canvas.height=Math.round(1200*Math.max(.36,Math.min(.85,r.height/(r.width||960))));start?.()}
+   const t=now-first,w=canvas.width,h=canvas.height,s=Math.min(w/960,h/480);
+   C.setTransform(1,0,0,1,0,0);C.fillStyle='#071225';C.fillRect(0,0,w,h);C.setTransform(s,0,0,s,(w-960*s)/2,(h-480*s)/2);
+   if(t<duration){canvas.dataset.moment='evolution';transform(t/duration)}
+   else{
+    const elapsed=t-duration,freezeAt=impact*wind,p=clamp((elapsed-Math.min(freeze,Math.max(0,elapsed-freezeAt)))/wind);
+    canvas.dataset.moment=p<.33?'charge':p<impact?'attack':p<.76?'impact':'recover';
+    if(elapsed>=freezeAt)contact();
+    strike(p);
+    if(elapsed>=wind+freeze){finish();return}
+   }
+   raf=requestAnimationFrame(frame)
+  }catch(e){console.error(e);finish()}
+ }
+ canvas.dataset.moment='loading';canvas.dataset.fury=k;
+ Promise.allSettled([idle,charge,attack,old,player,injured,back].map(im=>im.decode())).then(()=>{if(!closed)raf=requestAnimationFrame(frame)});
+ return stop
+}
+return {specs,form,sequence}
+})();
+
 </script><script>window.BOSS_FRAMES={"fangyuan":{"idle":window.IMGS["assets/phase/fangyuan-idle.png"],"attack":window.IMGS["assets/phase/fangyuan-attack.png"],"hurt":window.IMGS["assets/phase/fangyuan-hurt.png"]},"roundhouse":{"idle":window.IMGS["assets/phase/roundhouse-idle.png"],"attack":window.IMGS["assets/phase/roundhouse-attack.png"],"hurt":window.IMGS["assets/phase/roundhouse-hurt.png"]},"lukang":{"idle":window.IMGS["assets/phase/lukang-idle.png"],"attack":window.IMGS["assets/phase/lukang-attack.png"],"hurt":window.IMGS["assets/phase/lukang-hurt.png"]},"xihu":{"idle":window.IMGS["assets/phase/xihu-idle.png"],"attack":window.IMGS["assets/phase/xihu-attack.png"],"hurt":window.IMGS["assets/phase/xihu-hurt.png"]},"tianwei":{"idle":window.IMGS["assets/phase/tianwei-idle.png"],"attack":window.IMGS["assets/phase/tianwei-attack.png"],"hurt":window.IMGS["assets/phase/tianwei-hurt.png"]},"baguashan":{"idle":window.IMGS["assets/phase/baguashan-idle.png"],"attack":window.IMGS["assets/phase/baguashan-attack.png"],"hurt":window.IMGS["assets/phase/baguashan-hurt.png"]}};</script><script>window.BossPhase=(()=>{
 'use strict';
 const profiles={
@@ -8179,6 +8399,7 @@ function form(b){if(b.waveVersion&&b.wave<2)return window.crewForm(b);
  const k=key(b),base=GAME_DATA.bossMeta[k],set=BOSS_FRAMES[k];
  if(!active(b)||!set)return base;
  b.bossAwakened=true;
+ if(b.phase13===3&&window.FURY_SPRITES?.[k])return {...base,...Fury15.form(k)};
  return {...base,...set,ko:base.ko,avatar:set.idle,scale:1.12}
 }
 function paint(b){
@@ -8197,7 +8418,7 @@ function paint(b){
  if(aw&&live)$('battle-boss-name').textContent+=' Ⅱ';
 const furious=aw&&live&&b.phase13===3;
 $('battle-backdrop').classList.toggle('fury13',furious);
-if(furious){badge.textContent='Ⅲ 狂暴　◆　'+p[2];$('battle-boss-name').textContent=b.bossDisplayName+' Ⅲ'}
+if(furious){const f=Fury15.specs[key(b)];$('battle-backdrop').style.setProperty('--phase',f[2]);badge.textContent='Ⅲ '+f[0]+'　◆　'+f[1];$('battle-boss-name').textContent=b.bossDisplayName+' Ⅲ'}
 }
 const pool=new Map(),load=src=>{if(!pool.has(src)){let i=new Image();i.src=src;pool.set(src,i)}return pool.get(src)};
 const clip=x=>Math.min(1,Math.max(0,x)),pi=Math.PI,tau=2*pi;
@@ -8376,37 +8597,68 @@ let busy=false;
 function live(opt,finish){
  const stage=$('battle-backdrop'),canvas=document.createElement('canvas');
  busy=true;canvas.className='ult-canvas';stage.append(canvas);window.scrollTo({top:0,behavior:'instant'});
- sequence(canvas,{...opt,start:()=>stage.classList.add('show-ultimate'),done:()=>{
+ (opt.fury?Fury15.sequence:sequence)(canvas,{...opt,start:()=>stage.classList.add('show-ultimate'),done:()=>{
   canvas.remove();stage.classList.remove('show-ultimate');busy=false;finish()
  }})
 }
-function transform(b,h,finish){live({fury:b.phase13===3,k:key(b),hero:h.idle,hpRatio:b.bossHp/b.bossMaxHp,mode:'transform'},finish)}
-function attack(o,finish){live({k:o.awakened,hero:o.heroSource,mode:'strike',hit:o.onImpact,dmg:o.dmgText},finish)}
+function transform(b,h,finish){live({fury:b.phase13===3,k:key(b),hero:h.idle,heroHurt:h.hurt,hpRatio:b.bossHp/b.bossMaxHp,mode:'transform',blocked:true,hit:()=>sound15?.()},finish)}
+function attack(o,finish){live({fury:o.fury,k:o.awakened,hero:o.heroSource,heroHurt:o.heroHurt,mode:'strike',hit:o.onImpact,dmg:o.dmgText},finish)}
+let sound15;
 function init(hook){
  const box=$('boss-codex'),arena=$('phase-arena'),nav=$('phase-nav'),play=$('phase-play');
- let k='fangyuan',stop;
- function halt(){stop?.();arena.classList.remove('running');play.textContent='▶ 變身與必殺技'}
+ let k='fangyuan',stop,third=true;sound15=hook.sound;
+ function halt(){stop?.();stop=null;arena.classList.remove('running');play.textContent='▶ 變身與必殺技'}
  function run(mode){
   halt();box.scrollTop=0;play.textContent='↻ 重播全段';
-  stop=sequence($('phase-film'),{k,hero:hook.hero().idle,preview:true,mode,start:()=>arena.classList.add('running'),hit:hook.sound,done:halt})
+  const me=hook.hero();
+  stop=(third?Fury15.sequence:sequence)($('phase-film'),{k,hero:me.idle,heroHurt:me.hurt,preview:true,mode,start:()=>arena.classList.add('running'),hit:hook.sound,done:halt})
  }
  function select(id,preview){
   halt();k=id;
-  const [name,form,move,tone]=profiles[k],base=GAME_DATA.bossMeta[k];
+  const [name,aw,skill,col]=profiles[k],base=GAME_DATA.bossMeta[k];
+  const [form,move,tone]=third?Fury15.specs[k]:[aw,skill,col];
   box.style.setProperty('--tint',tone);arena.style.backgroundImage='url("'+base.cleanBg+'")';
-  $('phase-old').src=base.idle;$('phase-new').src=BOSS_FRAMES[k].idle;
-  $('phase-name').textContent=name;$('phase-form').textContent=form;
-  $('phase-special').textContent=move;
-  for(const el of nav.children)el.setAttribute('aria-pressed',String(el.dataset.boss===id));
+  $('phase-old').src=third?BOSS_FRAMES[k].idle:base.idle;$('phase-new').src=third?Fury15.form(k).idle:BOSS_FRAMES[k].idle;
+  $('phase-old').alt=third?aw:name;$('phase-new').alt=form;
+  $('phase-name').textContent=third?'Ⅱ　'+aw:'Ⅰ　'+name;$('phase-form').textContent=(third?'Ⅲ　':'Ⅱ　')+form;
+  $('threshold15').textContent=third?'25%':'50%';
+  $('phase-special').textContent=move;$('type15').textContent=name+'　／　'+(third?'狂暴必殺技':'覺醒必殺技');
+  $('form2').setAttribute('aria-pressed',String(!third));$('form3').setAttribute('aria-pressed',String(third));
+  for(const el of nav.children){el.setAttribute('aria-pressed',String(el.dataset.boss===id));el.querySelector('img').src=third?Fury15.form(el.dataset.boss).idle:BOSS_FRAMES[el.dataset.boss].idle}
   if(preview&&hook.motion())run('both')
  }
- nav.innerHTML=Object.entries(profiles).map(([id,p])=>'<button data-boss="'+id+'"><img src="'+BOSS_FRAMES[id].idle+'" alt="">'+p[0]+'</button>').join('');
+ nav.innerHTML=Object.entries(profiles).map(([id,p])=>'<button data-boss="'+id+'"><img alt="">'+p[0]+'</button>').join('');
  nav.onclick=e=>{const btn=e.target.closest('[data-boss]');if(btn)select(btn.dataset.boss,true)};
- function open(){select(k,false);box.showModal();box.scrollTop=0}
+ $('form2').onclick=()=>{third=false;select(k,false)};
+ $('form3').onclick=()=>{third=true;select(k,false)};
+ function open(){third=true;select(k,false);if(!box.open)box.showModal();box.scrollTop=0}
  $('phase-close').onclick=()=>box.close();box.onclose=halt;
  play.onclick=()=>run('both');$('phase-only').onclick=()=>run('strike');
  $('boss-entry').onclick=open;$('boss-shortcut').onclick=open;
+ $('review15').onclick=()=>{$('btn-close-settings').click();open()};
  if(location.hash==='#bosses')requestAnimationFrame(open);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  window.addEventListener('hashchange',()=>{if(location.hash==='#bosses'&&!box.open&&$('view-hub').classList.contains('active'))open()})
 }
 return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,profiles,get busy(){return busy}}
@@ -11300,7 +11552,7 @@ for(const [id,v] of Object.entries(catalog14)){
   const PROFILES_META_KEY = "changhua_starlantern_v12_profiles";
   const TERRITORY_STORE_KEY = "changhua_starlantern_v12_territories";
   const LEADERBOARD_STORE_KEY = "changhua_starlantern_v12_leaderboard";
-  const APP_VERSION = "v14";
+  const APP_VERSION = "v15";
   const FOURTEEN_DAYS_MS = 14 * 86400000;
   const ONE_DAY_MS = 24 * 3600000;
   const HERO_MAX_HP = 100;
@@ -13724,7 +13976,7 @@ if(ab.pending13){showView('battle');playTransitions13(ab);return}
           b.quote=voyage.defeatLine(b);playSfx('ko');
           BattleFX.setPose('boss','ko');
           document.getElementById('actor-boss').classList.add('is-ko')
-        }else if(b.phase13===3)b.quote='狂暴解放！接下來這招，你擋得住嗎？';
+        }else if(b.phase13===3)b.quote='已格擋「'+Fury15.specs[BossPhase.key(b)][1]+'」！下次答錯將遭反擊。';
         updateBattleBars(b);saveState();
         if(document.getElementById('view-battle').classList.contains('active'))renderBattle();
         return
@@ -14095,7 +14347,7 @@ const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
         const bStats = ab ? getBossStats(ab.townId) : null;
         window.BattleFX.playBossAttack({
           power:ab.lastBossSkill?4:(ab.wave??2)+2,
-          awakened:ab.lastBossSkill?BossPhase.key(ab):null,heroSource:hero.idle,
+          awakened:ab.lastBossSkill?BossPhase.key(ab):null,heroSource:hero.idle,heroHurt:hero.hurt,fury:ab.phase13===3,
           dmgText,
           isKO,
           heroIsKO,
@@ -14139,7 +14391,7 @@ const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
     const lv = getHeroXpInfo().lv;
     ab.afterKO=ab.bossHp<=0;
     const bossAtk = ab.afterKO?0:ab.bossAtk || getBossStats(ab.townId).atk;
-    ab.lastBossSkill=!isCorrect&&!ab.afterKO&&BossPhase.active(ab)?BossPhase.profiles[BossPhase.key(ab)][2]:"";
+    ab.lastBossSkill=!isCorrect&&!ab.afterKO&&BossPhase.active(ab)?(ab.phase13===3?Fury15.specs[BossPhase.key(ab)][1]:BossPhase.profiles[BossPhase.key(ab)][2]):"";
     ab.dailyHit=!!(isCorrect&&evo.correct(q.id));
     if(ab.dailyHit)ab.gotChest=1;
     const finalizeAndRender = () => {
@@ -15912,18 +16164,18 @@ window.WRITING.forEach((r,i)=>{const d=el('details','');d.append(el('summary',L.
 </dialog>
 
 <dialog id="boss-codex" aria-labelledby="boss-title">
- <header><div><small>守關王圖鑑　／　六大關卡</small><h2 id="boss-title">BOSS 覺醒</h2></div><button id="phase-close">關閉</button></header>
+ <header><div><small>守關王圖鑑　／　六大關卡</small><h2 id="boss-title">六王進化</h2></div><button id="phase-close">關閉</button></header><div id="tabs15"><button id="form2" type="button">Ⅱ　半血覺醒</button><button id="form3" type="button">Ⅲ　狂暴進化</button></div>
  <div id="phase-arena">
   <div class="phase-versus">
-   <figure><img id="phase-old" alt="第一型態"><figcaption>Ⅰ　<span id="phase-name"></span></figcaption></figure>
-   <strong>50%<small>HP</small> »</strong>
-   <figure><img id="phase-new" alt="第二型態"><figcaption>Ⅱ　<span id="phase-form"></span></figcaption></figure>
+   <figure><img id="phase-old" alt="第一型態"><figcaption><span id="phase-name"></span></figcaption></figure>
+   <strong><span id="threshold15">25%</span><small>HP</small> »</strong>
+   <figure><img id="phase-new" alt="第二型態"><figcaption><span id="phase-form"></span></figcaption></figure>
   </div>
   <canvas id="phase-film" width="960" height="480" aria-hidden="true"></canvas>
  </div>
- <div class="phase-caption"><div><small>覺醒必殺技</small><h2 id="phase-special" aria-live="polite"></h2></div><div class="phase-buttons"><button id="phase-play">▶ 變身與必殺技</button><button id="phase-only">只看必殺技</button></div></div>
+ <div class="phase-caption"><div><small id="type15">覺醒必殺技</small><h2 id="phase-special" aria-live="polite"></h2></div><div class="phase-buttons"><button id="phase-play">▶ 變身與必殺技</button><button id="phase-only">只看必殺技</button></div></div>
  <div id="phase-nav" aria-label="選擇守關王"></div>
- <p>剩餘生命首次降到一半或以下時覺醒。變身不扣血，之後答錯或逾時才會受到必殺技反擊。</p>
+<p>生命降到 50% 時覺醒，降到 25% 時進入第三型態。答對時可格擋首次狂暴攻擊，之後答錯或逾時才會受傷。圖鑑可反覆觀看，不影響存檔。</p>
 </dialog>
 <dialog id="coach-dialog" aria-labelledby="coach-title"><header><h2 id="coach-title"></h2><button id="coach-close">關閉</button></header><div id="coach-body"></div></dialog></body>
 </html>
