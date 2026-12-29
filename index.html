@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>彰化星燈遠征隊 v15.3｜五科會考・領土爭霸・原創交響配樂</title>
+  <title>彰化星燈遠征隊 v15.4｜五科會考・熱血搖滾配樂・擊破演出</title>
   <meta name="description" content="家庭自學版，五科練習、錯題複測與星燈冒險。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Crect x='11' y='5' width='10' height='3' rx='1' fill='%23f9e29c'/%3E%3Crect x='8' y='8' width='16' height='15' rx='5' fill='%23f59e0b' stroke='%23f9e29c' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='7' rx='2' fill='%23fef3c7'/%3E%3Crect x='12' y='23' width='8' height='3' rx='1' fill='%23f9e29c'/%3E%3C/svg%3E" />
 
@@ -3983,6 +3983,29 @@ body:has(#view-battle.active) #topbar{display:none}
 .audition153 button.is-active{background:#0f766e;color:#fff;border-color:#0f766e}
 .sfx-row153{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .sfx-row153 button{padding:4px 8px;border-radius:7px;border:1px solid #94a3b8;background:#f8fafc;color:#1e293b;font-size:11px;font-weight:700;cursor:pointer}
+.mrpg-actor.is-ko-ash{animation:koAsh154 620ms cubic-bezier(.25,.7,.3,1) forwards !important;pointer-events:none}
+@keyframes koAsh154{
+  0%{opacity:1;filter:brightness(2.4) saturate(0.2);transform:translateX(14px) scale(1.03)}
+  28%{opacity:.88;filter:brightness(1.3) grayscale(.8) contrast(1.4) blur(1px);transform:translateX(22px) translateY(-8px) scale(1.01)}
+  100%{opacity:0;filter:grayscale(1) contrast(1.8) blur(7px);transform:translateX(44px) translateY(-38px) scale(.86)}
+}
+.mrpg-actor.is-ko-launch{animation:koLaunch154 640ms cubic-bezier(.2,.75,.35,1) forwards !important;pointer-events:none}
+@keyframes koLaunch154{
+  0%{opacity:1;transform:translateX(10px) scale(1.12,.86) rotate(-10deg)}
+  18%{opacity:1;transform:translateX(-8px) translateY(8px) scale(.9,1.16) rotate(12deg)}
+  100%{opacity:0;transform:translateX(500px) translateY(-250px) scale(.14) rotate(720deg)}
+}
+.battle-stage.is-boss-slowmo::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:19;background:radial-gradient(circle at 72% 52%,rgba(254,240,138,.28),rgba(15,23,42,.58) 70%);animation:slowMo154 520ms ease-out forwards}
+@keyframes slowMo154{0%{opacity:0}20%{opacity:1}78%{opacity:.85}100%{opacity:0}}
+.ko-skip-pill154{position:absolute;top:10px;right:10px;z-index:28;padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.78);color:#fef08a;border:1px solid #f59e0b;font-size:11px;font-weight:800;cursor:pointer;backdrop-filter:blur(4px)}
+.early-ko-pill154{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;white-space:nowrap}
+.early-ko-pill154.triggered{background:#dcfce7;color:#166534;border-color:#22c55e}
+.early-ko-pill154.boss{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.ko-demo-box154{position:relative;height:78px;border-radius:10px;overflow:hidden;border:1px solid #d3a469;background:linear-gradient(135deg,#0f172a,#1e3a5f);display:flex;align-items:center;justify-content:center;margin-top:6px}
+.ko-demo-dummy154{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#ef4444);border:2px solid #fef3c7;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.ko-demo-dummy154.is-ko-ash{animation:koAsh154 620ms cubic-bezier(.25,.7,.3,1) forwards}
+.ko-demo-dummy154.is-ko-launch{animation:koLaunch154 640ms cubic-bezier(.2,.75,.35,1) forwards}
+.ko-demo-box154.is-boss-slowmo{box-shadow:inset 0 0 0 2px #fde047}
 .volume11 label{display:flex;align-items:center;gap:12px;padding:7px}
 .volume11 input{flex:1;min-width:0;accent-color:#14776b}
 #modal-settings .modal-box{max-height:88dvh;overflow-y:auto}
@@ -4325,7 +4348,7 @@ body:has(#view-battle.active) #topbar{display:none}
         </span>
         <span>
           <div class="brand-title">彰化星燈遠征隊</div>
-          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v15.3</div>
+          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v15.4</div>
         </span>
       </button>
 
@@ -4517,6 +4540,7 @@ body:has(#view-battle.active) #topbar{display:none}
                 <span class="diff-chip mock-chip" id="quest-mock-chip" hidden>模擬考</span>
                 <span class="mode-pill" id="battle-mode-pill" hidden>進度考</span>
                 <span class="v12-diminish-pill" id="battle-diminish-pill" hidden>⚠ 同科第 3+ 場・經驗減半</span>
+                <span class="early-ko-pill154" id="early-ko-pill154" hidden>⚡ 提早擊破 0/3</span>
               </div>
               <div style="display:flex; align-items:center; gap:6px; pointer-events:auto;">
                 <button type="button" class="spare-time-btn" id="btn-use-spare-time" hidden>+20 秒</button>
@@ -4881,9 +4905,9 @@ body:has(#view-battle.active) #topbar{display:none}
   <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="settings-title">遊戲設定 ・ v15.3</h3>
+        <h3 id="settings-title">遊戲設定 ・ v15.4</h3>
         <button type="button" class="nav-btn ghost" id="btn-close-settings">關閉</button>
-      </div><div class="volume11"><div class="vol-row153"><label>🎼 配樂音量<input type="range" min="0" max="100" id="musicVol"><span class="vol-pct153" id="musicVolPct">52%</span></label><label>⚔️ 音效音量<input type="range" min="0" max="100" id="fxVol"><span class="vol-pct153" id="fxVolPct">65%</span></label><button id="mute11" type="button">全部靜音</button></div><div class="bgm-status153" id="bgmStatus153">目前曲目：大廳・星燈冒險序曲（點擊畫面後啟動）</div></div><details id="update153" open class="update11"><summary>v15.3　原創交響配樂・動態混音・打擊音效重製</summary><p><strong>1. 全原創 Web Audio 交響合成引擎：</strong>導入立體聲合成音樂廳殘響（ConvolverNode IR ~2.2s）、動態壓縮限制器與左右聲像擺位，含弦樂分部（小提琴 I/II、中提琴、大提琴、低音提琴）、銅管（法國號／小號／低音銅管）、木管（長笛／雙簧管）、合唱墊（Aah/Ooh 雙共振峰）、豎琴、鋼琴與定音鼓／大鼓／小鼓／鈸。完全原創旋律，未使用任何有版權音樂。</p><p><strong>2. 九大獨立場景曲目（循環曲皆 ≥ 60 秒・A-B-A' 段落變化）：</strong>大廳（70.0s）、小怪撥弦（61.9s）、菁英銅管低音（65.5s）、首領全交響（70.6s）、半血覺醒升調 +3 半音加速至 152 BPM 齊奏（63.2s）、商店豎琴（65.5s）、模擬考專注鋼琴（63.2s），以及勝利銅管凱旋／失敗低弦下行單次樂章。</p><p><strong>3. 動態混音與音效重製：</strong>Combo 連對逐層疊加（+1 層）、答錯逐層抽掉（-1 層）；BOSS 殘血（≤25%／第三型態）與玩家危急（≤32%）觸發心跳鼓；重製揮擊、命中、暴擊、破防、擊破、升級、佔領與扭蛋等 18 種音效。英聽播放自動將配樂降至 12%，音量與靜音記憶於本機。保留全部 1,401 題庫與所有既有系統。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，層次與空間感大幅優於單音循環，但<strong>不等同真人錄製交響樂團音源取樣庫</strong>。</p><div style="font-size:12px;font-weight:700;margin-top:6px;">試聽各場景配樂（點擊後自動啟動音訊）：</div><div class="audition153" id="bgmAudition153"><button type="button" data-audition="map">大廳序曲</button><button type="button" data-audition="mob">小怪撥弦</button><button type="button" data-audition="elite">菁英銅管</button><button type="button" data-audition="boss">BOSS交響</button><button type="button" data-audition="boss_rage">半血升調狂暴</button><button type="button" data-audition="win">勝利凱旋</button><button type="button" data-audition="fail">失敗低弦</button><button type="button" data-audition="shop">商店豎琴</button><button type="button" data-audition="mock">模擬考鋼琴</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">試聽重製音效：</div><div class="sfx-row153" id="sfxAudition153"><button type="button" data-sfx="swing">揮擊</button><button type="button" data-sfx="hit">命中</button><button type="button" data-sfx="crit">暴擊</button><button type="button" data-sfx="break">破防</button><button type="button" data-sfx="ko">擊破</button><button type="button" data-sfx="level">升級</button><button type="button" data-sfx="capture">佔領</button><button type="button" data-sfx="gacha">扭蛋</button><button type="button" data-sfx="gacha_ssr">SSR大獎</button></div></details><details id="quota17" class="update11"><summary>v15.2　逐題校訂與月考範圍</summary><p>複核新增 304 題。278 題留原冊，7 題改冊，19 題僅供跨冊複習。全庫 1,401 題，月考可抽 1287 題。</p><table style="width:100%;font-size:12px;text-align:center;border-collapse:collapse"><thead><tr><th>科目</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>月考</th><th>跨冊</th></tr></thead><tbody><tr><th>國文</th><td style="padding:3px 0;">32</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">32</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">27</td><td style="padding:3px 0;">170</td><td style="padding:3px 0;">57</td></tr><tr><th>英文</th><td style="padding:3px 0;">36</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">38</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">53</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">19</td><td style="padding:3px 0;">218</td><td style="padding:3px 0;">32</td></tr><tr><th>數學</th><td style="padding:3px 0;">96</td><td style="padding:3px 0;">106</td><td style="padding:3px 0;">97</td><td style="padding:3px 0;">99</td><td style="padding:3px 0;">107</td><td style="padding:3px 0;">95</td><td style="padding:3px 0;">600</td><td style="padding:3px 0;">6</td></tr><tr><th>社會</th><td style="padding:3px 0;">24</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">29</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">14</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">146</td><td style="padding:3px 0;">15</td></tr><tr><th>自然</th><td style="padding:3px 0;">25</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">153</td><td style="padding:3px 0;">4</td></tr></tbody></table><p>英文九下差 1 題。社會合計差 4 題，九下差 6 題。補充內容不列入配額。上冊比對 115 學年、下冊比對 114 學年公開對照表，實際範圍依老師公告。</p><details><summary>本次保留跨冊的 19 題</summary><p>p16-en-6-0-0｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-1｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-2｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-3｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-so-6-15-0｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-1｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-2｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-3｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-18-1｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-2｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-3｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-19-0｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-1｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-2｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-3｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-sc-2-5-0｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-1｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-2｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-3｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p></details></details><details class="update11" id="quota16"><summary>v15.1　舊版統計（歷史紀錄）</summary><p>月考池 980 → 1306 題。117 題中 22 題對應到單冊，剩下 95 題僅供跨冊複習。新增國文 144、社會 80、自然 76、英文 4 題，數學未新增。全庫 1401 題。</p><div style="overflow:auto"><table style="width:100%;min-width:290px;text-align:center;font-size:clamp(10px,2.7vw,12px);border-collapse:collapse;white-space:nowrap"><thead><tr><th>科目</th><th>階段</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>合計</th><th>未定</th></tr></thead><tbody><tr style="background:#f4f6fc;color:#152949"><td>國文</td><td>補前</td><td>4</td><td>1</td><td>2</td><td>6</td><td>2</td><td>3</td><td>18</td><td>65</td></tr><tr style="background:#d6f4e8;color:#152949"><td>國文</td><td>補後</td><td>32</td><td>25</td><td>28</td><td>32</td><td>26</td><td>27</td><td>170</td><td>57</td></tr><tr style="background:#f4f6fc;color:#152949"><td>英文</td><td>補前</td><td>36</td><td>36</td><td>33</td><td>29</td><td>52</td><td>19</td><td>205</td><td>41</td></tr><tr style="background:#d6f4e8;color:#152949"><td>英文</td><td>補後</td><td>36</td><td>36</td><td>38</td><td>36</td><td>53</td><td>23</td><td>222</td><td>28</td></tr><tr style="background:#f4f6fc;color:#152949"><td>數學</td><td>補前</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#d6f4e8;color:#152949"><td>數學</td><td>補後</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#f4f6fc;color:#152949"><td>社會</td><td>補前</td><td>16</td><td>9</td><td>14</td><td>5</td><td>28</td><td>4</td><td>76</td><td>5</td></tr><tr style="background:#d6f4e8;color:#152949"><td>社會</td><td>補後</td><td>28</td><td>25</td><td>26</td><td>25</td><td>28</td><td>25</td><td>157</td><td>4</td></tr><tr style="background:#f4f6fc;color:#152949"><td>自然</td><td>補前</td><td>13</td><td>7</td><td>18</td><td>11</td><td>19</td><td>13</td><td>81</td><td>0</td></tr><tr style="background:#d6f4e8;color:#152949"><td>自然</td><td>補後</td><td>25</td><td>27</td><td>26</td><td>27</td><td>27</td><td>25</td><td>157</td><td>0</td></tr></tbody></table></div><p>合計只計可抽取的月考題。每科至少 150 題、各冊至少 20 題。新題均為自編，解析附取材依據。國文及社會上冊依 115 學年、下冊參照 114 學年公開對照表，實際段考以校方公告為準。</p><details><summary>跨冊保留清單（95 題）</summary><p><b>英文 e-05</b>　公告時間判讀<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-06</b>　公告細節查證<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-07</b>　條件句與替代方案<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-08</b>　辨別事實與意見<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-09</b>　聽力位置與時態轉折<br>自編聽力兼考過去與現在方位，無對應課文</p><p><b>英文 e-10</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-19</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-31</b>　聽力計畫變更<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 port-12</b>　聽力・到達時間<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-16</b>　辨別事實與意見<br>判別事實與意見屬跨冊閱讀策略</p><p><b>英文 e-21</b>　海報與時刻表綜合判讀<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-22</b>　推論條件與限制<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-23</b>　主旨與對象判斷<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-24</b>　長篇書信事件排序<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-25</b>　時間推論<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-26</b>　代名詞指涉與態度<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-27</b>　聽力數字與價格<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 em-04</b>　英聽價格計算<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 e-30</b>　聽力偏好與轉折<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 e-32</b>　聽力建議與回應<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-16</b>　英聽條件推論<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-11</b>　公告資訊判讀<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 em-12</b>　閱讀推論<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 port-8</b>　閱讀因果<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-9</b>　條件與期限<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-10</b>　觀點比較<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-11</b>　聽力・會合地點<br>集合地點僅考大門位置，未涉及路線指引</p><p><b>英文 port-13</b>　聽力・購物目的<br>購物目的聽力，無特定課節錨點</p><p><b>數學 plus-215</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-323</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-431</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-539</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-647</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 port-31</b>　無條件進位與最低運費<br>整數除法、進位與運費的跨年級應用</p><p><b>國文 c-01</b>　轉折與文意主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-14</b>　轉折句判讀<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 cm-09</b>　句子主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 port-7</b>　文意轉折<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 wx-11</b>　同一事件的兩面性<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-02</b>　論證與對比手法<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-10</b>　比較兩段觀點差異<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-03</b>　譬喻的喻體與本體<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 cm-02</b>　修辭判讀<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 c-05</b>　成語語境誤用辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 cm-01</b>　成語用字辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 wx-13</b>　成語「言簡意賅」<br>成語字形或用法不限定特定一冊</p><p><b>國文 c-06</b>　短文推論與證據<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-07</b>　人物態度轉變<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-08</b>　寓意延伸<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-15</b>　文言實詞與文意理解<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-16</b>　文言對話與人物觀點<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-17</b>　文言時間詞與語境<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-18</b>　議論文論點判讀<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-19</b>　詞句深層含義<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-20</b>　寫作策略與結構<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-21</b>　感官摹寫與景物<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-22</b>　人物情懷推論<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-23</b>　修辭辨識：聽覺與嗅覺<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-24</b>　文言寓意比較<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-25</b>　多音字「鮮」與文意<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-26</b>　錯別字辨析<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-27</b>　語病與冗詞<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-29</b>　文言一詞多義「故」<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 cm-03</b>　一詞多義與語境<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 c-32</b>　多音字辨析<br>多音字組合來自多個語境，無指定篇目</p><p><b>國文 c-33</b>　論說文舉例效力<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 cm-14</b>　邏輯謬誤<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 wx-9</b>　引述異見與反駁<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 c-34</b>　新詩意象解讀<br>自編新詩，無法指定某冊詩選</p><p><b>國文 c-35</b>　古詩季節判讀<br>蘇軾贈劉景文，未找到南一六冊對應篇章</p><p><b>國文 c-38</b>　小說視角辨析<br>自編小說視角題，不能因文類就歸九下</p><p><b>國文 c-40</b>　邏輯推論：必要與充分<br>公告條件及例外的跨冊推論</p><p><b>國文 wx-7</b>　告示中的例外條件<br>公告條件及例外的跨冊推論</p><p><b>國文 c-42</b>　句子重組與脈絡<br>句序銜接屬跨冊寫作能力</p><p><b>國文 cm-05</b>　古今詞義「顏色」<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-06</b>　主旨寓意<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-11</b>　議論證據<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-12</b>　論點與情境應用<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-15</b>　跨文本比較<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-16</b>　寫作策略<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-18</b>　語氣判讀<br>反詰語氣在多冊出現</p><p><b>國文 wx-6</b>　先憂後樂的胸襟<br>岳陽樓記未見於本次對照的南一目次</p><p><b>國文 wx-8</b>　結構助詞「之」<br>醉翁亭記與赤壁賦跨篇語法辨析</p><p><b>國文 wx-10</b>　物件與人物情感<br>自編門牌故事，無課文錨點</p><p><b>國文 wx-12</b>　對偶與句式結構<br>句式對偶不等於九上對聯規則</p><p><b>國文 port-1</b>　敘事線索<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-2</b>　態度轉折<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-3</b>　跨段推論<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-4</b>　文言實詞「直」<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-5</b>　因果推論<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-6</b>　人物評價<br>渡橋自編文言題組，未對應指定篇章</p><p><b>社會 s-34</b>　外部效果（外部成本）<br>外部成本與九上資源分配相關，未核到該版明列此概念</p><p><b>社會 port-14</b>　長條圖的最大值<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-15</b>　往返人次的差額<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-16</b>　圖表推論的限制<br>交通人次圖表只考數據推讀，無特定社會科章節</p></details></details><details class="update11"><summary>v15　六王狂暴進化</summary><p>每位守關王都有全新的第三型態和專屬招式。首度降至 25% 時，答對會格擋狂暴必殺技，接下來答錯才會受傷。圖鑑可自由重播，保留原題庫及進度。</p><button type="button" class="rpg-btn navy" id="review15">觀看六王狂暴圖鑑</button></details><details class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
+      </div><div class="volume11"><div class="vol-row153"><label>🎼 配樂音量<input type="range" min="0" max="100" id="musicVol"><span class="vol-pct153" id="musicVolPct">52%</span></label><label>⚔️ 音效音量<input type="range" min="0" max="100" id="fxVol"><span class="vol-pct153" id="fxVolPct">65%</span></label><button id="mute11" type="button">全部靜音</button></div><div class="bgm-status153" id="bgmStatus153">目前曲目：大廳・星燈晨光流行（點擊畫面後啟動）</div></div><details id="update154" open class="update11"><summary>v15.4　熱血動漫搖滾配樂・專屬主題動機・擊破演出・連對提早擊破</summary><p><strong>1. 專屬「彰化星燈」熱血動漫搖滾配樂（StarScore v15.4）：</strong>全面告別復古遊戲感！以原創 8 音主題動機（<code>[0,4,3,2,4,7,6,4]</code>）貫穿大廳、小怪、菁英、BOSS、覺醒、勝利與失敗。編制改採<strong>真空管過載電吉他 riff／主奏、合成器貝斯與現代鼓組（大鼓／小鼓／hi-hat／筒鼓／銅鈸）</strong>，弦樂與銅管退居磅礡鋪底不主導；半血覺醒升調 +3 半音、加速至 <strong>168 BPM 並啟動雙踏大鼓</strong>＋合唱吶喊墊！7 首循環曲皆 ≥ 60 秒且具 A-B-A 段落變化，零復古 8-bit 方波。</p><p><strong>2. 敵人擊破演出（≤ 1.2 秒・可點畫面跳過）：</strong>小怪／菁英輪替<strong>「灰飛煙滅」（粒子灰燼消散）</strong>或<strong>「打飛走」（旋轉噴射＋彗星拖尾）</strong>；BOSS 擊破為加強版（<strong>慢動作聚光＋雙重衝擊波＋大量金色灰飛煙滅</strong>）。</p><p><strong>3. 連對提早擊破：</strong>小怪段連對 3 題提早擊破進菁英、菁英段連對 3 題提早擊破進 BOSS（剩餘題目照常計分，結算加發提早擊破獎勵；答錯歸零；BOSS 段不提早）。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，使用過載塑形與現代鼓組合成，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p><div style="font-size:12px;font-weight:700;margin-top:6px;">試聽現代熱血配樂（點擊後啟動音訊）：</div><div class="audition153" id="bgmAudition153"><button type="button" data-audition="map">大廳流行</button><button type="button" data-audition="mob">小怪流行搖滾</button><button type="button" data-audition="elite">菁英電音搖滾</button><button type="button" data-audition="boss">BOSS熱血搖滾</button><button type="button" data-audition="boss_rage">半血雙踏狂暴</button><button type="button" data-audition="win">勝利熱血凱旋</button><button type="button" data-audition="fail">失敗餘燼吉他</button><button type="button" data-audition="shop">商店輕快原音</button><button type="button" data-audition="mock">模擬考柔琴</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">試聽音效：</div><div class="sfx-row153" id="sfxAudition153"><button type="button" data-sfx="swing">揮擊</button><button type="button" data-sfx="hit">命中</button><button type="button" data-sfx="crit">暴擊</button><button type="button" data-sfx="break">破防</button><button type="button" data-sfx="ko">擊破</button><button type="button" data-sfx="level">升級</button><button type="button" data-sfx="capture">佔領</button><button type="button" data-sfx="gacha">扭蛋</button><button type="button" data-sfx="gacha_ssr">SSR大獎</button></div><div style="font-size:12px;font-weight:700;margin-top:6px;">預覽擊破演出：</div><div class="sfx-row153" id="koDemo154"><button type="button" data-ko-demo="ash">灰飛煙滅</button><button type="button" data-ko-demo="launch">打飛走</button><button type="button" data-ko-demo="boss">BOSS加強版</button></div><div class="ko-demo-box154" id="koDemoBox154"><div class="ko-demo-dummy154" id="koDemoDummy154">敵</div></div></details><details id="update153" class="update11"><summary>v15.3　原創交響配樂・動態混音・打擊音效重製</summary><p><strong>1. 全原創 Web Audio 交響合成引擎：</strong>導入立體聲合成音樂廳殘響（ConvolverNode IR ~2.2s）、動態壓縮限制器與左右聲像擺位，含弦樂分部（小提琴 I/II、中提琴、大提琴、低音提琴）、銅管（法國號／小號／低音銅管）、木管（長笛／雙簧管）、合唱墊（Aah/Ooh 雙共振峰）、豎琴、鋼琴與定音鼓／大鼓／小鼓／鈸。完全原創旋律，未使用任何有版權音樂。</p><p><strong>2. 九大獨立場景曲目（循環曲皆 ≥ 60 秒・A-B-A' 段落變化）：</strong>大廳（70.0s）、小怪撥弦（61.9s）、菁英銅管低音（65.5s）、首領全交響（70.6s）、半血覺醒升調 +3 半音加速至 152 BPM 齊奏（63.2s）、商店豎琴（65.5s）、模擬考專注鋼琴（63.2s），以及勝利銅管凱旋／失敗低弦下行單次樂章。</p><p><strong>3. 動態混音與音效重製：</strong>Combo 連對逐層疊加（+1 層）、答錯逐層抽掉（-1 層）；BOSS 殘血（≤25%／第三型態）與玩家危急（≤32%）觸發心跳鼓；重製揮擊、命中、暴擊、破防、擊破、升級、佔領與扭蛋等 18 種音效。英聽播放自動將配樂降至 12%，音量與靜音記憶於本機。保留全部 1,401 題庫與所有既有系統。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，層次與空間感大幅優於單音循環，但<strong>不等同真人錄製交響樂團音源取樣庫</strong>。</p></details><details id="quota17" class="update11"><summary>v15.2　逐題校訂與月考範圍</summary><p>複核新增 304 題。278 題留原冊，7 題改冊，19 題僅供跨冊複習。全庫 1,401 題，月考可抽 1287 題。</p><table style="width:100%;font-size:12px;text-align:center;border-collapse:collapse"><thead><tr><th>科目</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>月考</th><th>跨冊</th></tr></thead><tbody><tr><th>國文</th><td style="padding:3px 0;">32</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">32</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">27</td><td style="padding:3px 0;">170</td><td style="padding:3px 0;">57</td></tr><tr><th>英文</th><td style="padding:3px 0;">36</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">38</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">53</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">19</td><td style="padding:3px 0;">218</td><td style="padding:3px 0;">32</td></tr><tr><th>數學</th><td style="padding:3px 0;">96</td><td style="padding:3px 0;">106</td><td style="padding:3px 0;">97</td><td style="padding:3px 0;">99</td><td style="padding:3px 0;">107</td><td style="padding:3px 0;">95</td><td style="padding:3px 0;">600</td><td style="padding:3px 0;">6</td></tr><tr><th>社會</th><td style="padding:3px 0;">24</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">29</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">14</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">146</td><td style="padding:3px 0;">15</td></tr><tr><th>自然</th><td style="padding:3px 0;">25</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">153</td><td style="padding:3px 0;">4</td></tr></tbody></table><p>英文九下差 1 題。社會合計差 4 題，九下差 6 題。補充內容不列入配額。上冊比對 115 學年、下冊比對 114 學年公開對照表，實際範圍依老師公告。</p><details><summary>本次保留跨冊的 19 題</summary><p>p16-en-6-0-0｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-1｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-2｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-3｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-so-6-15-0｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-1｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-2｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-3｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-18-1｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-2｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-3｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-19-0｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-1｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-2｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-3｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-sc-2-5-0｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-1｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-2｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-3｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p></details></details><details class="update11" id="quota16"><summary>v15.1　舊版統計（歷史紀錄）</summary><p>月考池 980 → 1306 題。117 題中 22 題對應到單冊，剩下 95 題僅供跨冊複習。新增國文 144、社會 80、自然 76、英文 4 題，數學未新增。全庫 1401 題。</p><div style="overflow:auto"><table style="width:100%;min-width:290px;text-align:center;font-size:clamp(10px,2.7vw,12px);border-collapse:collapse;white-space:nowrap"><thead><tr><th>科目</th><th>階段</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>合計</th><th>未定</th></tr></thead><tbody><tr style="background:#f4f6fc;color:#152949"><td>國文</td><td>補前</td><td>4</td><td>1</td><td>2</td><td>6</td><td>2</td><td>3</td><td>18</td><td>65</td></tr><tr style="background:#d6f4e8;color:#152949"><td>國文</td><td>補後</td><td>32</td><td>25</td><td>28</td><td>32</td><td>26</td><td>27</td><td>170</td><td>57</td></tr><tr style="background:#f4f6fc;color:#152949"><td>英文</td><td>補前</td><td>36</td><td>36</td><td>33</td><td>29</td><td>52</td><td>19</td><td>205</td><td>41</td></tr><tr style="background:#d6f4e8;color:#152949"><td>英文</td><td>補後</td><td>36</td><td>36</td><td>38</td><td>36</td><td>53</td><td>23</td><td>222</td><td>28</td></tr><tr style="background:#f4f6fc;color:#152949"><td>數學</td><td>補前</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#d6f4e8;color:#152949"><td>數學</td><td>補後</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#f4f6fc;color:#152949"><td>社會</td><td>補前</td><td>16</td><td>9</td><td>14</td><td>5</td><td>28</td><td>4</td><td>76</td><td>5</td></tr><tr style="background:#d6f4e8;color:#152949"><td>社會</td><td>補後</td><td>28</td><td>25</td><td>26</td><td>25</td><td>28</td><td>25</td><td>157</td><td>4</td></tr><tr style="background:#f4f6fc;color:#152949"><td>自然</td><td>補前</td><td>13</td><td>7</td><td>18</td><td>11</td><td>19</td><td>13</td><td>81</td><td>0</td></tr><tr style="background:#d6f4e8;color:#152949"><td>自然</td><td>補後</td><td>25</td><td>27</td><td>26</td><td>27</td><td>27</td><td>25</td><td>157</td><td>0</td></tr></tbody></table></div><p>合計只計可抽取的月考題。每科至少 150 題、各冊至少 20 題。新題均為自編，解析附取材依據。國文及社會上冊依 115 學年、下冊參照 114 學年公開對照表，實際段考以校方公告為準。</p><details><summary>跨冊保留清單（95 題）</summary><p><b>英文 e-05</b>　公告時間判讀<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-06</b>　公告細節查證<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-07</b>　條件句與替代方案<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-08</b>　辨別事實與意見<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-09</b>　聽力位置與時態轉折<br>自編聽力兼考過去與現在方位，無對應課文</p><p><b>英文 e-10</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-19</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-31</b>　聽力計畫變更<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 port-12</b>　聽力・到達時間<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-16</b>　辨別事實與意見<br>判別事實與意見屬跨冊閱讀策略</p><p><b>英文 e-21</b>　海報與時刻表綜合判讀<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-22</b>　推論條件與限制<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-23</b>　主旨與對象判斷<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-24</b>　長篇書信事件排序<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-25</b>　時間推論<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-26</b>　代名詞指涉與態度<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-27</b>　聽力數字與價格<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 em-04</b>　英聽價格計算<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 e-30</b>　聽力偏好與轉折<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 e-32</b>　聽力建議與回應<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-16</b>　英聽條件推論<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-11</b>　公告資訊判讀<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 em-12</b>　閱讀推論<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 port-8</b>　閱讀因果<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-9</b>　條件與期限<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-10</b>　觀點比較<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-11</b>　聽力・會合地點<br>集合地點僅考大門位置，未涉及路線指引</p><p><b>英文 port-13</b>　聽力・購物目的<br>購物目的聽力，無特定課節錨點</p><p><b>數學 plus-215</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-323</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-431</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-539</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-647</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 port-31</b>　無條件進位與最低運費<br>整數除法、進位與運費的跨年級應用</p><p><b>國文 c-01</b>　轉折與文意主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-14</b>　轉折句判讀<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 cm-09</b>　句子主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 port-7</b>　文意轉折<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 wx-11</b>　同一事件的兩面性<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-02</b>　論證與對比手法<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-10</b>　比較兩段觀點差異<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-03</b>　譬喻的喻體與本體<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 cm-02</b>　修辭判讀<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 c-05</b>　成語語境誤用辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 cm-01</b>　成語用字辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 wx-13</b>　成語「言簡意賅」<br>成語字形或用法不限定特定一冊</p><p><b>國文 c-06</b>　短文推論與證據<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-07</b>　人物態度轉變<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-08</b>　寓意延伸<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-15</b>　文言實詞與文意理解<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-16</b>　文言對話與人物觀點<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-17</b>　文言時間詞與語境<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-18</b>　議論文論點判讀<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-19</b>　詞句深層含義<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-20</b>　寫作策略與結構<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-21</b>　感官摹寫與景物<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-22</b>　人物情懷推論<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-23</b>　修辭辨識：聽覺與嗅覺<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-24</b>　文言寓意比較<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-25</b>　多音字「鮮」與文意<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-26</b>　錯別字辨析<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-27</b>　語病與冗詞<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-29</b>　文言一詞多義「故」<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 cm-03</b>　一詞多義與語境<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 c-32</b>　多音字辨析<br>多音字組合來自多個語境，無指定篇目</p><p><b>國文 c-33</b>　論說文舉例效力<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 cm-14</b>　邏輯謬誤<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 wx-9</b>　引述異見與反駁<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 c-34</b>　新詩意象解讀<br>自編新詩，無法指定某冊詩選</p><p><b>國文 c-35</b>　古詩季節判讀<br>蘇軾贈劉景文，未找到南一六冊對應篇章</p><p><b>國文 c-38</b>　小說視角辨析<br>自編小說視角題，不能因文類就歸九下</p><p><b>國文 c-40</b>　邏輯推論：必要與充分<br>公告條件及例外的跨冊推論</p><p><b>國文 wx-7</b>　告示中的例外條件<br>公告條件及例外的跨冊推論</p><p><b>國文 c-42</b>　句子重組與脈絡<br>句序銜接屬跨冊寫作能力</p><p><b>國文 cm-05</b>　古今詞義「顏色」<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-06</b>　主旨寓意<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-11</b>　議論證據<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-12</b>　論點與情境應用<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-15</b>　跨文本比較<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-16</b>　寫作策略<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-18</b>　語氣判讀<br>反詰語氣在多冊出現</p><p><b>國文 wx-6</b>　先憂後樂的胸襟<br>岳陽樓記未見於本次對照的南一目次</p><p><b>國文 wx-8</b>　結構助詞「之」<br>醉翁亭記與赤壁賦跨篇語法辨析</p><p><b>國文 wx-10</b>　物件與人物情感<br>自編門牌故事，無課文錨點</p><p><b>國文 wx-12</b>　對偶與句式結構<br>句式對偶不等於九上對聯規則</p><p><b>國文 port-1</b>　敘事線索<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-2</b>　態度轉折<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-3</b>　跨段推論<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-4</b>　文言實詞「直」<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-5</b>　因果推論<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-6</b>　人物評價<br>渡橋自編文言題組，未對應指定篇章</p><p><b>社會 s-34</b>　外部效果（外部成本）<br>外部成本與九上資源分配相關，未核到該版明列此概念</p><p><b>社會 port-14</b>　長條圖的最大值<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-15</b>　往返人次的差額<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-16</b>　圖表推論的限制<br>交通人次圖表只考數據推讀，無特定社會科章節</p></details></details><details class="update11"><summary>v15　六王狂暴進化</summary><p>每位守關王都有全新的第三型態和專屬招式。首度降至 25% 時，答對會格擋狂暴必殺技，接下來答錯才會受傷。圖鑑可自由重播，保留原題庫及進度。</p><button type="button" class="rpg-btn navy" id="review15">觀看六王狂暴圖鑑</button></details><details class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
       <label class="toggle-row">
         <span>🏴‍☠️ 海上餐廳使用上傳概念圖（魯夫與夥伴）</span>
         <input type="checkbox" id="opt-use-concept" checked />
@@ -8710,6 +8734,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
   let motionEnabled = true;
   let activeTimers = [];
   let isPlaying = false;
+  let koFinishFn = null, koSkipBtn = null, lastKoStyle = "launch";
 
   let particles = [];
   let ambientParticles = [];
@@ -9181,15 +9206,38 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
     return isLongRange ? Math.round(full * 0.55) : full;
   }
 
+  function spawnAshBurst(px, py, count = 72, golden = false) {
+    const cols = golden ? ["#fef08a", "#f59e0b", "#ef4444", "#475569", "#1e293b", "#ffffff"] : ["#1e293b", "#475569", "#94a3b8", "#f97316", "#fde047"];
+    for (let i = 0; i < count; i++) {
+      particles.push({ x: px + rand(-36, 36), y: py + rand(-48, 42), vx: rand(10, 145), vy: rand(-155, -25), life: 0, maxLife: rand(0.42, 0.85), size: rand(3, golden ? 9 : 7), gravity: -85, color: cols[i % cols.length], shape: i % 5 === 0 ? "star" : "sq" });
+    }
+  }
+  function spawnLaunchTrail(px, py) {
+    const cols = ["#fef08a", "#38bdf8", "#fb923c", "#ffffff"];
+    for (let i = 0; i < 48; i++) {
+      const frac = i / 48;
+      particles.push({ x: px + frac * 310 + rand(-12, 12), y: py - frac * 170 + rand(-12, 12), vx: rand(-60, 40), vy: rand(-40, 40), life: -frac * 0.14, maxLife: rand(0.28, 0.56), size: rand(4, 13 * (1 - frac * 0.5)), gravity: 15, color: cols[i % cols.length], shape: i % 4 === 0 ? "star" : "puff" });
+    }
+    spawnPixelBurst(Math.min(width - 18, px + 260), Math.max(20, py - 125), ["#ffffff", "#fef08a", "#38bdf8"], 14, 90, 220, 40, 8, "star");
+  }
+  function removeKoSkipPill() { if (koSkipBtn) { koSkipBtn.remove(); koSkipBtn = null; } }
+  function showKoSkipPill() {
+    removeKoSkipPill();
+    const st = document.getElementById("battle-stage"); if (!st) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "ko-skip-pill154"; b.textContent = "點擊跳過演出 ▸▸";
+    b.onclick = (e) => { e.stopPropagation(); window.BattleFX.skip(); };
+    st.appendChild(b); koSkipBtn = b;
+  }
   function clearActorAnimClasses() {
     ["actor-hero", "actor-boss"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
-        el.style.transform = "";
-        el.style.transition = "";
-        el.classList.remove("is-windup", "is-hurt", "is-ko", "is-hitstop", "is-gear2", "is-gear3", "is-ult", "is-nen", "is-godspeed");
+        el.style.transform = ""; el.style.transition = "";
+        el.classList.remove("is-windup", "is-hurt", "is-ko", "is-ko-ash", "is-ko-launch", "is-hitstop", "is-gear2", "is-gear3", "is-ult", "is-nen", "is-godspeed");
       }
     });
+    document.getElementById("battle-stage")?.classList.remove("is-boss-slowmo");
+    removeKoSkipPill();
   }
 
   /* ---- Public MRPG API ---- */
@@ -9208,6 +9256,16 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
     setPose(role, pose) { setActorPose(role, pose); },
 
     isBusy() { return isPlaying || window.BossPhase.busy; },
+    skip() {
+      if (!koFinishFn) return false;
+      activeTimers.forEach((id) => clearTimeout(id));
+      activeTimers = [];
+      const fn = koFinishFn; koFinishFn = null;
+      removeKoSkipPill();
+      document.getElementById("battle-stage")?.classList.remove("is-boss-slowmo");
+      fn();
+      return true;
+    },
 
     playHeroAttack(opts = {}) {
       opts={...opts};contact(opts,false);
@@ -9222,6 +9280,8 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
       const targetPt = getActorImpactXY("boss");
 
       const finish = () => {
+        if (koFinishFn === finish) koFinishFn = null;
+        removeKoSkipPill();
         isPlaying = false;
         setActorPose("hero", opts.heroIsKO ? "ko" : "idle");
         setActorPose("boss", isKO || opts.bossIsKO ? "ko" : "idle");
@@ -9370,39 +9430,57 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
 
         setActorPose("boss", isKO ? "ko" : "hurt");
         if (boss) {
-          boss.classList.add(isKO ? "is-ko" : "is-hurt");
-          boss.style.transition = opts.dramatic?"transform 255ms ease-out":"transform 95ms ease-out";
-          const knock = tier >= 4 ? 32 : tier === 3 ? 24 : 18;
-          boss.style.transform = isKO ? `translateX(${knock + 10}px) rotate(10deg)` : `translateX(${knock}px) rotate(5deg)`;
+          if (isKO) {
+            koFinishFn = finish;
+            showKoSkipPill();
+            const stageEl = document.getElementById("battle-stage");
+            if (opts.bossFinalKO) {
+              stageEl?.classList.add("is-boss-slowmo");
+              spawnShockRing(ip.x, ip.y, "#fde047", 170, 0.46, 9);
+              spawnShockRing(ip.x, ip.y, "#ef4444", 125, 0.36, 6);
+              spawnShockRing(ip.x, ip.y, "#ffffff", 90, 0.28, 4);
+              schedule(() => { boss.classList.add("is-ko-ash"); spawnAshBurst(ip.x, ip.y, 130, true); }, 160);
+            } else {
+              const chosenStyle = opts.koStyle || (lastKoStyle = lastKoStyle === "ash" ? "launch" : "ash");
+              boss.dataset.koStyle = chosenStyle;
+              if (chosenStyle === "launch") { boss.classList.add("is-ko-launch"); spawnLaunchTrail(ip.x, ip.y); }
+              else { boss.classList.add("is-ko-ash"); spawnAshBurst(ip.x, ip.y, 76, false); }
+            }
+          } else {
+            boss.classList.add("is-hurt");
+            boss.style.transition = opts.dramatic?"transform 255ms ease-out":"transform 95ms ease-out";
+            const knock = tier >= 4 ? 32 : tier === 3 ? 24 : 18;
+            boss.style.transform = `translateX(${knock}px) rotate(5deg)`;
+          }
         }
 
         if (opts.onImpact) opts.onImpact();
-      }, 340);
+      }, 300);
 
-      // PHASE 4: JUMP BACK ARC (470 - 1040ms)
+      // PHASE 4: JUMP BACK ARC (all KO cinematics <= 1.2s!)
       schedule(() => {
         if (hero) {
-          hero.style.transition = "transform 220ms cubic-bezier(0.2, 0.85, 0.4, 1)";
-          hero.style.transform = `translateX(${Math.round(dashPx * 0.42)}px) translateY(-38px) scale(0.98)`;
+          hero.style.transition = "transform 200ms cubic-bezier(0.2, 0.85, 0.4, 1)";
+          hero.style.transform = `translateX(${Math.round(dashPx * 0.42)}px) translateY(-34px) scale(0.98)`;
         }
         if (boss && !isKO) {
-          boss.style.transition = "transform 240ms ease-out";
+          boss.style.transition = "transform 220ms ease-out";
           boss.style.transform = "";
           boss.classList.remove("is-hurt");
         }
-      }, opts.dramatic?695:555);
+      }, opts.bossFinalKO ? 620 : isKO ? 520 : (opts.dramatic ? 695 : 555));
 
       schedule(() => {
         setActorPose("hero", opts.heroIsKO ? "ko" : "idle");
         if (hero) {
-          hero.style.transition = "transform 240ms cubic-bezier(0.3, 0.9, 0.4, 1)";
+          hero.style.transition = "transform 220ms cubic-bezier(0.3, 0.9, 0.4, 1)";
           hero.style.transform = "";
         }
         const hp = getActorImpactXY("hero");
         spawnPixelBurst(hp.x, hp.y + 52, ["#f1e4bf", "#ffffff"], 7, 30, 95, 160, 4);
-      }, opts.dramatic?885:750);
+      }, opts.bossFinalKO ? 840 : isKO ? 700 : (opts.dramatic ? 885 : 750));
 
-      schedule(finish, opts.dramatic?1150:1020);
+      schedule(() => { koFinishFn = null; removeKoSkipPill(); document.getElementById("battle-stage")?.classList.remove("is-boss-slowmo"); finish(); }, opts.bossFinalKO ? 1150 : isKO ? 950 : (opts.dramatic ? 1150 : 1020));
     },
 
     playBossAttack(opts = {}) {
@@ -11581,7 +11659,7 @@ for(const q of [{"prompt":"選出語意與語法都正確的片語｜The bridge 
   const PROFILES_META_KEY = "changhua_starlantern_v12_profiles";
   const TERRITORY_STORE_KEY = "changhua_starlantern_v12_territories";
   const LEADERBOARD_STORE_KEY = "changhua_starlantern_v12_leaderboard";
-  const APP_VERSION = "v15.3";
+  const APP_VERSION = "v15.4";
   const FOURTEEN_DAYS_MS = 14 * 86400000;
   const ONE_DAY_MS = 24 * 3600000;
   const HERO_MAX_HP = 100;
@@ -12199,13 +12277,13 @@ function form(b){
  return {ready:true,name:b.bossDisplayName,avatar:idle,idle,attack:CREW_IMAGES[i+1],hurt:idle,ko:idle,scale:b.wave?1.05:.89}
 }
 function init(b){
- b.waveVersion=13;b.stageCoins13=0;b.dailyCoins13=0;b.first=[];b.paid=[];b.picked={};b.originalName=towns[num(b)].bossName;
+ b.waveVersion=13;b.stageCoins13=0;b.dailyCoins13=0;b.first=[];b.paid=[];b.picked={};b.earlyKoWaves={};b.earlyKoPaid={};b.earlyKoReward={xp:0,coins:0,waves:[]};b.originalName=towns[num(b)].bossName;
  count(b);
  enter(b,0)
 }
-function enter(b,w){
+function enter(b,w,nextIdx){
  const r=row(b),st=getBossStats(b.townId);
- Object.assign(b,{wave:w,index:starts[w],bossAwakened:false,phase13:1,pending13:null,afterKO:false,lastBossSkill:'',bossDisplayName:w===2?b.originalName:r[w*3+1],bossAtk:[10,18,st.atk][w],bossMaxHp:[18,28,48+num(b)*2][w],customBossMove:w===2?st.moveName:r[w*3+3],bossFxTheme:w===2?st.fxTheme:['spear','claw','sand','thunder','string','kanabo'][num(b)],intro:w!==0,awaitingNext:false,quote:'',retry:false});
+ Object.assign(b,{wave:w,index:typeof nextIdx==='number'?nextIdx:starts[w],waveStreak:0,earlyKoPending:false,earlyKoJustTriggered:false,bossAwakened:false,phase13:1,pending13:null,afterKO:false,lastBossSkill:'',bossDisplayName:w===2?b.originalName:r[w*3+1],bossAtk:[10,18,st.atk][w],bossMaxHp:[18,28,48+num(b)*2][w],customBossMove:w===2?st.moveName:r[w*3+3],bossFxTheme:w===2?st.fxTheme:['spear','claw','sand','thunder','string','kanabo'][num(b)],intro:w!==0,awaitingNext:false,quote:'',retry:false});
  b.bossHp=b.bossMaxHp;
  const q=currentQuestionObj(b);b.timeLeft=b.timeLimit=q.passageBody?120:q.svgKey||w===2?90:45
 }
@@ -12240,16 +12318,35 @@ function restart(b){
  b.answers.length=start;
  for(let i=start;i<end;i++)delete b.checked?.[String(i)];
  Object.assign(b.optionOrders,learn.mix(b.deck.slice(start,end).map(id=>findQuestionAnywhere(b.subject,id))));
- b.heroHp=b.heroMaxHp;b.usedBonusThisQ=false;
+ b.heroHp=b.heroMaxHp;b.usedBonusThisQ=false;b.waveStreak=0;b.earlyKoPending=false;b.earlyKoJustTriggered=false;
  enter(b,w);saveState();renderBattle()
+}
+function streakBreak(b,isCorrect){
+ if(!active(b))return false;
+ b.earlyKoWaves??={};b.earlyKoPaid??={};b.earlyKoReward??={xp:0,coins:0,waves:[]};
+ if(!isCorrect){b.waveStreak=0;b.earlyKoJustTriggered=false;return false}
+ b.waveStreak=(b.waveStreak||0)+1;
+ if(b.wave>=2)return false;
+ if(b.waveStreak>=3&&!b.earlyKoWaves[b.wave]){
+  b.earlyKoWaves[b.wave]=true;b.earlyKoJustTriggered=true;b.earlyKoPending=true;
+  if(!b.earlyKoPaid[b.wave]){
+   b.earlyKoPaid[b.wave]=true;
+   const coins=b.wave?2:1,rawXp=b.wave?30:20;
+   pay(coins);const paidXp=gain(b,rawXp);
+   b.earlyKoReward.xp+=paidXp;b.earlyKoReward.coins+=coins;b.earlyKoReward.waves.push(levels[b.wave]);
+  }
+  return true;
+ }
+ return false;
 }
 function step(b){
  if(!active(b))return false;
- if(defeated(b)){b.retry=true;saveState();restart(b);return true}
- if(b.index!==ends[b.wave])return false;
+ if(defeated(b)&&!b.earlyKoPending){b.retry=true;saveState();restart(b);return true}
+ if(!b.earlyKoPending&&b.index!==ends[b.wave])return false;
  if(b.wave===2)return false;
  if(b.wave===1&&learn.debt().length){learn.remediate(()=>step(b));return true}
- b.usedBonusThisQ=false;enter(b,b.wave+1);saveState();renderBattle();return true
+ const targetIdx=b.earlyKoPending&&b.index+1<starts[b.wave+1]?b.index+1:starts[b.wave+1];
+ b.usedBonusThisQ=false;enter(b,b.wave+1,targetIdx);saveState();renderBattle();return true
 }
 function mark(b,sub,q,ok){
  if(!active(b))return true;
@@ -12286,12 +12383,12 @@ function note(card,b){
  if(!active(b))return;
  const next=card.querySelector('#btn-next-q');
  if(defeated(b))next.textContent='訂正後重打'+levels[b.wave]+'段';
- else if(b.index===ends[b.wave]&&b.wave!==2)next.textContent='迎戰'+levels[b.wave+1]+' →';
+ else if((b.earlyKoPending||b.index===ends[b.wave])&&b.wave!==2)next.textContent=(b.earlyKoPending?'⚡ 提前迎戰':'迎戰')+levels[b.wave+1]+' →';
  if(b.quote||b.prize){
  let el=document.createElement('div');el.className='loot-text';el.textContent=(b.wave===2&&b.quote?b.originalName+'「'+b.quote+'」':b.quote)+' '+(b.prize||'');card.prepend(el)
  }
 }
-return {defeatLine:b=>active(b)?row(b)[12]:"守關王已倒下",daily,activity,mark,hit,damage,step,count,subjects,init,form,active,openScene,levels,logWin,lamp,factor,gain,dashboard,note,ends,isDiminished};
+return {defeatLine:b=>active(b)?row(b)[12]:"守關王已倒下",daily,activity,mark,hit,damage,streakBreak,step,count,subjects,init,form,active,openScene,levels,logWin,lamp,factor,gain,dashboard,note,ends,isDiminished};
 })();
 
 
@@ -12522,19 +12619,20 @@ function saveState() {
     toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
   }
 /* =========================================================
-   彰化星燈遠征隊 — v15.3 原創交響合成配樂與動態音效引擎 (SymScore)
-   100% 原創旋律與和聲，純 Web Audio API 即時合成，無任何版權音樂取樣。
-   - 立體聲合成音樂廳殘響 (ConvolverNode IR ~2.2s) + 動態壓縮限制器 + 聲像擺位
-   - 弦樂分部（小提琴 I/II、中提琴、大提琴、低音提琴）、銅管（法國號/小號/低音銅管）、
-     木管（長笛/雙簧管）、合唱墊（Aah/Ooh 共振峰）、豎琴、鋼琴、定音鼓/大鼓/小鼓/鈸/心跳鼓
-   - 9 組獨立場景曲目，7 首循環曲皆 ≥ 60 秒並具 A-B-A' 段落變化與 4 層以上編制
-   - 動態混音：Combo 連對逐層疊加（+1 層）、答錯逐層抽掉（-1 層）、
-     半血覺醒升調 (+3 半音) 加速齊奏、BOSS 殘血/玩家危急觸發心跳鼓
-   - 英聽自動降音至 12%、音量與靜音記憶、首次點擊解鎖（含 iOS Safari 靜音緩衝）
+   彰化星燈遠征隊 — v15.4 現代熱血動漫戰鬥音樂引擎 (StarScore)
+   100% 原創旋律與編曲，純 Web Audio API 即時合成，無任何動漫原曲或版權音樂。
+   - 專屬「彰化星燈」主題動機 (Leitmotif)：[0,4,3,2,4,7,6,4] 貫穿大廳／小怪／菁英／BOSS／覺醒／勝利
+   - 現代化編制：電吉他破音 riff 與主奏（WaveShaper 真空管過載＋箱體濾波雙聲道）、
+     合成器貝斯、現代鼓組（大鼓／小鼓／閉開 hi-hat／銅鈸／筒鼓，半血雙踏大鼓），
+     弦樂群與銅管僅作磅礡鋪底（不主導旋律），零復古 8-bit 音色
+   - 9 組獨立場景曲目，7 首循環曲皆 ≥ 60 秒且具 A-B-A' 段落變化與 4+ 現代聲部
+   - 動態混音：Combo 連對逐層疊加（+1 層）、答錯抽掉一層（-1 層）、
+     半血覺醒升調 (+3 半音) 加速至 168 BPM＋雙踏大鼓、殘血心跳鼓
+   - 英聽自動降至 12%、音量與靜音記憶、首次點擊解鎖（相容手機 iOS Safari）
    ========================================================= */
 const score = (() => {
   let ctx = null, musicBus = null, fxBus = null, reverbSend = null, dryGain = null, wetGain = null;
-  let layer = null, seq = null, hbTimer = null, noiseBuf = null, voices = null;
+  let layer = null, seq = null, hbTimer = null, noiseBuf = null, voices = null, driveCurve = null, heavyCurve = null;
   let theme = "map", nextTime = 0, step = 0, barCount = 0, town = 0;
   let duck = false, hidden = false, unlocked = false;
   let heat = 0, rage = false, lowHp = false, bossLow = false;
@@ -12543,167 +12641,73 @@ const score = (() => {
   const opt = () => (state && state.settings) ? state.settings : { sound: true, muted: false, musicVol: 52, fxVol: 65 };
   const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
 
-  // Musical scales (semitone offsets)
+  // Scales (semitones)
   const MAJ = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19];
   const MIN = [0, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19];
-  const MIX = [0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19];
-  const HARM = [0, 2, 3, 5, 7, 8, 11, 12, 14, 15, 17, 19];
-
   const deg = (scale, root, d) => root + Math.floor(d / 7) * 12 + scale[((d % 7) + 7) % 7];
 
-  // Original ≥60s multi-section A-B-A' orchestral scores:
-  //   map:       28 * 4 * 60 / 96  = 70.0s
-  //   mob:       32 * 4 * 60 / 124 = 61.9s
-  //   elite:     36 * 4 * 60 / 132 = 65.5s
-  //   boss:      40 * 4 * 60 / 136 = 70.6s
-  //   boss_rage: 40 * 4 * 60 / 152 = 63.2s
-  //   shop:      24 * 4 * 60 / 88  = 65.5s
-  //   mock:      20 * 4 * 60 / 76  = 63.2s
+  // Signature "彰化星燈" Leitmotif (original soaring 8-step anthem hook!)
+  // Same memorable melodic contour woven through Hub, Mob, Elite, BOSS, Rage, Victory & Clean Lament!
+  const MOTIF_A = [0, 4, 3, 2, 4, 7, 6, 4];     // Rising 5th -> step down -> heroic leap to octave -> land on 5th
+  const MOTIF_B = [5, 4, 3, 2, 3, 4, 6, 7];     // Answering phrase driving straight back into the anthem!
+  const MOTIF_CLIMAX = [7, 7, 6, 4, 5, 7, 9, 7]; // Higher chorus apex
+
+  // Original ≥60s A-B-A' modern anime rock/pop scores:
+  //   map:       28 * 4 * 60 / 108 = 62.2s (Warm Modern Pop, G Major)
+  //   mob:       36 * 4 * 60 / 132 = 65.5s (Lively Pop-Rock, A Major)
+  //   elite:     36 * 4 * 60 / 142 = 60.8s (Tense Electro-Rock, C Minor)
+  //   boss:      40 * 4 * 60 / 150 = 64.0s (Hot-Blooded Anime Battle Rock, E Minor)
+  //   boss_rage: 44 * 4 * 60 / 168 = 62.9s (+3 semitones G Minor, Double-Kick!)
+  //   shop:      28 * 4 * 60 / 98  = 68.6s (Breezy Acoustic-Pop, F Major)
+  //   mock:      20 * 4 * 60 / 78  = 61.5s (Low-Distraction Ambient Felt Piano, C Major)
   const SCORES = {
     map: {
-      name: "大廳・星燈冒險序曲", key: "D 大調", bpm: 96, root: 50, scale: MAJ, bars: 28,
-      layers: ["strings_section", "woodwind", "harp", "horn", "timpani"],
-      progA: [0, 4, 5, 3, 0, 5, 2, 4],
-      progB: [3, 4, 2, 5, 3, 4, 0, 4],
-      progC: [0, 3, 4, 0],
-      melA: [
-        [4, 2, 5, 4, 3, 2, 1, null], [2, 3, 4, 6, 4, 2, 1, null],
-        [4, 5, 6, 7, 6, 4, 3, 2],    [3, 2, 1, 2, 4, null, 2, null],
-        [4, 2, 5, 6, 7, 6, 5, 4],    [5, 4, 2, 3, 4, 2, 0, null],
-        [1, 2, 3, 5, 4, 3, 2, 1],    [2, 1, 0, 1, 2, null, 4, null]
-      ],
-      melB: [
-        [6, 7, 8, 7, 6, 5, 4, null], [7, 6, 5, 4, 5, 6, 4, null],
-        [8, 7, 6, 4, 5, 6, 7, null], [6, 5, 4, 3, 2, 1, 0, null],
-        [6, 7, 8, 9, 8, 7, 6, 4],    [5, 6, 7, 6, 4, 2, 4, null],
-        [4, 5, 7, 9, 7, 5, 4, 2],    [4, 3, 2, 1, 4, null, 0, null]
-      ]
+      name: "大廳・星燈晨光流行", key: "G 大調", bpm: 108, root: 55, scale: MAJ, bars: 28,
+      layers: ["motif_lead", "clean_guitar", "warm_pad", "synth_bass", "modern_drums"],
+      progA: [0, 4, 5, 3, 0, 5, 3, 4],     // G - D - Em - C
+      progB: [3, 4, 5, 2, 3, 4, 0, 4],     // C - D - Em - Bm
+      progC: [0, 3, 4, 0]
     },
     mob: {
-      name: "小怪・輕快撥弦行進", key: "G 混合利底亞", bpm: 124, root: 55, scale: MIX, bars: 32,
-      layers: ["pizzicato", "woodwind", "bass", "perc", "horn"],
-      progA: [0, 3, 6, 0, 0, 3, 4, 0],
-      progB: [3, 4, 5, 6, 3, 4, 2, 4],
-      melA: [
-        [4, null, 2, 4, 5, null, 4, 2], [3, null, 5, 7, 6, null, 4, null],
-        [6, 5, 4, 2, 3, null, 1, 2],    [0, null, 2, 4, 2, null, 0, null],
-        [4, 5, 4, 2, 4, null, 6, 7],    [5, null, 3, 5, 7, null, 5, null],
-        [4, 3, 2, 1, 2, 3, 4, null],    [4, null, 2, 1, 0, null, null, null]
-      ],
-      melB: [
-        [7, null, 5, 3, 5, 7, 8, null], [6, null, 4, 2, 4, 6, 7, null],
-        [5, 6, 7, 5, 3, 4, 5, null],    [4, 5, 6, 4, 2, null, 4, null],
-        [7, 8, 7, 5, 3, 5, 7, null],    [6, 7, 6, 4, 2, 4, 6, null],
-        [5, 4, 3, 4, 5, 6, 7, null],    [4, null, 4, 2, 4, null, null, null]
-      ]
+      name: "小怪・疾走流行搖滾", key: "A 大調", bpm: 132, root: 57, scale: MAJ, bars: 36,
+      layers: ["electric_guitar_riff", "motif_lead", "synth_bass", "rock_drums", "backing_strings"],
+      progA: [0, 4, 5, 3, 0, 3, 4, 0],     // A - E - F#m - D
+      progB: [5, 3, 0, 4, 5, 3, 4, 4]      // F#m - D - A - E
     },
     elite: {
-      name: "菁英・銅管低音突擊", key: "A 小調", bpm: 132, root: 57, scale: MIN, bars: 36,
-      layers: ["strings_section", "brass", "bass", "perc", "woodwind", "timpani"],
-      progA: [0, 5, 6, 4, 0, 5, 3, 4],
-      progB: [5, 6, 2, 0, 3, 4, 5, 4],
-      progC: [0, 0, 5, 4],
-      melA: [
-        [0, 0, 4, 3, 2, null, 0, 2], [5, null, 4, 2, 3, null, 4, null],
-        [6, 5, 4, 3, 4, null, 2, 0], [4, null, 3, 2, 1, null, 2, null],
-        [0, 2, 4, 7, 6, 5, 4, null], [5, 4, 3, 2, 3, 5, 6, null],
-        [3, 5, 7, 6, 5, 4, 3, 2],    [4, null, 5, 4, 2, null, 0, null]
-      ],
-      melB: [
-        [7, 6, 5, 7, 8, null, 7, 5], [6, 5, 4, 6, 7, null, 6, 4],
-        [4, 5, 7, 8, 9, null, 7, 4], [7, 6, 5, 4, 2, 4, 7, null],
-        [3, 4, 5, 7, 6, 5, 4, null], [4, 5, 6, 4, 2, 4, 5, null],
-        [5, 6, 7, 8, 7, 6, 5, 4],    [4, 2, 4, 5, 4, null, null, null]
-      ]
+      name: "菁英・電音搖滾突圍", key: "C 小調", bpm: 142, root: 48, scale: MIN, bars: 36,
+      layers: ["electro_synth_arp", "guitar_riff", "synth_bass", "modern_drums", "motif_lead", "backing_brass"],
+      progA: [0, 5, 6, 4, 0, 5, 3, 4],     // Cm - Ab - Bb - Gm
+      progB: [5, 6, 0, 2, 5, 3, 4, 4]
     },
     boss: {
-      name: "首領・全交響史詩", key: "D 小調", bpm: 136, root: 50, scale: MIN, bars: 40,
-      layers: ["violin_viola_cello", "brass_horn_trumpet", "woodwind", "choir", "harp", "timpani", "bass_drum"],
-      progIntro: [0, 0, 5, 4],
-      progA: [0, 5, 2, 6, 0, 5, 3, 4],
-      progB: [5, 6, 0, 2, 5, 6, 3, 4],
-      progC: [3, 0, 5, 6, 3, 5, 4, 4],
-      melA: [
-        [0, null, 4, 4, 5, 4, 3, 2], [5, null, 4, 2, 0, null, 2, 3],
-        [4, null, 7, 6, 5, 4, 2, null], [6, 5, 4, 2, 4, null, 3, 2],
-        [0, 2, 4, 7, 6, null, 5, 4], [5, null, 7, 8, 7, 5, 3, null],
-        [3, 4, 5, 3, 1, 3, 5, 4],    [4, null, 6, 5, 4, null, 2, null]
-      ],
-      melB: [
-        [7, null, 7, 8, 9, null, 7, 5], [6, null, 6, 7, 8, null, 6, 4],
-        [7, 8, 9, 7, 4, null, 5, 7],    [9, 8, 7, 5, 7, null, 4, null],
-        [7, null, 5, 7, 9, null, 8, 7], [6, null, 4, 6, 8, null, 7, 6],
-        [5, 6, 7, 9, 7, 5, 3, 5],       [4, 5, 6, 7, 4, null, null, null]
-      ],
-      melC: [
-        [3, 4, 5, 3, 4, 5, 6, 4], [0, 2, 4, 0, 2, 4, 5, 2],
-        [5, 6, 7, 5, 6, 7, 8, 6], [6, 7, 8, 6, 7, 8, 9, 7],
-        [7, null, 5, 7, 8, null, 7, 5], [5, null, 3, 5, 7, null, 5, 3],
-        [4, 4, 5, 5, 6, 6, 7, 7], [8, 7, 6, 5, 4, 3, 2, 1]
-      ]
+      name: "首領・燃燒星燈搖滾", key: "E 小調", bpm: 150, root: 52, scale: MIN, bars: 40,
+      layers: ["highgain_guitar_riff", "guitar_motif_lead", "synth_bass", "rock_drums", "backing_strings", "backing_brass", "choir_chant"],
+      progIntro: [0, 0, 5, 6],
+      progA: [0, 5, 6, 3, 0, 5, 2, 6],     // Em - C - D - Am / Em - C - G - D
+      progB: [5, 6, 0, 4, 5, 6, 3, 6],     // Soaring Chorus!
+      progC: [3, 4, 5, 6, 0, 5, 6, 6]      // Pre-chorus build
     },
     boss_rage: {
-      name: "覺醒狂暴・升調全齊奏", key: "F 和聲小調 (+3 半音)", bpm: 152, root: 53, scale: HARM, bars: 40,
-      layers: ["violin_viola_cello", "brass_horn_trumpet", "woodwind", "choir", "harp", "timpani", "bass_drum", "heartbeat"],
+      name: "覺醒狂暴・雙踏超燃全開", key: "G 小調 (+3 半音)", bpm: 168, root: 55, scale: MIN, bars: 44,
+      layers: ["dual_guitar_lead", "highgain_guitar_riff", "synth_bass", "double_kick_drums", "backing_strings", "backing_brass", "choir_chant", "heartbeat"],
       progIntro: [0, 6, 5, 4],
-      progA: [0, 5, 6, 4, 0, 5, 3, 4],
-      progB: [5, 6, 0, 4, 5, 3, 4, 4],
-      progC: [0, 3, 5, 6, 0, 5, 4, 4],
-      melA: [
-        [7, 4, 7, 8, 9, 8, 7, 4], [5, 7, 8, 7, 5, 3, 5, null],
-        [6, 7, 8, 9, 10, 9, 8, 6], [4, 7, 6, 5, 4, 2, 4, null],
-        [7, 4, 5, 7, 9, 8, 7, 5], [5, 8, 7, 5, 3, 5, 8, null],
-        [3, 5, 7, 8, 9, 7, 5, 3], [4, 6, 7, 9, 7, 4, null, null]
-      ],
-      melB: [
-        [9, 8, 7, 9, 11, 9, 8, 7], [8, 7, 6, 8, 10, 8, 7, 6],
-        [7, 9, 11, 9, 7, 4, 7, 9], [11, 9, 7, 6, 4, null, 7, null],
-        [9, 7, 9, 11, 9, 8, 7, 5], [10, 8, 7, 5, 7, 8, 10, null],
-        [7, 8, 9, 10, 11, 9, 7, 4], [4, 7, 4, 7, 4, null, null, null]
-      ],
-      melC: [
-        [0, 4, 7, 4, 0, 4, 7, 4], [3, 5, 7, 5, 3, 5, 7, 5],
-        [5, 7, 8, 7, 5, 7, 8, 7], [6, 8, 9, 8, 6, 8, 9, 8],
-        [7, 9, 11, 9, 7, 9, 11, 9], [5, 8, 10, 8, 5, 8, 10, 8],
-        [4, 7, 4, 7, 7, 9, 7, 9], [11, 10, 9, 8, 7, 6, 5, 4]
-      ]
+      progA: [0, 5, 6, 3, 0, 5, 2, 6],
+      progB: [5, 6, 0, 4, 5, 3, 6, 6],
+      progC: [0, 3, 5, 6, 5, 3, 4, 4]
     },
     shop: {
-      name: "商店扭蛋・輕鬆豎琴", key: "F 大調", bpm: 88, root: 53, scale: MAJ, bars: 24,
-      layers: ["harp_arp", "harp_chord", "strings_bass", "woodwind"],
+      name: "商店扭蛋・輕快原音流行", key: "F 大調", bpm: 98, root: 53, scale: MAJ, bars: 28,
+      layers: ["rhodes_ep", "clean_guitar", "soft_bass", "light_beat"],
       progA: [0, 5, 3, 4, 0, 2, 3, 4],
-      progB: [3, 4, 2, 5, 3, 1, 4, 0],
-      melA: [
-        [4, null, 2, 4, 6, null, 4, null], [5, null, 4, 2, 3, null, null, null],
-        [3, null, 4, 5, 4, null, 2, null], [4, 2, 1, 0, 1, null, null, null],
-        [4, null, 6, 7, 6, null, 4, null], [2, null, 4, 5, 4, null, 2, null],
-        [3, 4, 5, 4, 3, 2, 1, null],    [2, null, 4, 2, 0, null, null, null]
-      ],
-      melB: [
-        [6, null, 5, 4, 3, null, 4, 5], [7, null, 6, 4, 2, null, null, null],
-        [5, null, 4, 2, 0, null, 2, 4], [5, 4, 3, 2, 3, null, null, null],
-        [6, null, 7, 6, 4, null, 3, 2], [1, null, 3, 5, 4, null, 2, null],
-        [4, 3, 2, 1, 2, 3, 4, null],    [0, null, 2, 4, 0, null, null, null]
-      ]
+      progB: [3, 4, 5, 2, 3, 1, 4, 0]
     },
     mock: {
-      name: "模擬考・專注鋼琴", key: "C 大調", bpm: 76, root: 60, scale: MAJ, bars: 20,
-      layers: ["piano_melody", "piano_arp", "piano_bass", "cello_pad"],
+      name: "模擬考・專注柔琴氛圍", key: "C 大調", bpm: 78, root: 60, scale: MAJ, bars: 20,
+      layers: ["felt_piano_melody", "felt_piano_arp", "ambient_pad", "soft_bass"],
       progA: [0, 5, 3, 4, 0, 2, 3, 4],
       progB: [5, 3, 0, 4, 5, 2, 3, 4],
-      progC: [3, 4, 0, 0],
-      melA: [
-        [4, null, null, 2, 3, null, 2, null], [0, null, null, 4, 2, null, null, null],
-        [3, null, 5, null, 4, null, 2, null], [1, null, 2, null, 0, null, null, null],
-        [4, null, 6, null, 5, null, 4, null], [2, null, 4, null, 2, null, null, null],
-        [3, null, 4, 2, 1, null, 2, null],    [0, null, null, null, null, null, null, null]
-      ],
-      melB: [
-        [5, null, 7, null, 6, null, 5, null], [4, null, 3, null, 2, null, null, null],
-        [4, null, 5, null, 7, null, 6, null], [4, null, 2, null, 4, null, null, null],
-        [5, null, 4, null, 3, null, 2, null], [2, null, 0, null, 2, null, null, null],
-        [3, null, 4, null, 5, null, 4, null], [2, null, null, null, 1, null, null, null]
-      ]
+      progC: [3, 4, 0, 0]
     }
   };
 
@@ -12717,20 +12721,28 @@ const score = (() => {
     return noiseBuf;
   }
 
-  // Stereo warm Concert Hall Impulse Response (~2.2s RT60)
-  function createHallIR(duration = 2.2, decay = 2.45) {
-    const rate = ctx.sampleRate;
-    const length = Math.floor(rate * duration);
+  // Smooth tube overdrive curves (zero harsh 8-bit square aliasing!)
+  function makeDriveCurve(amount = 18) {
+    const n = 512, c = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = (i / (n - 1)) * 2 - 1;
+      // Asymmetric warm tube saturation (slight even harmonics)
+      c[i] = Math.tanh(amount * x * (x > 0 ? 1.05 : 0.92)) / Math.tanh(amount);
+    }
+    return c;
+  }
+
+  // Tight modern studio plate/hall IR (~1.35s so fast rock riffs stay super crisp!)
+  function createStudioIR(duration = 1.35, decay = 3.2) {
+    const rate = ctx.sampleRate, length = Math.floor(rate * duration);
     const ir = ctx.createBuffer(2, length, rate);
     for (let ch = 0; ch < 2; ch++) {
-      const d = ir.getChannelData(ch);
-      let lp = 0;
+      const d = ir.getChannelData(ch); let lp = 0;
       for (let i = 0; i < length; i++) {
         const t = i / length;
-        const env = (i < rate * 0.022 ? i / (rate * 0.022) : 1) * Math.pow(1 - t, decay);
-        const raw = (Math.random() * 2 - 1) * env;
-        lp += (0.27 - 0.14 * t) * (raw - lp);
-        d[i] = lp * (ch === 0 ? 1 : 0.93);
+        const env = (i < rate * 0.01 ? i / (rate * 0.01) : 1) * Math.pow(1 - t, decay);
+        lp += (0.38 - 0.16 * t) * ((Math.random() * 2 - 1) * env - lp);
+        d[i] = lp * (ch === 0 ? 1 : 0.92);
       }
     }
     return ir;
@@ -12744,8 +12756,8 @@ const score = (() => {
   function volume() {
     if (!ctx || !musicBus || !fxBus) return;
     const s = opt();
-    const mVol = s.muted || hidden ? 0 : ((s.musicVol ?? 52) / 100) * (duck ? 0.12 : 1) * 0.78;
-    const fVol = s.muted || !s.sound || hidden ? 0 : ((s.fxVol ?? 65) / 100) * 0.85;
+    const mVol = s.muted || hidden ? 0 : ((s.musicVol ?? 52) / 100) * (duck ? 0.12 : 1) * 0.80;
+    const fVol = s.muted || !s.sound || hidden ? 0 : ((s.fxVol ?? 65) / 100) * 0.88;
     level(musicBus, mVol, duck ? 0.04 : 0.12);
     level(fxBus, fVol, 0.04);
   }
@@ -12753,208 +12765,214 @@ const score = (() => {
   function panOut(out, pan = 0) {
     if (!out || !pan || typeof ctx.createStereoPanner !== "function") return out;
     const p = ctx.createStereoPanner();
-    p.pan.value = Math.max(-0.85, Math.min(0.85, pan));
+    p.pan.value = Math.max(-0.9, Math.min(0.9, pan));
     p.connect(out);
     return p;
   }
 
-  function makeGain(out, t, dur, peak, atk = 0.015, rel = 0.08) {
+  function makeGain(out, t, dur, peak, atk = 0.008, rel = 0.05) {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.linearRampToValueAtTime(peak, t + Math.min(atk, dur * 0.45));
-    const holdEnd = Math.max(t + atk + 0.005, t + dur - rel);
-    if (holdEnd > t + atk) g.gain.setValueAtTime(peak * 0.86, holdEnd);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.02);
+    const holdEnd = Math.max(t + atk + 0.004, t + dur - rel);
+    if (holdEnd > t + atk) g.gain.setValueAtTime(peak * 0.88, holdEnd);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.015);
     g.connect(out);
     return g;
   }
 
-  // ---- ORCHESTRAL INSTRUMENTS ----
-  // 1. Bowed Strings (Violin I/II, Viola, Cello, Contrabass with pan & warm bowing envelope)
-  function playStrings(out, midi, t, dur, vol, opts = {}) {
+  // ---- MODERN ANIME ROCK / POP INSTRUMENTS ----
+  // 1. Overdriven / High-Gain Electric Guitar (Power-chord riff or singing lead!)
+  function playGuitar(out, midi, t, dur, vol, opts = {}) {
     if (!out || midi == null) return;
     const f = hz(midi);
-    const bright = opts.bright || 1550;
-    const atk = opts.atk ?? Math.min(0.14, dur * 0.3);
-    const fil = ctx.createBiquadFilter();
-    fil.type = "lowpass";
-    fil.Q.value = opts.q || 0.72;
-    fil.frequency.setValueAtTime(Math.max(240, bright * 0.52), t);
-    fil.frequency.linearRampToValueAtTime(bright, t + Math.min(0.18, dur * 0.35));
-    fil.frequency.exponentialRampToValueAtTime(Math.max(220, bright * 0.48), t + dur);
-    const defaultPan = midi < 45 ? 0.12 : midi < 55 ? 0.34 : midi < 62 ? 0.14 : -0.32;
-    const g = makeGain(panOut(out, opts.pan ?? defaultPan), t, dur, vol, atk, Math.min(0.28, dur * 0.32));
-    fil.connect(g);
-    const detunes = opts.solo ? [-4, 4] : [-11.5, -3.5, 4.2, 11.2];
-    detunes.forEach((dt, i) => {
+    const heavy = !!opts.heavy;
+    const mute = !!opts.mute;
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = heavy ? 120 : 140;
+    const shaper = ctx.createWaveShaper();
+    shaper.curve = heavy ? (heavyCurve || (heavyCurve = makeDriveCurve(26))) : (driveCurve || (driveCurve = makeDriveCurve(12)));
+    shaper.oversample = "2x";
+    const cab = ctx.createBiquadFilter(); cab.type = "lowpass"; cab.Q.value = mute ? 1.4 : 0.9;
+    cab.frequency.setValueAtTime(mute ? 1150 : heavy ? 3400 : 2900, t);
+    if (!mute) cab.frequency.exponentialRampToValueAtTime(heavy ? 1850 : 1450, t + dur);
+    const g = makeGain(panOut(out, opts.pan ?? 0), t, mute ? Math.min(dur, 0.14) : dur, vol, 0.005, mute ? 0.06 : Math.min(0.14, dur * 0.3));
+    hp.connect(shaper).connect(cab).connect(g);
+    const voicesList = opts.chord ? [[0, 0], [7, -4], [12, 4]] : [[-3.5, 0], [3.5, 0]];
+    for (const [semi, dt] of voicesList) {
       const o = ctx.createOscillator();
-      o.type = i % 2 === 0 ? "sawtooth" : "triangle";
-      o.frequency.setValueAtTime(f, t);
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(hz(midi + semi), t);
       o.detune.value = dt;
-      o.connect(fil);
-      o.start(t); o.stop(t + dur + 0.06);
+      if (opts.vibrato && dur > 0.22) {
+        const lfo = ctx.createOscillator(), lg = ctx.createGain();
+        lfo.frequency.value = 5.8; lg.gain.value = f * 0.011;
+        lfo.connect(lg).connect(o.frequency); lfo.start(t); lfo.stop(t + dur + 0.04);
+      }
+      o.connect(hp); o.start(t); o.stop(t + dur + 0.04);
+    }
+  }
+
+  // 2. Clean Electric / Acoustic Plucked Guitar (Modern Pop & Shop)
+  function playCleanGuitar(out, midi, t, dur, vol, pan = 0.25) {
+    if (!out || midi == null) return;
+    const f = hz(midi);
+    const fil = ctx.createBiquadFilter(); fil.type = "lowpass";
+    fil.frequency.setValueAtTime(Math.min(4400, f * 7.5), t);
+    fil.frequency.exponentialRampToValueAtTime(Math.max(460, f * 1.6), t + dur * 0.85);
+    const g = makeGain(panOut(out, pan), t, dur, vol, 0.005, dur * 0.65);
+    fil.connect(g);
+    for (const [dt, type, amp] of [[-4, "triangle", 0.72], [4, "sawtooth", 0.22]]) {
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = dt; og.gain.value = amp;
+      o.connect(og).connect(fil); o.start(t); o.stop(t + dur + 0.03);
+    }
+  }
+
+  // 3. Modern Punchy Synth-Bass / Picked Bass
+  function playSynthBass(out, midi, t, dur, vol, gritty = false) {
+    if (!out || midi == null) return;
+    const f = hz(midi);
+    const fil = ctx.createBiquadFilter(); fil.type = "lowpass"; fil.Q.value = gritty ? 3.2 : 1.6;
+    fil.frequency.setValueAtTime(gritty ? 1750 : 980, t);
+    fil.frequency.exponentialRampToValueAtTime(160, t + Math.min(0.22, dur));
+    const g = makeGain(panOut(out, 0.04), t, dur, vol, 0.004, Math.min(0.08, dur * 0.25));
+    fil.connect(g);
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), sub = ctx.createOscillator();
+    o1.type = "sawtooth"; o2.type = "sawtooth"; sub.type = "sine";
+    o1.frequency.setValueAtTime(f, t); o2.frequency.setValueAtTime(f, t); o2.detune.value = 7;
+    sub.frequency.setValueAtTime(f * 0.5, t);
+    const sg = ctx.createGain(); sg.gain.value = 0.65;
+    o1.connect(fil); o2.connect(fil); sub.connect(sg).connect(g);
+    o1.start(t); o2.start(t); sub.start(t);
+    o1.stop(t + dur + 0.03); o2.stop(t + dur + 0.03); sub.stop(t + dur + 0.03);
+  }
+
+  // 4. Electro-Rock Saw Arp Synth (sharp filtered modern pulse, NOT 8-bit square!)
+  function playSynthArp(out, midi, t, dur, vol, pan = -0.30) {
+    if (!out || midi == null) return;
+    const f = hz(midi);
+    const fil = ctx.createBiquadFilter(); fil.type = "lowpass"; fil.Q.value = 3.5;
+    fil.frequency.setValueAtTime(Math.min(5200, f * 6.5), t);
+    fil.frequency.exponentialRampToValueAtTime(Math.max(420, f * 1.4), t + dur);
+    const g = makeGain(panOut(out, pan), t, dur, vol, 0.004, dur * 0.55);
+    fil.connect(g);
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+    o1.type = "sawtooth"; o2.type = "triangle";
+    o1.frequency.setValueAtTime(f, t); o2.frequency.setValueAtTime(f * 2, t);
+    o2.detune.value = 6;
+    o1.connect(fil); o2.connect(fil);
+    o1.start(t); o2.start(t); o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
+  }
+
+  // 5. Modern Anthem Synth Lead (bright warm supersaw for Pop Hook / Motif!)
+  function playModernLead(out, midi, t, dur, vol, pan = 0) {
+    if (!out || midi == null) return;
+    const f = hz(midi);
+    const fil = ctx.createBiquadFilter(); fil.type = "lowpass"; fil.Q.value = 1.2;
+    fil.frequency.setValueAtTime(4200, t); fil.frequency.exponentialRampToValueAtTime(2100, t + dur);
+    const g = makeGain(panOut(out, pan), t, dur, vol, 0.012, Math.min(0.16, dur * 0.35));
+    fil.connect(g);
+    [-12, -4, 4, 12].forEach((dt, i) => {
+      const o = ctx.createOscillator(); o.type = i % 2 ? "triangle" : "sawtooth";
+      o.frequency.setValueAtTime(f, t); o.detune.value = dt;
+      o.connect(fil); o.start(t); o.stop(t + dur + 0.04);
     });
   }
 
-  // Distinct Violin / Viola / Cello / Contrabass divisi string pad
-  function playStringSection(out, root, scale, ch, t, dur, vol, bright = 1450) {
-    playStrings(out, deg(scale, root, ch) - 12, t, dur, vol * 0.85, { bright: bright * 0.62, pan: 0.34, atk: 0.16 }); // Cello
-    playStrings(out, deg(scale, root, ch), t, dur, vol * 0.56, { bright: bright * 0.85, pan: 0.14, atk: 0.18 });     // Viola
-    playStrings(out, deg(scale, root, ch + 2), t, dur, vol * 0.52, { bright, pan: -0.20, atk: 0.14 });               // Violin II
-    playStrings(out, deg(scale, root, ch + 4), t, dur, vol * 0.50, { bright: bright * 1.15, pan: -0.40, atk: 0.14 }); // Violin I
-  }
-
-  // 2. Pizzicato Strings
-  function playPizz(out, midi, t, vol, pan) {
+  // 6. Warm Rhodes / Felt Piano (Shop / Mock / Map harmony)
+  function playSoftKeys(out, midi, t, dur, vol, rhodes = false, pan = 0) {
     if (!out || midi == null) return;
     const f = hz(midi);
-    const fil = ctx.createBiquadFilter();
-    fil.type = "lowpass";
-    fil.frequency.setValueAtTime(2200, t);
-    fil.frequency.exponentialRampToValueAtTime(340, t + 0.14);
-    const g = makeGain(panOut(out, pan ?? (midi < 55 ? 0.28 : -0.28)), t, 0.2, vol, 0.004, 0.12);
+    const fil = ctx.createBiquadFilter(); fil.type = "lowpass";
+    fil.frequency.setValueAtTime(rhodes ? 2600 : 1850, t);
+    fil.frequency.exponentialRampToValueAtTime(460, t + dur * 0.85);
+    const g = makeGain(panOut(out, pan), t, dur, vol, rhodes ? 0.008 : 0.014, Math.min(0.45, dur * 0.6));
     fil.connect(g);
-    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
-    o1.type = "triangle"; o2.type = "sawtooth";
-    o1.frequency.setValueAtTime(f * 1.01, t); o1.frequency.exponentialRampToValueAtTime(f, t + 0.015);
-    o2.frequency.setValueAtTime(f, t); g2.gain.value = 0.28;
-    o1.connect(fil); o2.connect(g2).connect(fil);
-    o1.start(t); o2.start(t); o1.stop(t + 0.22); o2.stop(t + 0.22);
-  }
-
-  // 3. Brass section (French Horn warm bloom / Trumpet heroic bite)
-  function playBrass(out, midi, t, dur, vol, horn = false) {
-    if (!out || midi == null) return;
-    const f = hz(midi);
-    const fil = ctx.createBiquadFilter();
-    fil.type = "lowpass";
-    fil.Q.value = horn ? 1.1 : 1.55;
-    fil.frequency.setValueAtTime(horn ? 320 : 520, t);
-    fil.frequency.linearRampToValueAtTime(horn ? 1480 : 3250, t + (horn ? 0.08 : 0.035));
-    fil.frequency.exponentialRampToValueAtTime(horn ? 520 : 1120, t + dur);
-    const g = makeGain(panOut(out, horn ? -0.16 : 0.20), t, dur, vol, horn ? 0.065 : 0.028, Math.min(0.18, dur * 0.28));
-    fil.connect(g);
-    for (const [dt, type] of (horn ? [[-5, "sawtooth"], [5, "triangle"]] : [[-6, "sawtooth"], [0, "square"], [6, "sawtooth"]])) {
-      const o = ctx.createOscillator();
-      o.type = type;
-      o.frequency.setValueAtTime(f * (horn ? 0.992 : 0.985), t);
-      o.frequency.exponentialRampToValueAtTime(f, t + 0.035);
-      o.detune.value = dt; o.connect(fil);
-      o.start(t); o.stop(t + dur + 0.05);
-    }
-  }
-
-  // 4. Woodwind (Flute / Oboe with vibrato)
-  function playWoodwind(out, midi, t, dur, vol, oboe = false) {
-    if (!out || midi == null) return;
-    const f = hz(midi);
-    const fil = ctx.createBiquadFilter();
-    fil.type = oboe ? "bandpass" : "lowpass";
-    fil.Q.value = oboe ? 1.8 : 0.7;
-    fil.frequency.setValueAtTime(oboe ? f * 2.2 : 2850, t);
-    const g = makeGain(panOut(out, oboe ? 0.18 : -0.22), t, dur, vol, 0.035, 0.1);
-    fil.connect(g);
-    const o = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-    o.type = oboe ? "sawtooth" : "triangle";
-    o.frequency.setValueAtTime(f, t);
-    lfo.frequency.value = 5.4; lg.gain.value = f * 0.008;
-    lfo.connect(lg).connect(o.frequency);
-    o.connect(fil); o.start(t); lfo.start(t); o.stop(t + dur + 0.04); lfo.stop(t + dur + 0.04);
-  }
-
-  // 5. Choral Pad (Formant-filtered Aah/Ooh choir)
-  function playChoir(out, midi, t, dur, vol, vowel = "aah") {
-    if (!out || midi == null) return;
-    const f = hz(midi);
-    const f1 = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter();
-    f1.type = "bandpass"; f2.type = "bandpass";
-    f1.frequency.value = vowel === "aah" ? 680 : 380;
-    f2.frequency.value = vowel === "aah" ? 1180 : 820;
-    f1.Q.value = 4.2; f2.Q.value = 5.0;
-    const g = makeGain(panOut(out, midi % 2 === 0 ? -0.28 : 0.28), t, dur, vol, Math.min(0.28, dur * 0.35), Math.min(0.35, dur * 0.35));
-    f1.connect(g); f2.connect(g);
-    for (const dt of [-9, 0, 9]) {
-      const o = ctx.createOscillator();
-      o.type = "sawtooth"; o.frequency.setValueAtTime(f, t); o.detune.value = dt;
-      o.connect(f1); o.connect(f2); o.start(t); o.stop(t + dur + 0.08);
-    }
-  }
-
-  // 6. Concert Harp
-  function playHarp(out, midi, t, vol, dur = 1.1) {
-    if (!out || midi == null) return;
-    const f = hz(midi);
-    const fil = ctx.createBiquadFilter();
-    fil.type = "lowpass";
-    fil.frequency.setValueAtTime(Math.min(5400, f * 7), t);
-    fil.frequency.exponentialRampToValueAtTime(Math.max(420, f * 1.4), t + dur * 0.85);
-    const g = makeGain(panOut(out, 0.40), t, dur, vol, 0.004, dur * 0.72);
-    fil.connect(g);
-    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
-    o1.type = "triangle"; o2.type = "sine"; o1.frequency.setValueAtTime(f, t); o2.frequency.setValueAtTime(f * 2, t);
-    g2.gain.value = 0.25; o1.connect(fil); o2.connect(g2).connect(fil);
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), og = ctx.createGain();
+    o1.type = "triangle"; o2.type = "sine";
+    o1.frequency.setValueAtTime(f, t); o2.frequency.setValueAtTime(f * (rhodes ? 2 : 3), t); og.gain.value = rhodes ? 0.22 : 0.07;
+    o1.connect(fil); o2.connect(og).connect(fil);
     o1.start(t); o2.start(t); o1.stop(t + dur + 0.04); o2.stop(t + dur + 0.04);
   }
 
-  // 7. Concert Piano
-  function playPiano(out, midi, t, dur, vol) {
-    if (!out || midi == null) return;
+  // 7. Backing-Only Strings, Brass & Battle-Chant Choir Pads (STRICTLY supporting, never leading!)
+  function playBackPad(out, root, scale, ch, t, dur, vol, kind = "strings") {
+    const bright = kind === "brass" ? 1320 : kind === "warm" ? 1050 : 1520;
+    const notes = kind === "warm" ? [ch, ch + 2, ch + 4] : [ch - 7, ch, ch + 2, ch + 4];
+    notes.forEach((d, idx) => {
+      const midi = deg(scale, root, d);
+      const fil = ctx.createBiquadFilter(); fil.type = "lowpass"; fil.Q.value = kind === "brass" ? 1.1 : 0.65;
+      fil.frequency.setValueAtTime(bright * 0.6, t);
+      fil.frequency.linearRampToValueAtTime(bright, t + Math.min(0.22, dur * 0.35));
+      fil.frequency.exponentialRampToValueAtTime(bright * 0.55, t + dur);
+      const g = makeGain(panOut(out, idx % 2 ? -0.34 : 0.34), t, dur, vol * (idx === 0 ? 0.9 : 0.62), Math.min(0.20, dur * 0.3), Math.min(0.28, dur * 0.3));
+      fil.connect(g);
+      for (const dt of [-10, 10]) {
+        const o = ctx.createOscillator(); o.type = kind === "warm" ? "triangle" : "sawtooth";
+        o.frequency.setValueAtTime(hz(midi), t); o.detune.value = dt;
+        o.connect(fil); o.start(t); o.stop(t + dur + 0.05);
+      }
+    });
+  }
+
+  function playChoirChant(out, midi, t, dur, vol, vowel = "oh") {
     const f = hz(midi);
-    const fil = ctx.createBiquadFilter();
-    fil.type = "lowpass";
-    fil.frequency.setValueAtTime(Math.min(4800, f * 6.5), t);
-    fil.frequency.exponentialRampToValueAtTime(Math.max(380, f * 1.3), t + dur * 0.8);
-    const g = makeGain(panOut(out, midi < 58 ? -0.22 : 0.22), t, dur, vol, 0.006, Math.min(0.45, dur * 0.65));
-    fil.connect(g);
-    for (const [mul, amp, type] of [[1, 0.72, "triangle"], [2, 0.2, "sine"], [3, 0.08, "sine"]]) {
-      const o = ctx.createOscillator(), og = ctx.createGain();
-      o.type = type; o.frequency.setValueAtTime(f * mul, t); og.gain.value = amp;
-      o.connect(og).connect(fil); o.start(t); o.stop(t + dur + 0.05);
+    const f1 = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter();
+    f1.type = "bandpass"; f2.type = "bandpass";
+    f1.frequency.value = vowel === "ah" ? 720 : 440; f2.frequency.value = vowel === "ah" ? 1240 : 900;
+    f1.Q.value = 3.6; f2.Q.value = 4.4;
+    const g = makeGain(panOut(out, midi % 2 ? 0.32 : -0.32), t, dur, vol, Math.min(0.14, dur * 0.25), Math.min(0.25, dur * 0.3));
+    f1.connect(g); f2.connect(g);
+    for (const dt of [-10, 0, 10]) {
+      const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t); o.detune.value = dt;
+      o.connect(f1); o.connect(f2); o.start(t); o.stop(t + dur + 0.06);
     }
   }
 
-  // 8. Orchestral Percussion
-  function playTimpani(out, midi, t, vol = 0.42) {
-    if (!out) return;
-    const f = hz(midi), o = ctx.createOscillator();
-    o.type = "sine"; o.frequency.setValueAtTime(f * 1.18, t);
-    o.frequency.exponentialRampToValueAtTime(f, t + 0.065);
-    o.frequency.exponentialRampToValueAtTime(f * 0.94, t + 0.48);
-    o.connect(makeGain(out, t, 0.56, vol, 0.005, 0.44)); o.start(t); o.stop(t + 0.6);
-    const n = ctx.createBufferSource(), nf = ctx.createBiquadFilter();
-    n.buffer = getNoise(); nf.type = "bandpass"; nf.frequency.value = f * 3.2; nf.Q.value = 1.6;
-    n.connect(nf).connect(makeGain(out, t, 0.08, vol * 0.24, 0.002, 0.06));
-    n.start(t, Math.random() * 0.4); n.stop(t + 0.1);
-  }
-
-  function playBassDrum(out, t, vol = 0.55) {
-    if (!out) return;
+  // 8. Modern Tight Rock Drum Kit (Kick / Snare / Closed & Open Hat / Crash / Tom / Heartbeat)
+  function playKick(out, t, vol = 0.62) {
     const o = ctx.createOscillator(); o.type = "sine";
-    o.frequency.setValueAtTime(128, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.22);
-    o.connect(makeGain(out, t, 0.42, vol, 0.004, 0.34)); o.start(t); o.stop(t + 0.45);
+    o.frequency.setValueAtTime(165, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    o.connect(makeGain(out, t, 0.26, vol, 0.002, 0.19)); o.start(t); o.stop(t + 0.28);
+    // Beater punch click
+    const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter();
+    n.buffer = getNoise(); bp.type = "bandpass"; bp.frequency.value = 3200; bp.Q.value = 1.4;
+    n.connect(bp).connect(makeGain(out, t, 0.03, vol * 0.24, 0.001, 0.02));
+    n.start(t, Math.random() * 0.4); n.stop(t + 0.04);
   }
 
-  function playSnare(out, t, vol = 0.24) {
-    if (!out) return;
-    const n = ctx.createBufferSource(), nf = ctx.createBiquadFilter();
-    n.buffer = getNoise(); nf.type = "bandpass"; nf.frequency.value = 2600; nf.Q.value = 0.9;
-    n.connect(nf).connect(makeGain(out, t, 0.16, vol, 0.002, 0.13));
-    n.start(t, Math.random() * 0.5); n.stop(t + 0.18);
+  function playSnare(out, t, vol = 0.38) {
+    const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter();
+    n.buffer = getNoise(); bp.type = "bandpass"; bp.frequency.value = 2850; bp.Q.value = 0.78;
+    n.connect(bp).connect(makeGain(out, t, 0.17, vol, 0.002, 0.13));
+    n.start(t, Math.random() * 0.5); n.stop(t + 0.19);
     const body = ctx.createOscillator(); body.type = "triangle";
-    body.frequency.setValueAtTime(220, t); body.frequency.exponentialRampToValueAtTime(120, t + 0.08);
-    body.connect(makeGain(out, t, 0.11, vol * 0.5, 0.002, 0.08)); body.start(t); body.stop(t + 0.13);
+    body.frequency.setValueAtTime(210, t); body.frequency.exponentialRampToValueAtTime(140, t + 0.06);
+    body.connect(makeGain(out, t, 0.11, vol * 0.55, 0.002, 0.08)); body.start(t); body.stop(t + 0.13);
   }
 
-  function playCymbal(out, t, dur = 1.4, vol = 0.14, swell = false) {
-    if (!out) return;
+  function playHat(out, t, vol = 0.11, open = false) {
     const n = ctx.createBufferSource(), hp = ctx.createBiquadFilter();
-    n.buffer = getNoise(); n.loop = true; hp.type = "highpass"; hp.frequency.value = swell ? 3800 : 5200;
-    n.connect(hp).connect(makeGain(out, t, dur, vol, swell ? dur * 0.72 : 0.012, swell ? dur * 0.2 : dur * 0.85));
+    n.buffer = getNoise(); hp.type = "highpass"; hp.frequency.value = open ? 6600 : 8200;
+    const d = open ? 0.24 : 0.055;
+    n.connect(hp).connect(makeGain(panOut(out, 0.22), t, d, vol, 0.001, d * 0.8));
+    n.start(t, Math.random() * 0.5); n.stop(t + d + 0.03);
+  }
+
+  function playCrash(out, t, dur = 1.45, vol = 0.18, swell = false) {
+    const n = ctx.createBufferSource(), hp = ctx.createBiquadFilter();
+    n.buffer = getNoise(); n.loop = true; hp.type = "highpass"; hp.frequency.value = swell ? 3800 : 4800;
+    n.connect(hp).connect(makeGain(panOut(out, -0.18), t, dur, vol, swell ? dur * 0.7 : 0.008, swell ? dur * 0.2 : dur * 0.82));
     n.start(t, Math.random() * 0.4); n.stop(t + dur + 0.05);
   }
 
-  function playHeartbeat(out, t, vol = 0.48) {
-    if (!out) return;
+  function playTom(out, f, t, vol = 0.36) {
+    const o = ctx.createOscillator(); o.type = "sine";
+    o.frequency.setValueAtTime(f * 1.45, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.08);
+    o.connect(makeGain(out, t, 0.26, vol, 0.003, 0.20)); o.start(t); o.stop(t + 0.28);
+  }
+
+  function playHeartbeat(out, t, vol = 0.50) {
     const lub = ctx.createOscillator(); lub.type = "sine";
     lub.frequency.setValueAtTime(66, t); lub.frequency.exponentialRampToValueAtTime(34, t + 0.18);
     lub.connect(makeGain(out, t, 0.24, vol, 0.008, 0.18)); lub.start(t); lub.stop(t + 0.26);
@@ -12963,214 +12981,218 @@ const score = (() => {
     dub.connect(makeGain(out, t + 0.17, 0.22, vol * 0.78, 0.008, 0.16)); dub.start(t + 0.17); dub.stop(t + 0.42);
   }
 
-  function playChordHarp(out, root, scale, ch, t, stepSec, vol, up = true) {
-    const pat = up ? [0, 2, 4, 7, 9, 7, 4, 2] : [7, 4, 2, 0, 2, 4, 7, 9];
-    pat.forEach((off, i) => playHarp(out, deg(scale, root, ch + off), t + i * stepSec, vol * (i % 2 ? 0.78 : 1), 0.95));
+  // ---- ONE-SHOT ANTHEMS ----
+  function playWinAnthem(out, t) {
+    playCrash(out, t, 2.0, 0.2);
+    playKick(out, t, 0.65); playSnare(out, t + 0.18, 0.38); playTom(out, 110, t + 0.32, 0.35); playKick(out, t + 0.44, 0.65);
+    // Signature Starlantern motif triumph on soaring electric guitar!
+    [0, 4, 3, 2, 4, 7, 9, 7].forEach((d, i) => {
+      const st = t + 0.45 + i * 0.19;
+      const dur = i === 7 ? 2.4 : 0.22;
+      playGuitar(out, deg(MAJ, 67, d), st, dur, 0.11, { heavy: true, pan: -0.25, vibrato: i === 7 });
+      playGuitar(out, deg(MAJ, 55, d), st, dur, 0.085, { heavy: true, pan: 0.25 });
+    });
+    // Final epic backing brass + choir + power chord sustain
+    playGuitar(out, 43, t + 1.95, 2.6, 0.09, { heavy: true, chord: true, pan: -0.4 });
+    playGuitar(out, 43, t + 1.95, 2.6, 0.09, { heavy: true, chord: true, pan: 0.4 });
+    playSynthBass(out, 31, t + 1.95, 2.6, 0.22, true);
+    playBackPad(out, 55, MAJ, 0, t + 1.95, 2.7, 0.06, "brass");
+    playChoirChant(out, 67, t + 1.95, 2.5, 0.065, "ah");
+    playCrash(out, t + 1.95, 2.2, 0.22);
+    playKick(out, t + 1.95, 0.68);
   }
 
-  // ---- ONE-SHOT SYMPHONIC MOVEMENTS ----
-  function playFanfareWin(out, t) {
-    playCymbal(out, t, 2.2, 0.13);
-    playTimpani(out, 38, t, 0.44);
-    playTimpani(out, 45, t + 0.35, 0.38);
-    [[62, 0, 0.22], [62, 0.24, 0.18], [62, 0.44, 0.18], [66, 0.65, 0.35], [69, 1.02, 0.45], [74, 1.5, 2.4]].forEach(([m, off, d]) => {
-      playBrass(out, m, t + off, d, 0.125, false);
-      playBrass(out, m - 12, t + off, d, 0.085, true);
+  function playFailGuitar(out, t) {
+    // Clean melancholic echo of Starlantern motif descending
+    [7, 6, 4, 3, 2, 1, 0].forEach((d, i) => {
+      playCleanGuitar(out, deg(MIN, 52, d), t + i * 0.62, 1.45, 0.11, i % 2 ? -0.22 : 0.22);
     });
-    playStringSection(out, 50, MAJ, 0, t + 1.48, 3.2, 0.075, 2400);
-    playChoir(out, 62, t + 1.5, 3.0, 0.06, "aah");
-    playChoir(out, 69, t + 1.5, 3.0, 0.055, "aah");
-    [0, 1, 2, 4, 6, 7, 8, 9, 11, 14].forEach((d, i) => playHarp(out, deg(MAJ, 62, d), t + 1.45 + i * 0.06, 0.075, 1.8));
-    playTimpani(out, 50, t + 1.5, 0.48);
-    playBassDrum(out, t + 1.5, 0.5);
+    playBackPad(out, 52, MIN, 0, t, 3.0, 0.055, "warm");
+    playBackPad(out, 52, MIN, 5, t + 2.8, 3.2, 0.05, "strings");
+    playSynthBass(out, 40, t + 2.8, 2.8, 0.14, false);
   }
 
-  function playLamentFail(out, t) {
-    [[0, 0], [6, 1.4], [5, 2.8], [4, 4.2]].forEach(([ch, off], i) => {
-      const dur = i === 3 ? 2.6 : 1.55;
-      playStrings(out, deg(MIN, 38, ch), t + off, dur, 0.095, { bright: 620, atk: 0.22, pan: 0.25 });
-      playStrings(out, deg(MIN, 50, ch), t + off, dur, 0.065, { bright: 780, atk: 0.26, pan: 0.08 });
-      playStrings(out, deg(MIN, 50, ch + 2), t + off + 0.06, dur, 0.05, { bright: 860, atk: 0.28, pan: -0.22 });
-    });
-    [[69, 0.2, 1.1], [67, 1.4, 1.1], [65, 2.8, 1.2], [64, 4.2, 2.0]].forEach(([m, off, d]) => {
-      playWoodwind(out, m, t + off, d, 0.06, true);
-    });
-    playTimpani(out, 38, t, 0.34);
-    playTimpani(out, 33, t + 4.2, 0.28);
-    playChoir(out, 57, t + 4.0, 2.8, 0.036, "ooh");
-  }
-
-  // ---- REAL-TIME MULTI-LAYER SYMPHONIC SCHEDULER ----
+  // ---- REAL-TIME MODERN ANIME ROCK SCHEDULER ----
   function scheduleBar(themeId, barIdx, t) {
     const sc = SCORES[themeId] || SCORES.map;
+    const beat = 60 / sc.bpm, barDur = beat * 4, e = beat / 2, s16 = beat / 4;
+    const r = sc.root, s = sc.scale;
     const isRage = themeId === "boss_rage";
-    const isCombat = isRage || themeId === "boss" || themeId === "mob" || themeId === "elite" || themeId === "duel";
-    const beatDur = 60 / sc.bpm;
-    const barDur = beatDur * 4;
-    const eighth = beatDur / 2;
-    const root = sc.root;
-    const scale = sc.scale;
+    const isCombat = ["mob", "elite", "boss", "boss_rage", "duel"].includes(themeId);
     const lvl = isCombat ? heat : 2;
 
     if (themeId === "map") {
+      // 28 bars A(8) B(8) A'(8) Coda(4) = 62.2s Warm Modern Pop with Signature Motif!
       const sec = barIdx < 8 ? 0 : barIdx < 16 ? 1 : barIdx < 24 ? 2 : 3;
       const bi = sec === 3 ? barIdx - 24 : barIdx % 8;
       const ch = (sec === 1 ? sc.progB : sec === 3 ? sc.progC : sc.progA)[bi % (sec === 3 ? 4 : 8)];
-      const mel = (sec === 1 ? sc.melB : sc.melA)[bi % 8];
-      playStringSection(layer, root, scale, ch, t, barDur * 0.98, sec === 1 ? 0.060 : 0.046, sec === 1 ? 1900 : 1400);
-      playChordHarp(layer, root + 12, scale, ch, t, eighth, sec === 3 ? 0.045 : 0.056, sec !== 1);
+      playBackPad(layer, r, s, ch, t, barDur * 0.98, 0.044, "warm");
+      playSynthBass(layer, deg(s, r - 12, ch), t, beat * 1.9, 0.16, false);
+      playSynthBass(layer, deg(s, r - 12, ch), t + beat * 2, beat * 1.9, 0.14, false);
+      [0, 2, 4, 2, 0, 4, 2, 7].forEach((off, k) => playCleanGuitar(layer, deg(s, r + 12, ch + off), t + k * e, e * 1.8, 0.068, k % 2 ? 0.34 : -0.34));
+      // Soft modern pop drum groove
+      playKick(layer, t, 0.36); playKick(layer, t + beat * 2.5, 0.28);
+      playSnare(layer, t + beat, 0.16); playSnare(layer, t + beat * 3, 0.18);
+      for (let k = 0; k < 8; k++) playHat(layer, t + k * e, k % 2 ? 0.05 : 0.08, false);
+      // Signature Starlantern Motif on warm synth lead!
       if (sec !== 0 || bi >= 2) {
-        mel.forEach((d, k) => { if (d != null) playWoodwind(layer, deg(scale, root + 12, d), t + k * eighth, eighth * 1.9, 0.058, sec === 1 && bi >= 4); });
+        const mot = sec === 1 ? MOTIF_B : MOTIF_A;
+        const phraseBar = bi % 2;
+        mot.slice(phraseBar * 4, phraseBar * 4 + 4).forEach((d, k) => {
+          playModernLead(layer, deg(s, r + 12, d), t + k * beat, beat * (k === 3 ? 1.1 : 0.85), sec === 1 ? 0.066 : 0.056, -0.06);
+        });
       }
-      if (sec >= 1 && sec <= 2) {
-        playBrass(layer, deg(scale, root, ch), t, beatDur * 2.8, 0.052, true);
-        if (sec === 1 && bi === 7) for (let k = 0; k < 8; k++) playTimpani(layer, deg(scale, root - 12, 4), t + k * eighth, 0.1 + k * 0.025);
-        else if (bi % 2 === 0) playTimpani(layer, deg(scale, root - 12, ch), t, 0.18);
-      }
-      if (sec === 2 && bi >= 4) playChoir(layer, deg(scale, root + 12, ch + 2), t, barDur, 0.032, "ooh");
       return barDur;
     }
 
     if (themeId === "shop") {
-      const sec = barIdx < 8 ? 0 : barIdx < 16 ? 1 : 2;
-      const bi = barIdx % 8;
+      // 28 bars = 68.6s Breezy Acoustic-Pop (Rhodes + Clean Guitar)
+      const sec = barIdx < 8 ? 0 : barIdx < 16 ? 1 : 2, bi = barIdx % 8;
       const ch = (sec === 1 ? sc.progB : sc.progA)[bi];
-      const mel = (sec === 1 ? sc.melB : sc.melA)[bi];
-      playChordHarp(layer, root, scale, ch, t, eighth, 0.072, sec !== 1);
-      playHarp(layer, deg(scale, root + 12, ch + 4), t + beatDur * 2, 0.048, 1.4);
-      playStrings(layer, deg(scale, root - 12, ch), t, barDur * 0.96, 0.045, { bright: 820, atk: 0.25, pan: 0.22 });
-      if (sec >= 1 || bi >= 2) {
-        mel.forEach((d, k) => { if (d != null) playWoodwind(layer, deg(scale, root + 12, d), t + k * eighth, eighth * 2.1, 0.052, false); });
-      }
+      [0, 2, 4].forEach((off) => playSoftKeys(layer, deg(s, r, ch + off), t, beat * 3.2, 0.065, true, -0.22));
+      playSynthBass(layer, deg(s, r - 12, ch), t, beat * 2.2, 0.13, false);
+      [0, 2, 4, 7, 4, 2, 4, 2].forEach((off, k) => playCleanGuitar(layer, deg(s, r + 12, ch + off), t + k * e, e * 1.9, 0.062, 0.30));
+      playKick(layer, t, 0.24); playHat(layer, t + beat, 0.06, false); playHat(layer, t + beat * 3, 0.06, false);
+      if (sec === 1 && bi % 2 === 0) MOTIF_A.slice(0, 4).forEach((d, k) => playSoftKeys(layer, deg(s, r + 12, d), t + k * beat, beat * 0.9, 0.06, true, 0.12));
       return barDur;
     }
 
     if (themeId === "mock") {
-      const sec = barIdx < 8 ? 0 : barIdx < 16 ? 1 : 2;
-      const bi = sec === 2 ? barIdx - 16 : barIdx % 8;
+      // 20 bars = 61.5s Low-Distraction Felt Piano + Ambient Pad (zero harsh drums!)
+      const sec = barIdx < 8 ? 0 : barIdx < 16 ? 1 : 2, bi = sec === 2 ? barIdx - 16 : barIdx % 8;
       const ch = (sec === 1 ? sc.progB : sec === 2 ? sc.progC : sc.progA)[bi];
-      const mel = (sec === 1 ? sc.melB : sc.melA)[bi % 8];
-      [0, 4, 2, 4, 0, 4, 2, 4].forEach((off, k) => playPiano(layer, deg(scale, root - 12, ch + off), t + k * eighth, eighth * 2.4, k === 0 ? 0.088 : 0.06));
-      if (sec === 1) playStrings(layer, deg(scale, root - 12, ch), t, barDur * 0.96, 0.042, { bright: 680, atk: 0.35, solo: true, pan: 0.30 });
-      mel.forEach((d, k) => { if (d != null) playPiano(layer, deg(scale, root, d), t + k * eighth, eighth * 2.8, 0.085); });
+      playBackPad(layer, r - 12, s, ch, t, barDur * 0.98, 0.028, "warm");
+      [0, 4, 2, 4, 0, 4, 2, 4].forEach((off, k) => playSoftKeys(layer, deg(s, r - 12, ch + off), t + k * e, e * 2.3, k === 0 ? 0.072 : 0.048, false, -0.18));
+      const hint = sec === 1 ? MOTIF_B : MOTIF_A;
+      [0, 2].forEach((k) => playSoftKeys(layer, deg(s, r, hint[(bi + k) % 8]), t + k * beat * 2, beat * 1.9, 0.068, false, 0.2));
       return barDur;
     }
 
     if (themeId === "mob") {
-      const sec = Math.floor(barIdx / 8) % 4;
-      const bi = barIdx % 8;
+      // 36 bars = 65.5s Lively Pop-Rock (Crunch Guitar + Bouncy Synth Bass + Tight Rock Drums + Motif!)
+      const sec = Math.floor(barIdx / 8) % 4, bi = barIdx % 8;
       const ch = (sec === 1 ? sc.progB : sc.progA)[bi];
-      const mel = (sec === 1 ? sc.melB : sc.melA)[bi];
-      [0, 2, 4, 2, 0, 2, 4, 7].forEach((off, k) => playPizz(layer, deg(scale, root, ch + off), t + k * eighth, k % 2 ? 0.085 : 0.11));
-      playPizz(layer, deg(scale, root - 12, ch), t, 0.13, 0.30);
-      playPizz(layer, deg(scale, root - 12, ch + 4), t + beatDur * 2, 0.11, 0.30);
-      playSnare(layer, t + beatDur, 0.09); playSnare(layer, t + beatDur * 3, 0.1);
-      playBassDrum(layer, t, 0.22);
-      mel.forEach((d, k) => { if (d != null) playWoodwind(layer, deg(scale, root + 12, d), t + k * eighth, eighth * 1.45, 0.068, false); });
-      if (lvl >= 1) playStringSection(layer, root, scale, ch, t, barDur * 0.9, 0.036, 1500);
-      if (lvl >= 2 && bi % 2 === 0) playBrass(layer, deg(scale, root, ch + 4), t, beatDur * 1.5, 0.06, true);
-      if (lvl >= 3) {
-        playBassDrum(layer, t + beatDur * 2, 0.26);
-        mel.forEach((d, k) => { if (d != null && k % 2 === 0) playPizz(layer, deg(scale, root + 24, d), t + k * eighth, 0.065, -0.35); });
+      for (let k = 0; k < 8; k++) {
+        playGuitar(layer, deg(s, r - 12, ch), t + k * e, e * 0.95, k % 2 === 0 ? 0.068 : 0.052, { chord: true, mute: k % 2 === 1 && sec !== 1, pan: -0.45 });
+        playGuitar(layer, deg(s, r - 12, ch), t + k * e, e * 0.95, k % 2 === 0 ? 0.068 : 0.052, { chord: true, mute: k % 2 === 1 && sec !== 1, pan: 0.45 });
+        playSynthBass(layer, deg(s, r - 24, ch), t + k * e, e * 0.9, k % 2 === 0 ? 0.19 : 0.14, true);
+        playHat(layer, t + k * e, k % 2 ? 0.065 : 0.11, k === 7 && bi % 2 === 1);
       }
+      playKick(layer, t, 0.50); playKick(layer, t + beat * 2, 0.44); playKick(layer, t + beat * 2.5, 0.34);
+      playSnare(layer, t + beat, 0.30); playSnare(layer, t + beat * 3, 0.32);
+      if (bi === 0 && sec === 1) playCrash(layer, t, 1.3, 0.16);
+      // Signature Starlantern Motif on Pop-Rock Guitar Lead!
+      const mot = sec === 1 ? MOTIF_B : MOTIF_A;
+      const seg = bi % 2;
+      mot.slice(seg * 4, seg * 4 + 4).forEach((d, k) => {
+        playGuitar(layer, deg(s, r + 12, d), t + k * beat, beat * (k === 3 ? 0.95 : 0.72), 0.088, { pan: 0.08, vibrato: k === 3 });
+      });
+      if (lvl >= 1) playBackPad(layer, r, s, ch, t, barDur * 0.95, 0.032, "strings");
+      if (lvl >= 2) [0, 2, 4, 7].forEach((off, k) => playSynthArp(layer, deg(s, r + 12, ch + off), t + k * beat, e * 0.9, 0.048, -0.32));
+      if (lvl >= 3) playModernLead(layer, deg(s, r + 24, mot[seg * 4]), t, beat * 1.6, 0.052, 0.18);
       return barDur;
     }
 
     if (themeId === "elite") {
-      const isIntro = barIdx < 4;
-      const sec = isIntro ? -1 : Math.floor((barIdx - 4) / 8) % 4;
-      const bi = isIntro ? barIdx : (barIdx - 4) % 8;
-      const ch = isIntro ? sc.progC[bi] : (sec === 1 || sec === 2 ? sc.progB : sc.progA)[bi];
-      const mel = isIntro ? sc.melA[bi] : (sec === 1 ? sc.melB : sc.melA)[bi];
-      for (let k = 0; k < 8; k++) playPizz(layer, deg(scale, root - 12, ch + (k % 4 === 0 ? 0 : 4)), t + k * eighth, k % 2 ? 0.08 : 0.115, 0.26);
-      playBassDrum(layer, t, 0.34); playBassDrum(layer, t + beatDur * 2, 0.28);
-      playSnare(layer, t + beatDur, 0.14); playSnare(layer, t + beatDur * 3, 0.16);
-      if (isIntro && bi === 3) {
-        for (let k = 0; k < 8; k++) playTimpani(layer, deg(scale, root - 12, 4), t + k * eighth, 0.16 + k * 0.03);
-        playCymbal(layer, t, barDur, 0.11, true);
+      // 36 bars = 60.8s Tense Electro-Rock (Pulsing Synth Arp + Sharp Guitar Riff + Tight Beat!)
+      const isIntro = barIdx < 4, sec = isIntro ? -1 : Math.floor((barIdx - 4) / 8) % 4, bi = isIntro ? barIdx : (barIdx - 4) % 8;
+      const ch = (sec === 1 ? sc.progB : sc.progA)[bi % 8];
+      // Driving 16th/8th electro synth bass & arpeggiator
+      for (let k = 0; k < 8; k++) {
+        playSynthBass(layer, deg(s, r - 12, ch + (k === 7 ? 4 : 0)), t + k * e, e * 0.85, 0.22, true);
+        playSynthArp(layer, deg(s, r + 12, ch + [0, 2, 4, 7, 4, 2, 7, 4][k]), t + k * e, e * 0.75, 0.062, k % 2 ? 0.42 : -0.42);
+        playHat(layer, t + k * e, k % 2 ? 0.08 : 0.12, k === 6 && bi % 2 === 1);
       }
-      playBrass(layer, deg(scale, root - 12, ch), t, barDur * 0.92, isIntro ? 0.065 : 0.082, true);
-      playStringSection(layer, root, scale, ch, t, barDur * 0.95, 0.048, isIntro ? 1200 : 1850);
+      playKick(layer, t, 0.56); playKick(layer, t + beat, 0.44); playKick(layer, t + beat * 2, 0.54); playKick(layer, t + beat * 3, 0.44);
+      playSnare(layer, t + beat, 0.34); playSnare(layer, t + beat * 3, 0.36);
+      if (isIntro && bi === 3) { playCrash(layer, t, barDur, 0.16, true); for (let k = 0; k < 4; k++) playTom(layer, 160 - k * 20, t + beat * 2 + k * e, 0.34); }
+      // Crunchy palm-muted rock guitar riff
+      [0, 1.5, 2, 3].forEach((bt) => {
+        playGuitar(layer, deg(s, r, ch), t + bt * beat, e * 0.95, 0.075, { heavy: true, chord: true, mute: bt === 1.5, pan: -0.48 });
+        playGuitar(layer, deg(s, r, ch), t + bt * beat, e * 0.95, 0.075, { heavy: true, chord: true, mute: bt === 1.5, pan: 0.48 });
+      });
       if (!isIntro) {
-        mel.forEach((d, k) => { if (d != null) playBrass(layer, deg(scale, root + 12, d), t + k * eighth, eighth * 1.4, sec === 1 ? 0.072 : 0.058, sec !== 1); });
+        const mot = sec === 1 ? MOTIF_B : MOTIF_A, seg = bi % 2;
+        mot.slice(seg * 4, seg * 4 + 4).forEach((d, k) => playGuitar(layer, deg(s, r + 24, d), t + k * beat, beat * 0.78, 0.095, { heavy: true, pan: 0.08, vibrato: k === 3 }));
       }
-      if (lvl >= 1) playChordHarp(layer, root + 12, scale, ch, t, eighth, 0.04, true);
-      if (lvl >= 2 && !isIntro) mel.forEach((d, k) => { if (d != null) playWoodwind(layer, deg(scale, root + 12, d), t + k * eighth, eighth * 1.3, 0.048, true); });
-      if (lvl >= 3 && !isIntro) playChoir(layer, deg(scale, root + 12, ch + 4), t, barDur, 0.042, "aah");
+      if (lvl >= 1) playBackPad(layer, r, s, ch, t, barDur * 0.95, 0.036, "strings");
+      if (lvl >= 2 && !isIntro) playBackPad(layer, r, s, ch, t, beat * 2, 0.044, "brass");
+      if (lvl >= 3 && !isIntro) playChoirChant(layer, deg(s, r + 12, ch + 4), t, barDur, 0.044, "oh");
       return barDur;
     }
 
-    // ---- FULL SYMPHONY BOSS & HALF-HP RAGE TUTTI (40 bars) ----
+    // ---- FULL HOT-BLOODED ANIME BATTLE ROCK: BOSS (150 BPM) & RAGE (168 BPM +3 semitones + DOUBLE-KICK!) ----
     const isIntro = barIdx < 4;
     const isChorus = (barIdx >= 12 && barIdx < 20) || (barIdx >= 28 && barIdx < 36) || isRage;
     const isBuild = barIdx >= 20 && barIdx < 28;
-    const isTurn = barIdx >= 36;
-    const bi = isIntro ? barIdx : isTurn ? (barIdx - 36) : (barIdx - 4) % 8;
-    const ch = isIntro ? sc.progIntro[bi] : isBuild ? sc.progC[bi] : (barIdx >= 12 && barIdx < 20 ? sc.progB[bi] : sc.progA[bi % 8]);
-    const mel = isBuild ? sc.melC[bi] : (isChorus && barIdx < 20 ? sc.melB[bi] : sc.melA[bi % 8]);
-    const dyn = isRage ? 1.18 : isIntro ? (0.68 + bi * 0.1) : isChorus ? 1.08 : isBuild ? (0.85 + bi * 0.04) : 0.9;
+    const isFillBar = (isIntro && biOf(barIdx) === 3) || barIdx === 11 || barIdx === 27 || barIdx === 39;
+    function biOf(b) { return b < 4 ? b : b >= 36 ? (b - 36) : (b - 4) % 8; }
+    const bi = biOf(barIdx);
+    const ch = isIntro ? sc.progIntro[bi] : isBuild ? sc.progC[bi] : ((barIdx >= 12 && barIdx < 20) ? sc.progB[bi] : sc.progA[bi % 8]);
+    const dyn = isRage ? 1.16 : isIntro ? (0.72 + bi * 0.09) : isChorus ? 1.08 : isBuild ? (0.88 + bi * 0.03) : 0.94;
 
-    // 1. Contrabass Pedal Drone + Cello/Viola Galloping Ostinato
-    playStrings(layer, deg(scale, root - 24, ch), t, barDur * 0.96, 0.088 * dyn, { bright: isRage ? 880 : 680, atk: 0.08, pan: 0.10 });
+    // 1. Stereo Double-Tracked High-Gain Rhythm Electric Guitar Riff!
     for (let k = 0; k < 8; k++) {
-      const accent = k === 0 || k === 3 || k === 6 ? 1.2 : 0.85;
-      playPizz(layer, deg(scale, root - 12, ch + (k % 2 === 0 ? 0 : 4)), t + k * eighth, 0.105 * accent * dyn, k % 2 === 0 ? 0.32 : 0.12);
+      const accent = k === 0 || k === 3 || k === 6;
+      const gVol = (accent ? 0.082 : 0.056) * dyn;
+      playGuitar(layer, deg(s, r - 12, ch), t + k * e, e * 0.95, gVol, { heavy: true, chord: true, mute: !accent && !isChorus, pan: -0.56 });
+      playGuitar(layer, deg(s, r - 12, ch), t + k * e, e * 0.95, gVol, { heavy: true, chord: true, mute: !accent && !isChorus, pan: 0.56 });
+      playSynthBass(layer, deg(s, r - 24, ch), t + k * e, e * 0.88, (accent ? 0.24 : 0.17) * dyn, true);
     }
 
-    // 2. Divisi String Section (Violin I / Violin II / Viola / Cello)
-    playStringSection(layer, root, scale, ch, t, barDur * 0.96, 0.052 * dyn, isRage ? 2400 : isChorus ? 2100 : 1550);
-
-    // 3. Timpani & Gran Cassa + Rolls entering Chorus B / end of Intro
-    const rollBar = (isIntro && bi === 3) || (barIdx === 11) || (barIdx === 27) || (barIdx === 39);
-    if (rollBar) {
-      for (let k = 0; k < 8; k++) playTimpani(layer, deg(scale, root - 12, 4), t + k * eighth, (0.16 + k * 0.042) * dyn);
-      playCymbal(layer, t, barDur, 0.14 * dyn, true);
+    // 2. Modern Fast Drum Kit (DOUBLE-KICK 16ths in boss_rage!)
+    if (isFillBar) {
+      playCrash(layer, t, barDur, 0.19 * dyn, true);
+      for (let k = 0; k < 8; k++) playTom(layer, 190 - k * 14, t + k * e, (0.28 + k * 0.025) * dyn);
     } else {
-      playBassDrum(layer, t, 0.42 * dyn);
-      playBassDrum(layer, t + beatDur * 2, (isRage ? 0.4 : 0.32) * dyn);
-      playTimpani(layer, deg(scale, root - 12, ch), t, 0.28 * dyn);
-      if (isChorus || isRage) playTimpani(layer, deg(scale, root - 12, ch + 4), t + beatDur * 1.5, 0.24 * dyn);
-      playSnare(layer, t + beatDur, (isRage ? 0.22 : 0.16) * dyn);
-      playSnare(layer, t + beatDur * 3, (isRage ? 0.25 : 0.18) * dyn);
-      if (bi === 0 && (barIdx === 12 || barIdx === 28 || (isRage && barIdx % 8 === 0))) playCymbal(layer, t, 1.9, 0.15 * dyn);
-    }
-
-    // 4. Primary Theme: French Horn & Heroic Trumpet Brass
-    if (!isIntro) {
-      mel.forEach((d, k) => {
-        if (d == null) return;
-        const hold = (k < 7 && mel[k + 1] == null) ? eighth * 2.1 : eighth * 1.05;
-        playBrass(layer, deg(scale, root + 12, d), t + k * eighth, hold, (isChorus || isRage ? 0.088 : 0.072) * dyn, !(isChorus || isRage));
-      });
-    } else {
-      playBrass(layer, deg(scale, root, 0), t, barDur, 0.075 * dyn, true);
-      playBrass(layer, deg(scale, root, 4), t, barDur, 0.055 * dyn, true);
-    }
-
-    // 5. Combo Layer 1+: Harp Arpeggios + Woodwind flourishes
-    if (lvl >= 1 || isChorus || isRage) {
-      playChordHarp(layer, root + 12, scale, ch, t, eighth, 0.044 * dyn, !isBuild);
-      if (bi % 2 === 1 && !isIntro) {
-        mel.forEach((d, k) => { if (d != null && k % 2 === 0) playWoodwind(layer, deg(scale, root + 24, d), t + k * eighth, eighth * 1.4, 0.042 * dyn, isRage); });
+      if (isRage) {
+        // Blistering Double-Kick Pedal!
+        for (let k = 0; k < 16; k++) playKick(layer, t + k * s16, (k % 4 === 0 ? 0.56 : 0.36) * dyn);
+      } else {
+        playKick(layer, t, 0.58 * dyn); playKick(layer, t + beat * 0.75, 0.42 * dyn);
+        playKick(layer, t + beat * 2, 0.54 * dyn); playKick(layer, t + beat * 2.5, 0.46 * dyn);
+        if (isChorus || lvl >= 3) playKick(layer, t + beat * 3.5, 0.44 * dyn);
+      }
+      playSnare(layer, t + beat, 0.38 * dyn);
+      playSnare(layer, t + beat * 3, 0.40 * dyn);
+      for (let k = 0; k < 8; k++) playHat(layer, t + k * e, (k % 2 ? 0.08 : 0.13) * dyn, isChorus && k % 4 === 2);
+      if (bi === 0 && (barIdx === 4 || barIdx === 12 || barIdx === 28 || (isRage && barIdx % 8 === 0))) {
+        playCrash(layer, t, 1.5, 0.20 * dyn);
       }
     }
 
-    // 6. Combo Layer 2+: French Horn Power Fifths / Low Brass hits
+    // 3. Signature Starlantern Motif on Soaring Lead Guitar (harmonized dual lead in Rage!)
+    if (!isIntro) {
+      const mot = isChorus ? MOTIF_CLIMAX : (isBuild ? MOTIF_B : MOTIF_A);
+      const seg = bi % 2;
+      mot.slice(seg * 4, seg * 4 + 4).forEach((d, k) => {
+        const st = t + k * beat;
+        const hold = beat * (k === 3 ? 0.96 : 0.78);
+        playGuitar(layer, deg(s, r + 12, d), st, hold, 0.108 * dyn, { heavy: true, pan: isRage ? -0.18 : 0.08, vibrato: k === 3 });
+        if (isRage || lvl >= 3) {
+          // Harmonized twin guitar 3rd above!
+          playGuitar(layer, deg(s, r + 12, d + 2), st, hold, 0.072 * dyn, { heavy: true, pan: 0.28, vibrato: k === 3 });
+        }
+      });
+    } else {
+      // Intro tension guitar power stabs
+      playGuitar(layer, deg(s, r, 0), t, beat * 2, 0.085 * dyn, { heavy: true, chord: true, pan: -0.35 });
+      playGuitar(layer, deg(s, r, 4), t + beat * 2, beat * 2, 0.085 * dyn, { heavy: true, chord: true, pan: 0.35 });
+    }
+
+    // 4. Backing-Only Strings & Brass (strictly wide cinematic bed behind the rock band!)
+    playBackPad(layer, r, s, ch, t, barDur * 0.96, 0.036 * dyn, "strings");
+    if (lvl >= 1 || isChorus || isRage) {
+      playBackPad(layer, r, s, ch, t, barDur * 0.92, 0.034 * dyn, "brass");
+    }
+    // 5. Combo Layer 2+: Driving Synth Arp Counterpoint
     if (lvl >= 2 || isRage) {
-      playBrass(layer, deg(scale, root - 12, ch), t, beatDur * 1.8, 0.078 * dyn, true);
-      playBrass(layer, deg(scale, root - 12, ch + 4), t + beatDur * 2, beatDur * 1.8, 0.068 * dyn, true);
+      [0, 2, 4, 7, 4, 2, 7, 4].forEach((off, k) => playSynthArp(layer, deg(s, r + 24, ch + off), t + k * e, e * 0.72, 0.046 * dyn, k % 2 ? 0.44 : -0.44));
     }
-
-    // 7. Combo Layer 3+: High Violin I Descant + Driving Snare
-    if (lvl >= 3 || isRage) {
-      mel.forEach((d, k) => { if (d != null && k % 2 === 0) playStrings(layer, deg(scale, root + 24, d), t + k * eighth, eighth * 1.8, 0.048 * dyn, { bright: 3200, atk: 0.04, pan: -0.44 }); });
-      playSnare(layer, t + beatDur * 2.5, 0.14 * dyn);
-    }
-
-    // 8. Combo Layer 4 / Chorus / Build / Rage: Full Choir Pad (`Aah` / `Ooh`)
+    // 6. Combo Layer 4 / Chorus / Rage: Battle-Chant Choir Pad ("Ah"/"Oh"!)
     if (isChorus || isBuild || isRage || lvl >= 4) {
-      playChoir(layer, deg(scale, root + 12, ch), t, barDur * 0.98, (isRage ? 0.056 : 0.046) * dyn, isBuild ? "ooh" : "aah");
-      playChoir(layer, deg(scale, root + 12, ch + 4), t, barDur * 0.98, (isRage ? 0.048 : 0.038) * dyn, "aah");
+      playChoirChant(layer, deg(s, r + 12, ch), t, barDur * 0.96, (isRage ? 0.058 : 0.044) * dyn, isBuild ? "oh" : "ah");
+      playChoirChant(layer, deg(s, r + 12, ch + 4), t, barDur * 0.96, (isRage ? 0.046 : 0.036) * dyn, "ah");
     }
 
     return barDur;
@@ -13196,22 +13218,14 @@ const score = (() => {
     playHeartbeat(musicBus, ctx.currentTime + 0.01, bossLow && lowHp ? 0.56 : 0.44);
   }
 
-  // Dynamic mixing: right answer adds +1 layer (up to 4), wrong answer drops -1 layer (down to 0)
+  // Dynamic ±1 layer mixing (right +1, wrong -1, no double-step!)
   function follow(b) {
     if (!b) {
-      lastBattleRef = null;
-      lastAnsLen = -1;
-      heat = 0;
-      rage = false;
-      bossLow = false;
-      lowHp = false;
-      return;
+      lastBattleRef = null; lastAnsLen = -1; heat = 0; rage = false; bossLow = false; lowHp = false; return;
     }
-    const ans = b.answers || [];
-    const streak = getStreakFromAnswers(ans);
+    const ans = b.answers || [], streak = getStreakFromAnswers(ans);
     if (b !== lastBattleRef || ans.length < lastAnsLen) {
-      lastBattleRef = b;
-      lastAnsLen = ans.length;
+      lastBattleRef = b; lastAnsLen = ans.length;
       heat = Math.min(4, Math.max(0, getComboTierIndex(streak) + (streak >= 8 ? 1 : 0)));
     } else if (ans.length > lastAnsLen) {
       const prevHeat = heat;
@@ -13221,8 +13235,7 @@ const score = (() => {
       }
       lastAnsLen = ans.length;
       if (heat < prevHeat && ctx && fxBus && ["boss", "boss_rage", "elite", "mob"].includes(theme)) {
-        // Subtle low timpani cue when dropping 1 layer on wrong answer
-        playTimpani(fxBus, 38, ctx.currentTime + 0.02, 0.16);
+        playTom(fxBus, 86, ctx.currentTime + 0.02, 0.22);
       }
     }
 
@@ -13234,8 +13247,8 @@ const score = (() => {
     if (isRageNow && !rage && ctx && layer && inCombat && !auditionMode) {
       rage = true;
       const t = ctx.currentTime;
-      playCymbal(musicBus, t, 1.1, 0.22, true);
-      for (let k = 0; k < 6; k++) playTimpani(musicBus, 45 + k, t + k * 0.06, 0.24 + k * 0.04);
+      playCrash(musicBus, t, 1.0, 0.24, true);
+      for (let k = 0; k < 6; k++) playTom(musicBus, 120 + k * 14, t + k * 0.05, 0.30 + k * 0.03);
       if (theme === "boss" || theme === "duel" || theme === "elite") change("boss_rage", true);
     } else {
       rage = isRageNow;
@@ -13244,21 +13257,21 @@ const score = (() => {
 
   function currentBpm() {
     if (SCORES[theme]?.bpm) return SCORES[theme].bpm;
-    if (theme === "win") return 132;
-    if (theme === "fail") return 60;
-    return 96;
+    if (theme === "win") return 144;
+    if (theme === "fail") return 68;
+    return 108;
   }
 
   function activeLayers() {
-    if (theme === "win") return ["brass_fanfare", "horn", "violin_viola_cello", "choir", "harp_gliss", "timpani", "bass_drum", "cymbal"];
-    if (theme === "fail") return ["cello", "viola", "violin", "oboe", "timpani", "choir_ooh"];
+    if (theme === "win") return ["highgain_guitar_motif", "power_chords", "rock_drums", "backing_brass", "choir_chant"];
+    if (theme === "fail") return ["clean_guitar_motif", "warm_pad", "backing_strings", "soft_bass"];
     const sc = SCORES[theme] || SCORES.map;
     const arr = [...sc.layers];
     const isCombat = ["mob", "elite", "boss", "boss_rage", "duel"].includes(theme);
-    if (isCombat && heat >= 1 && !arr.includes("harp")) arr.push("combo_harp");
-    if (isCombat && heat >= 2 && !arr.includes("brass_horn_trumpet")) arr.push("combo_low_brass");
-    if (isCombat && heat >= 3) arr.push("combo_violin_descant");
-    if (isCombat && heat >= 4 && !arr.includes("choir")) arr.push("combo_choir");
+    if (isCombat && heat >= 1 && !arr.includes("backing_brass")) arr.push("combo_backing_brass");
+    if (isCombat && heat >= 2) arr.push("combo_synth_arp");
+    if (isCombat && heat >= 3) arr.push("combo_twin_guitar");
+    if (isCombat && heat >= 4 && !arr.includes("choir_chant")) arr.push("combo_choir_chant");
     if (isCombat && (bossLow || lowHp) && !arr.includes("heartbeat")) arr.push("heartbeat");
     return arr;
   }
@@ -13276,132 +13289,81 @@ const score = (() => {
     a.connect(g).connect(fxBus); a.start(t);
   }
 
-  // ---- REBUILT 18-CUE SFX SUITE ----
+  // ---- MODERN ANIME COMBAT & EVENT SFX SUITE (18 cues) ----
   function cue(kind, power = 1) {
     if (!ctx || !opt().sound || opt().muted || hidden || !fxBus) return;
     const t = ctx.currentTime + 0.002;
-    const impactSub = (st, f1, f2, d, v) => {
+    const sub = (st, f1, f2, d, v) => {
       const o = ctx.createOscillator(); o.type = "sine";
       o.frequency.setValueAtTime(f1, st); o.frequency.exponentialRampToValueAtTime(f2, st + d * 0.6);
       o.connect(makeGain(fxBus, st, d, v, 0.003, d * 0.8)); o.start(st); o.stop(st + d + 0.02);
     };
-    const sweepNoise = (st, d, fStart, fEnd, v, q = 1.4) => {
+    const sweep = (st, d, f1, f2, v, q = 1.4) => {
       const n = ctx.createBufferSource(), fl = ctx.createBiquadFilter();
       n.buffer = getNoise(); fl.type = "bandpass"; fl.Q.value = q;
-      fl.frequency.setValueAtTime(fStart, st); fl.frequency.exponentialRampToValueAtTime(Math.max(80, fEnd), st + d * 0.85);
-      n.connect(fl).connect(makeGain(fxBus, st, d, v, 0.004, d * 0.72));
+      fl.frequency.setValueAtTime(f1, st); fl.frequency.exponentialRampToValueAtTime(Math.max(80, f2), st + d * 0.85);
+      n.connect(fl).connect(makeGain(fxBus, st, d, v, 0.003, d * 0.72));
       n.start(st, Math.random() * 0.4); n.stop(st + d + 0.04);
     };
-    const metallic = (st, f, v, d = 0.34) => {
-      [1, 1.5, 2.71, 4.07].forEach((r, i) => {
-        const o = ctx.createOscillator(); o.type = i % 2 ? "triangle" : "sine";
-        o.frequency.setValueAtTime(f * r, st); o.frequency.exponentialRampToValueAtTime(f * r * 0.96, st + d);
-        o.connect(makeGain(fxBus, st, d + i * 0.03, v / (1.4 + i), 0.002, d * 0.8));
-        o.start(st); o.stop(st + d + 0.14);
-      });
-    };
+    const metal = (st, f, v, d = 0.3) => [1, 1.5, 2.71, 4.07].forEach((r, i) => {
+      const o = ctx.createOscillator(); o.type = i % 2 ? "triangle" : "sine";
+      o.frequency.setValueAtTime(f * r, st); o.frequency.exponentialRampToValueAtTime(f * r * 0.96, st + d);
+      o.connect(makeGain(fxBus, st, d + i * 0.03, v / (1.4 + i), 0.002, d * 0.8)); o.start(st); o.stop(st + d + 0.14);
+    });
 
     switch (kind) {
-      case "swing":
-        sweepNoise(t, 0.22, 680, 4200, 0.24, 1.6);
-        sweepNoise(t + 0.05, 0.18, 2800, 520, 0.18, 1.1);
-        break;
+      case "swing": sweep(t, 0.20, 760, 4800, 0.26, 1.6); sweep(t + 0.04, 0.16, 3200, 560, 0.2, 1.1); break;
       case "hit":
-        impactSub(t, 195, 48, 0.32, 0.44 + power * 0.06);
-        sweepNoise(t, 0.14, 1400 + power * 300, 320, 0.34, 0.9);
-        metallic(t, 520 + power * 80, 0.14 + power * 0.025, 0.26);
-        cry(false, t + 0.01, power);
+        sub(t, 210, 44, 0.30, 0.48 + power * 0.05); sweep(t, 0.14, 1600 + power * 320, 320, 0.36, 0.9);
+        metal(t, 560 + power * 80, 0.15 + power * 0.025, 0.24); cry(false, t + 0.01, power);
         if (power >= 3) cue("crit", power);
         break;
       case "crit":
-        impactSub(t, 165, 34, 0.46, 0.56);
-        sweepNoise(t, 0.28, 4800, 420, 0.36, 1.2);
-        metallic(t, 880, 0.2, 0.45);
-        playBrass(fxBus, 62, t, 0.38, 0.1, false);
-        playBrass(fxBus, 69, t + 0.02, 0.4, 0.08, false);
+        sub(t, 180, 32, 0.44, 0.60); sweep(t, 0.26, 5200, 400, 0.38, 1.2); metal(t, 920, 0.22, 0.42);
+        playGuitar(fxBus, 64, t, 0.38, 0.10, { heavy: true, chord: true });
         break;
       case "break":
-        impactSub(t, 150, 30, 0.55, 0.58);
-        sweepNoise(t, 0.42, 6200, 680, 0.42, 3.2);
-        [1046, 1318, 1568, 2093].forEach((f, i) => metallic(t + i * 0.03, f, 0.16, 0.25));
-        playBrass(fxBus, 45, t, 0.45, 0.14, true);
+        sub(t, 160, 28, 0.52, 0.60); sweep(t, 0.40, 6400, 620, 0.44, 3.0);
+        [1046, 1318, 1568, 2093].forEach((f, i) => metal(t + i * 0.03, f, 0.17, 0.24));
+        playGuitar(fxBus, 52, t, 0.45, 0.11, { heavy: true, chord: true });
         break;
       case "ko":
-        playTimpani(fxBus, 38, t, 0.62);
-        playBassDrum(fxBus, t, 0.68);
-        playCymbal(fxBus, t, 1.9, 0.24);
-        playBrass(fxBus, 50, t + 0.06, 0.95, 0.15, true);
-        playBrass(fxBus, 57, t + 0.08, 0.95, 0.12, true);
-        playBrass(fxBus, 62, t + 0.1, 1.0, 0.12, false);
+        playKick(fxBus, t, 0.72); playCrash(fxBus, t, 1.8, 0.28); playTom(fxBus, 92, t + 0.04, 0.52);
+        playGuitar(fxBus, 52, t + 0.05, 0.95, 0.12, { heavy: true, chord: true, pan: -0.3 });
+        playGuitar(fxBus, 64, t + 0.08, 0.95, 0.10, { heavy: true, pan: 0.3, vibrato: true });
         break;
       case "hurt":
-        impactSub(t, 165, 36, 0.38, 0.52);
-        sweepNoise(t, 0.22, 920, 180, 0.42, 0.9);
-        metallic(t, 340, 0.16, 0.28);
-        cry(true, t + 0.015, power);
+        sub(t, 165, 36, 0.38, 0.52); sweep(t, 0.22, 920, 180, 0.42, 0.9); metal(t, 340, 0.16, 0.28); cry(true, t + 0.015, power);
         break;
       case "level":
-        [0, 2, 4, 7, 9, 11, 14].forEach((d, i) => playHarp(fxBus, deg(MAJ, 62, d), t + i * 0.055, 0.1, 1.2));
-        playBrass(fxBus, 62, t + 0.28, 0.72, 0.095, false);
-        playBrass(fxBus, 69, t + 0.32, 0.75, 0.085, true);
-        playCymbal(fxBus, t + 0.3, 1.1, 0.1);
+        [0, 4, 7, 9, 11, 14].forEach((d, i) => playModernLead(fxBus, deg(MAJ, 67, d), t + i * 0.055, 0.55, 0.075));
+        playGuitar(fxBus, 55, t + 0.25, 0.75, 0.09, { heavy: true, chord: true });
+        playCrash(fxBus, t + 0.28, 1.1, 0.14);
         break;
       case "capture":
-        playTimpani(fxBus, 50, t, 0.45);
-        playTimpani(fxBus, 57, t + 0.16, 0.48);
-        [[62, 0, 0.2], [66, 0.16, 0.2], [69, 0.32, 0.24], [74, 0.54, 0.95]].forEach(([m, off, d]) => {
-          playBrass(fxBus, m, t + off, d, 0.12, false);
-          playBrass(fxBus, m - 12, t + off, d, 0.08, true);
-        });
-        [62, 66, 69, 74, 78].forEach((m, i) => playHarp(fxBus, m, t + 0.5 + i * 0.05, 0.09, 1.2));
-        playCymbal(fxBus, t + 0.52, 1.4, 0.14);
+        playKick(fxBus, t, 0.62); playSnare(fxBus, t + 0.18, 0.36);
+        [0, 4, 7, 12].forEach((s, i) => playGuitar(fxBus, 55 + s, t + i * 0.11, i === 3 ? 0.95 : 0.25, 0.10, { heavy: true }));
+        playCrash(fxBus, t + 0.35, 1.4, 0.18);
+        playChoirChant(fxBus, 67, t + 0.35, 1.0, 0.06, "ah");
         break;
       case "gacha":
-        for (let i = 0; i < 4; i++) {
-          impactSub(t + i * 0.085, 520, 260, 0.05, 0.18);
-          sweepNoise(t + i * 0.085, 0.04, 3200, 1400, 0.14, 2.0);
-        }
-        [67, 71, 74, 79].forEach((m, i) => playHarp(fxBus, m, t + 0.36 + i * 0.05, 0.09, 0.9));
+        for (let i = 0; i < 4; i++) { sub(t + i * 0.08, 540, 260, 0.05, 0.18); sweep(t + i * 0.08, 0.04, 3400, 1400, 0.15, 2.0); }
+        [67, 71, 74, 79].forEach((m, i) => playSoftKeys(fxBus, m, t + 0.35 + i * 0.05, 0.7, 0.09, true));
         break;
       case "gacha_ssr":
-        [0, 1, 2, 4, 6, 7, 9, 11, 14].forEach((d, i) => playHarp(fxBus, deg(MAJ, 62, d), t + i * 0.045, 0.12, 1.6));
-        playBrass(fxBus, 62, t + 0.25, 1.1, 0.11, false);
-        playBrass(fxBus, 74, t + 0.32, 1.2, 0.1, false);
-        playChoir(fxBus, 69, t + 0.3, 1.1, 0.06, "aah");
-        playCymbal(fxBus, t + 0.25, 1.6, 0.14);
+        [0, 2, 4, 6, 7, 9, 11, 14].forEach((d, i) => playSynthArp(fxBus, deg(MAJ, 67, d), t + i * 0.045, 0.7, 0.095));
+        playGuitar(fxBus, 55, t + 0.25, 1.1, 0.10, { heavy: true, chord: true });
+        playChoirChant(fxBus, 74, t + 0.28, 1.1, 0.065, "ah");
+        playCrash(fxBus, t + 0.25, 1.5, 0.18);
         break;
-      case "yes":
-        playHarp(fxBus, 74, t, 0.095, 0.55);
-        playHarp(fxBus, 78, t + 0.055, 0.105, 0.72);
-        break;
-      case "no":
-        impactSub(t, 160, 62, 0.26, 0.32);
-        playWoodwind(fxBus, 52, t + 0.02, 0.22, 0.09, true);
-        break;
-      case "gear":
-        sweepNoise(t, 0.44, 420, 4400, 0.3, 1.6);
-        playTimpani(fxBus, 45, t + 0.08, 0.32);
-        playBrass(fxBus, 57, t + 0.12, 0.34, 0.08, true);
-        break;
-      case "tier":
-        [62, 66, 69, 74].forEach((m, i) => playHarp(fxBus, m, t + i * 0.05, 0.08, 0.7));
-        break;
-      case "coin":
-        metallic(t, 988, 0.12, 0.24);
-        metallic(t + 0.06, 1319, 0.14, 0.38);
-        break;
-      case "win":
-        playTimpani(fxBus, 50, t, 0.4);
-        [62, 66, 69, 74].forEach((m, i) => playBrass(fxBus, m, t + i * 0.075, 0.55, 0.09, i < 2));
-        break;
-      case "fail":
-        playTimpani(fxBus, 38, t, 0.38);
-        playStrings(fxBus, 45, t + 0.05, 0.75, 0.08, { bright: 620, pan: 0.2 });
-        break;
-      case "click":
-        sweepNoise(t, 0.05, 2100, 900, 0.11, 2.0);
-        impactSub(t, 420, 180, 0.045, 0.08);
-        break;
+      case "yes": playCleanGuitar(fxBus, 74, t, 0.45, 0.11, -0.15); playCleanGuitar(fxBus, 79, t + 0.055, 0.6, 0.12, 0.15); break;
+      case "no": sub(t, 160, 62, 0.24, 0.34); playTom(fxBus, 92, t + 0.02, 0.24); break;
+      case "gear": sweep(t, 0.42, 480, 4800, 0.32, 1.6); playTom(fxBus, 120, t + 0.06, 0.32); playGuitar(fxBus, 52, t + 0.1, 0.4, 0.09, { heavy: true, chord: true }); break;
+      case "tier": [67, 71, 74, 79].forEach((m, i) => playSynthArp(fxBus, m, t + i * 0.05, 0.45, 0.08)); break;
+      case "coin": metal(t, 988, 0.12, 0.22); metal(t + 0.06, 1319, 0.14, 0.35); break;
+      case "win": playCrash(fxBus, t, 1.2, 0.16); [55, 59, 62, 67].forEach((m, i) => playGuitar(fxBus, m, t + i * 0.07, 0.55, 0.09, { heavy: true })); break;
+      case "fail": playTom(fxBus, 86, t, 0.36); playCleanGuitar(fxBus, 52, t + 0.06, 0.75, 0.09, 0); break;
+      case "click": sweep(t, 0.05, 2200, 950, 0.11, 2.0); sub(t, 420, 180, 0.045, 0.08); break;
     }
   }
 
@@ -13415,22 +13377,16 @@ const score = (() => {
     const t = ctx.currentTime;
     if (layer) {
       const old = layer;
-      try {
-        old.gain.cancelScheduledValues(t);
-        old.gain.setTargetAtTime(0.0001, t, 0.18);
-        setTimeout(() => { try { old.disconnect(); } catch (_) {} }, 1100);
-      } catch (_) {}
+      try { old.gain.cancelScheduledValues(t); old.gain.setTargetAtTime(0.0001, t, 0.16); setTimeout(() => { try { old.disconnect(); } catch (_) {} }, 1000); } catch (_) {}
     }
     layer = ctx.createGain();
     layer.gain.setValueAtTime(0.0001, t);
-    layer.gain.linearRampToValueAtTime(1, t + 0.35);
+    layer.gain.linearRampToValueAtTime(1, t + 0.28);
     layer.connect(dryGain);
     if (reverbSend) layer.connect(reverbSend);
-    nextTime = t + 0.03;
-    step = 0;
-    barCount = 0;
-    if (theme === "win") playFanfareWin(layer, t + 0.04);
-    else if (theme === "fail") playLamentFail(layer, t + 0.04);
+    nextTime = t + 0.03; step = 0; barCount = 0;
+    if (theme === "win") playWinAnthem(layer, t + 0.04);
+    else if (theme === "fail") playFailGuitar(layer, t + 0.04);
     else tick();
     syncSettingsUI();
   }
@@ -13441,40 +13397,27 @@ const score = (() => {
         const C = window.AudioContext || window.webkitAudioContext;
         if (!C) return;
         ctx = audioCtx = new C();
-        fxBus = ctx.createGain();
-        musicBus = ctx.createGain();
-        dryGain = ctx.createGain();
-        wetGain = ctx.createGain();
-        dryGain.gain.value = 0.78;
-        wetGain.gain.value = 0.38;
-        fxBus.gain.value = 0;
-        musicBus.gain.value = 0;
+        fxBus = ctx.createGain(); musicBus = ctx.createGain();
+        dryGain = ctx.createGain(); wetGain = ctx.createGain();
+        dryGain.gain.value = 0.84; wetGain.gain.value = 0.26;
+        fxBus.gain.value = 0; musicBus.gain.value = 0;
 
         const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4;
-        comp.attack.value = 0.008; comp.release.value = 0.22;
+        comp.threshold.value = -12; comp.knee.value = 14; comp.ratio.value = 5;
+        comp.attack.value = 0.004; comp.release.value = 0.16;
         comp.connect(ctx.destination);
 
         try {
-          reverbSend = ctx.createConvolver();
-          reverbSend.buffer = createHallIR(2.2, 2.45);
-          reverbSend.connect(wetGain);
-          wetGain.connect(musicBus);
-        } catch (_) {
-          reverbSend = null;
-        }
-        dryGain.connect(musicBus);
-        musicBus.connect(comp);
-        fxBus.connect(comp);
-        unlocked = true;
-        volume();
-        change(theme, true);
-        seq = setInterval(tick, 120);
-        hbTimer = setInterval(heartbeatTick, 1050);
+          reverbSend = ctx.createConvolver(); reverbSend.buffer = createStudioIR(1.35, 3.2);
+          reverbSend.connect(wetGain); wetGain.connect(musicBus);
+        } catch (_) { reverbSend = null; }
+        dryGain.connect(musicBus); musicBus.connect(comp); fxBus.connect(comp);
+        unlocked = true; volume(); change(theme, true);
+        seq = setInterval(tick, 110);
+        hbTimer = setInterval(heartbeatTick, 1000);
       }
       if (ctx.state === "suspended") {
         ctx.resume().catch(() => {});
-        // iOS Safari silent wake buffer
         const buf = ctx.createBuffer(1, 1, ctx.sampleRate);
         const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start(0);
       }
@@ -13484,19 +13427,14 @@ const score = (() => {
   function syncSettingsUI() {
     const s = opt();
     const m = document.getElementById("mute11");
-    if (m) {
-      m.textContent = s.muted ? "解除靜音" : "全部靜音";
-      m.setAttribute("aria-pressed", String(!!s.muted));
-    }
+    if (m) { m.textContent = s.muted ? "解除靜音" : "全部靜音"; m.setAttribute("aria-pressed", String(!!s.muted)); }
     for (const [key, def] of [["musicVol", 52], ["fxVol", 65]]) {
-      const el = document.getElementById(key);
-      if (el) el.value = s[key] ?? def;
-      const pct = document.getElementById(key + "Pct");
-      if (pct) pct.textContent = `${s[key] ?? def}%`;
+      const el = document.getElementById(key); if (el) el.value = s[key] ?? def;
+      const pct = document.getElementById(key + "Pct"); if (pct) pct.textContent = `${s[key] ?? def}%`;
     }
     const stat = document.getElementById("bgmStatus153");
     if (stat) {
-      const label = SCORES[theme]?.name || (theme === "win" ? "勝利・銅管凱旋（單次）" : theme === "fail" ? "失敗・低弦下行（單次）" : theme);
+      const label = SCORES[theme]?.name || (theme === "win" ? "勝利・熱血凱旋搖滾（單次）" : theme === "fail" ? "失敗・餘燼靜吉他（單次）" : theme);
       const durTxt = SCORES[theme] ? `循環 ${(SCORES[theme].bars * 4 * 60 / SCORES[theme].bpm).toFixed(1)} 秒・` : "";
       const duckTxt = duck ? "・英聽降音中" : "";
       const muteTxt = s.muted ? "・已靜音" : "";
@@ -13516,33 +13454,25 @@ const score = (() => {
     document.addEventListener("visibilitychange", () => { hidden = document.hidden; volume(); });
     const m = document.getElementById("mute11"), s = opt();
     for (const [key, def] of [["musicVol", 52], ["fxVol", 65]]) {
-      const el = document.getElementById(key);
-      if (!el) continue;
+      const el = document.getElementById(key); if (!el) continue;
       el.value = s[key] ?? def;
-      el.oninput = () => {
-        s[key] = Number(el.value);
-        volume();
-        syncSettingsUI();
-        saveState();
-      };
+      el.oninput = () => { s[key] = Number(el.value); volume(); syncSettingsUI(); saveState(); };
     }
     if (m) m.onclick = () => { s.muted = !s.muted; volume(); syncSettingsUI(); saveState(); };
     syncSettingsUI();
   }
 
-  function audition(id) {
-    unlock();
-    change(id, true, true);
-  }
+  function audition(id) { unlock(); change(id, true, true); }
 
   return {
     cue, follow, setup, change, audition, volume, syncSettingsUI, unlock,
     bus: () => fxBus,
     duck: (v) => { duck = !!v; volume(); syncSettingsUI(); },
+    motif: () => ({ A: [...MOTIF_A], B: [...MOTIF_B], climax: [...MOTIF_CLIMAX] }),
     listThemes: () => ({
       ...Object.fromEntries(Object.entries(SCORES).map(([k, v]) => [k, { name: v.name, key: v.key, bpm: v.bpm, bars: v.bars, loopSec: +(v.bars * 4 * 60 / v.bpm).toFixed(1), layers: v.layers }])),
-      win: { name: "勝利・銅管凱旋", key: "D 大調", bpm: 132, bars: 0, loopSec: null, oneShot: true, layers: ["brass_fanfare", "horn", "violin_viola_cello", "choir", "harp_gliss", "timpani", "bass_drum", "cymbal"] },
-      fail: { name: "失敗・低弦下行", key: "D 小調", bpm: 60, bars: 0, loopSec: null, oneShot: true, layers: ["cello", "viola", "violin", "oboe", "timpani", "choir_ooh"] }
+      win: { name: "勝利・熱血凱旋搖滾", key: "G 大調", bpm: 144, bars: 0, loopSec: null, oneShot: true, layers: ["highgain_guitar_motif", "power_chords", "rock_drums", "backing_brass", "choir_chant"] },
+      fail: { name: "失敗・餘燼靜吉他", key: "E 小調", bpm: 68, bars: 0, loopSec: null, oneShot: true, layers: ["clean_guitar_motif", "warm_pad", "backing_strings", "soft_bass"] }
     }),
     status: () => ({ theme, heat, rage, bossLow, lowHp, duck, auditionMode, bpm: currentBpm(), loopSec: SCORES[theme] ? +(SCORES[theme].bars * 4 * 60 / SCORES[theme].bpm).toFixed(1) : null, layersActive: activeLayers(), layerCount: activeLayers().length, unlocked: !!ctx, hasReverb: !!reverbSend, musicVol: opt().musicVol ?? 52, fxVol: opt().fxVol ?? 65, muted: !!opt().muted, duckFactor: duck ? 0.12 : 1 })
   };
@@ -14871,6 +14801,15 @@ if(ab.pending13){showView('battle');playTransitions13(ab);return}
     panel.scrollTop=0;
     panel.classList.toggle('reviewing',!!ab.awaitingNext);
     paint14(ab);
+    const ekp = document.getElementById('early-ko-pill154');
+    if (ekp) {
+      if (voyage.active(ab)) {
+        ekp.hidden = false;
+        if (ab.wave >= 2) { ekp.className = 'early-ko-pill154 boss'; ekp.textContent = '👑 BOSS 段不提早'; }
+        else if (ab.earlyKoWaves?.[ab.wave]) { ekp.className = 'early-ko-pill154 triggered'; ekp.textContent = `✓ 已提早擊破 → 進${voyage.levels[ab.wave+1]}`; }
+        else { ekp.className = 'early-ko-pill154'; ekp.textContent = `⚡ 提早擊破 ${Math.min(3, ab.waveStreak || 0)}/3`; }
+      } else ekp.hidden = true;
+    }
 
 
 
@@ -15186,6 +15125,7 @@ const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
         window.BattleFX.playHeroAttack({
           dmgText,
           isKO:isKO&&!BossPhase.thresholds(ab,ab.lastDmgDealt).length,
+          bossFinalKO:!!(isKO&&!BossPhase.thresholds(ab,ab.lastDmgDealt).length&&(!ab?.waveVersion||ab.wave===2)),
           heroIsKO,
           bossIsKO,
           move: moveObj,power:tierIdx+1,
@@ -15300,6 +15240,8 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
       isTimeout: !!isTimeout, isCorrect, concept: q.concept, errorTag: q.errorTag
     };
     if(firstTry){ab.firstAnswers14??={};ab.firstAnswers14[ab.index]={...ab.answers[ab.index]}}
+    const earlyBreakHit = voyage.streakBreak(ab, isCorrect);
+    if (earlyBreakHit) { playSfx("ko"); showToast(`⚡ 連對 3 題！提早擊破【${voyage.levels[ab.wave]}】！結算加發提早擊破獎勵`); }
     ab.awaitingNext = true;
     paint14(ab);
     if (isCorrect) {
@@ -15384,7 +15326,8 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
       `;
     }
     const resultTitle=card.querySelector(".feedback-title");
-    if(resultTitle&&ab.afterKO)resultTitle.textContent=(isCorrect?"答對了！":ansRecord.isTimeout?"逾時":"答錯了")+"　本段敵人已倒下，這題照常計分。";
+    if(resultTitle&&ab.earlyKoJustTriggered)resultTitle.textContent=`⚡ 連對 3 題！提早擊破【${voyage.levels[ab.wave]}】→ 提前進入【${voyage.levels[ab.wave+1]}】！（剩題照常計分，已加發提早擊破獎勵）`;
+    else if(resultTitle&&ab.afterKO)resultTitle.textContent=(isCorrect?"答對了！":ansRecord.isTimeout?"逾時":"答錯了")+"　本段敵人已倒下，這題照常計分。";
     else if(resultTitle&&ab.lastBossSkill)resultTitle.prepend("【"+ab.lastBossSkill+"】");
     const digits=document.getElementById('course-track').cloneNode(true);digits.id='feedback-progress14';digits.querySelector('small')?.remove();
     if(!ab.bonusMode && first14(ab,ab.index)?.isCorrect!==isCorrect)digits.firstElementChild.firstElementChild.textContent='重答不改首答分數';
@@ -15585,7 +15528,7 @@ if(o.action==='unknown'||o.action==='rival')return '<div class="v12-subpanel">'+
           ${lvUpHtml}
           ${storyLine ? `<div class="story-quote">${escapeHtml(storyLine)}</div>` : ""}
         </div>
-        ${terOutcomeHtml}${duelOutcomeHtml}
+        ${terOutcomeHtml}${duelOutcomeHtml}${ab.earlyKoReward?.waves?.length ? `<div class="v12-subpanel" id="early-ko-settle154" style="border-color:#d97706; background:#fffbeb;"><strong>⚡ 連對提早擊破獎勵（${escapeHtml(ab.earlyKoReward.waves.join("・"))}）：經驗 +${ab.earlyKoReward.xp}・星幣 +${ab.earlyKoReward.coins}</strong></div>` : ""}
 ${ab.receipt13?receipt13(ab):''}
         <div class="result-score-grid">
           <div class="score-box"><div class="label">首次答對</div><div class="val">${firstCorrect} / ${ab.deck.length}</div></div>
@@ -16656,6 +16599,20 @@ previewMonth14();    const mount = document.getElementById("unit-toggles-mount")
     document.querySelectorAll("#sfxAudition153 [data-sfx]").forEach((btn) => {
       btn.addEventListener("click", () => { score.unlock(); playSfx(btn.dataset.sfx, btn.dataset.sfx === "crit" ? 4 : 2); });
     });
+    document.getElementById("battle-stage")?.addEventListener("click", () => window.BattleFX?.skip?.());
+    document.querySelectorAll("#koDemo154 [data-ko-demo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const st = btn.dataset.koDemo;
+        const box = document.getElementById("koDemoBox154"), dm = document.getElementById("koDemoDummy154");
+        if (!box || !dm) return;
+        score.unlock(); playSfx(st === "boss" ? "ko" : "crit", 4);
+        dm.className = "ko-demo-dummy154"; box.classList.remove("is-boss-slowmo"); void dm.offsetWidth;
+        if (st === "boss") { box.classList.add("is-boss-slowmo"); dm.textContent = "王"; setTimeout(() => dm.classList.add("is-ko-ash"), 180); }
+        else if (st === "launch") { dm.textContent = "飛"; dm.classList.add("is-ko-launch"); }
+        else { dm.textContent = "灰"; dm.classList.add("is-ko-ash"); }
+        setTimeout(() => { dm.className = "ko-demo-dummy154"; dm.textContent = "敵"; box.classList.remove("is-boss-slowmo"); }, 1120);
+      });
+    });
     BossPhase.init({hero:getActiveHeroObj,sound:()=>playSfx("gear"),motion:()=>state.settings.motion});
     Signature.theatre({current:()=>getActiveHeroObj().id,stage:evo.stage,owned:isHeroUnlocked,motion:()=>state.settings.motion,sound:()=>playSfx("gear")});
     document.getElementById("ev-close").onclick=()=>document.getElementById("ev-dialog").close();
@@ -16887,6 +16844,7 @@ window.__v14=window.__v13=window.__v12;
       }
       const inBattle = document.getElementById("view-battle").classList.contains("active");
       if (!inBattle || timerPausedByModal || !state.activeBattle) return;
+      if (window.BattleFX?.skip?.()) { e.preventDefault(); return; }
       if (state.activeBattle.awaitingNext && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault(); advanceBattle(); return;
       }
