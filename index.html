@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>星燈城堡遠征隊 v15.6｜五科會考・擊破不留屍體・城堡王國版</title>
+  <title>星燈城堡遠征隊 v15.7｜五科會考・連擊姿勢・格鬥氣條與完美大招</title>
   <meta name="description" content="家庭自學版，五科練習、錯題複測與星燈冒險。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Crect x='11' y='5' width='10' height='3' rx='1' fill='%23f9e29c'/%3E%3Crect x='8' y='8' width='16' height='15' rx='5' fill='%23f59e0b' stroke='%23f9e29c' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='7' rx='2' fill='%23fef3c7'/%3E%3Crect x='12' y='23' width='8' height='3' rx='1' fill='%23f9e29c'/%3E%3C/svg%3E" />
 
@@ -3983,6 +3983,63 @@ body:has(#view-battle.active) #topbar{display:none}
 .audition153 button.is-active{background:#0f766e;color:#fff;border-color:#0f766e}
 .sfx-row153{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .sfx-row153 button{padding:4px 8px;border-radius:7px;border:1px solid #94a3b8;background:#f8fafc;color:#1e293b;font-size:11px;font-weight:700;cursor:pointer}
+
+/* === v15.7 Combo Poses, Persistent Counter, KOF Super Gauge & Perfect Super === */
+.hp-combo-badge157{display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:900;color:#fff;background:linear-gradient(135deg,#f97316,#dc2626);border:1.5px solid #fef08a;box-shadow:0 2px 8px rgba(239,68,68,.55);line-height:1.25;letter-spacing:.3px;animation:comboPop157 .32s cubic-bezier(.18,1.5,.38,1)}
+.hp-combo-badge157.c3{background:linear-gradient(135deg,#ec4899,#9333ea);box-shadow:0 0 10px rgba(236,72,153,.75)}
+.hp-combo-badge157.c4{background:linear-gradient(135deg,#f59e0b,#dc2626,#7c3aed);box-shadow:0 0 14px rgba(250,204,21,.9);border-color:#fff}
+.hp-combo-badge157.is-shatter{animation:comboShatter157 480ms cubic-bezier(.4,0,.9,.5) forwards !important;background:linear-gradient(135deg,#64748b,#334155)!important;border-color:#cbd5e1!important}
+@keyframes comboPop157{0%{transform:scale(.45) rotate(-8deg)}60%{transform:scale(1.28) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes comboShatter157{
+  0%{opacity:1;transform:scale(1.1) rotate(0);filter:brightness(1.9)}
+  24%{opacity:1;transform:translateX(-4px) rotate(-14deg) scale(1.16);filter:contrast(1.6)}
+  55%{opacity:.7;transform:translateY(10px) rotate(24deg) scale(.84) skewX(18deg);filter:blur(1px) grayscale(.8)}
+  100%{opacity:0;transform:translateY(26px) rotate(42deg) scale(.35) skewX(28deg);filter:blur(4px) grayscale(1)}
+}
+.super-gauge-wrap157{display:flex;align-items:center;gap:6px;margin-top:3px;width:100%}
+.super-gauge-bar157{position:relative;flex:1;height:8px;border-radius:999px;background:rgba(15,23,42,.88);border:1.5px solid rgba(251,191,36,.55);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}
+.super-gauge-fill157{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f59e0b 0%,#fb923c 45%,#ef4444 82%,#fef08a 100%);transition:width 280ms cubic-bezier(.22,1,.36,1);box-shadow:0 0 8px rgba(251,146,60,.65)}
+.super-gauge-tick157{position:absolute;top:0;bottom:0;width:1.5px;background:rgba(15,23,42,.65);pointer-events:none}
+.super-gauge-label157{font-size:10px;font-weight:900;color:#fde68a;white-space:nowrap;text-shadow:0 1px 2px #000;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.super-gauge-wrap157.is-ready .super-gauge-bar157{border-color:#fff;box-shadow:0 0 12px rgba(250,204,21,.95),0 0 22px rgba(239,68,68,.7);animation:gaugeReadyPulse157 680ms ease-in-out infinite alternate}
+.super-gauge-wrap157.is-ready .super-gauge-fill157{background:linear-gradient(90deg,#fef08a,#f59e0b,#ef4444,#fde047);background-size:200% 100%;animation:gaugeShine157 900ms linear infinite}
+.super-gauge-wrap157.is-ready .super-gauge-label157{color:#fff;background:linear-gradient(135deg,#dc2626,#f59e0b);padding:1px 6px;border-radius:999px;border:1px solid #fef08a;animation:gaugeReadyPulse157 620ms ease-in-out infinite alternate}
+@keyframes gaugeReadyPulse157{0%{filter:brightness(1);transform:scale(1)}100%{filter:brightness(1.32);transform:scale(1.04)}}
+@keyframes gaugeShine157{0%{background-position:0% 0%}100%{background-position:200% 0%}}
+
+.combo-banner157{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) rotate(-5deg);z-index:24;pointer-events:none;font-weight:1000;white-space:nowrap;letter-spacing:1.5px;color:#fff;text-shadow:0 4px 0 #7c2d12,0 0 18px rgba(251,191,36,.95),0 0 32px rgba(239,68,68,.75);-webkit-text-stroke:2px #450a0a;animation:comboBannerPop157 760ms cubic-bezier(.16,1.35,.32,1) forwards}
+.combo-banner157.c2{font-size:clamp(1.65rem,3.6vw,2.45rem);color:#fef08a}
+.combo-banner157.c3{font-size:clamp(2.05rem,4.4vw,2.95rem);color:#fed7aa;text-shadow:0 5px 0 #9a3412,0 0 22px rgba(249,115,22,1)}
+.combo-banner157.c4{font-size:clamp(2.45rem,5.2vw,3.45rem);color:#fff;text-shadow:0 5px 0 #6b21a8,0 0 26px rgba(236,72,153,1),0 0 42px rgba(250,204,21,.95)}
+.combo-banner157.c5{font-size:clamp(2.75rem,5.9vw,3.9rem);color:#fef9c3;text-shadow:0 6px 0 #991b1b,0 0 30px rgba(250,204,21,1),0 0 48px rgba(56,189,248,.95)}
+@keyframes comboBannerPop157{
+  0%{opacity:0;transform:translate(-50%,-42%) scale(.38) rotate(-14deg)}
+  18%{opacity:1;transform:translate(-50%,-50%) scale(1.22) rotate(-4deg)}
+  34%{opacity:1;transform:translate(-50%,-50%) scale(1.0) rotate(-5deg)}
+  76%{opacity:1;transform:translate(-50%,-54%) scale(1.03) rotate(-5deg)}
+  100%{opacity:0;transform:translate(-50%,-72%) scale(1.16) rotate(-3deg)}
+}
+.super-overlay157{position:absolute;inset:0;z-index:26;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(254,240,138,.36),rgba(15,23,42,.74) 72%);animation:superBg157 520ms ease-out forwards}
+.super-overlay157.is-perfect{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.65),rgba(245,158,11,.35) 38%,rgba(15,23,42,.82) 78%)}
+.super-band157{width:120%;padding:12px 24px;display:flex;align-items:center;justify-content:center;gap:16px;transform:rotate(-4deg);background:linear-gradient(90deg,transparent,rgba(15,23,42,.92) 18%,rgba(127,29,29,.95) 50%,rgba(15,23,42,.92) 82%,transparent);border-top:3px solid #fde047;border-bottom:3px solid #fde047;box-shadow:0 0 36px rgba(250,204,21,.75);animation:superBandSlide157 620ms cubic-bezier(.15,.95,.3,1) forwards}
+.super-overlay157.is-perfect .super-band157{background:linear-gradient(90deg,transparent,rgba(30,27,75,.94) 16%,rgba(180,83,9,.96) 50%,rgba(30,27,75,.94) 84%,transparent);border-color:#fff;box-shadow:0 0 46px rgba(255,255,255,.9),0 0 64px rgba(250,204,21,.95)}
+.super-band157 img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fef08a;box-shadow:0 0 18px #fde047;background:#0f172a}
+.super-band157 .super-txt157{display:flex;flex-direction:column;align-items:flex-start}
+.super-band157 small{font-size:.78rem;font-weight:900;color:#fef08a;letter-spacing:2px}
+.super-band157 b{font-size:clamp(1.65rem,4vw,2.6rem);font-weight:1000;color:#fff;letter-spacing:2px;text-shadow:0 3px 0 #7f1d1d,0 0 22px #fde047}
+@keyframes superBg157{0%{opacity:0}18%{opacity:1}82%{opacity:.92}100%{opacity:0}}
+@keyframes superBandSlide157{0%{transform:translateX(-30%) rotate(-4deg) scaleY(.25);opacity:0}20%{transform:translateX(0) rotate(-4deg) scaleY(1.06);opacity:1}78%{transform:translateX(0) rotate(-4deg) scaleY(1);opacity:1}100%{transform:translateX(26%) rotate(-4deg) scaleY(.7);opacity:0}}
+.mrpg-actor.hero.is-air-combo img.actor-sprite{filter:drop-shadow(0 0 12px #38bdf8) drop-shadow(0 0 22px #fde047)}
+.mrpg-actor.hero.is-super-aura img.actor-sprite{filter:drop-shadow(0 0 16px #f97316) drop-shadow(0 0 28px #fde047) brightness(1.16)}
+.mrpg-actor.hero.is-perfect-aura img.actor-sprite{filter:drop-shadow(0 0 20px #fff) drop-shadow(0 0 36px #fde047) drop-shadow(0 0 50px #ec4899) brightness(1.24)}
+.battle-stage.is-perfect-slowmo::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;background:radial-gradient(circle at 58% 50%,rgba(255,255,255,.32),rgba(250,204,21,.22) 32%,rgba(15,23,42,.62) 76%);animation:slowMo154 740ms ease-out forwards}
+@media(max-width:680px){
+  .super-gauge-bar157{height:7px}
+  .super-gauge-label157{font-size:9px;min-width:38px}
+  .hp-combo-badge157{font-size:.66rem;padding:0 5px}
+  .super-band157 img{width:46px;height:46px}
+}
+
 .mrpg-actor.is-vanished{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important}
 .mrpg-actor.is-vanished .actor-shadow,.mrpg-actor.is-vanished img.actor-sprite,.mrpg-actor.is-vanished .boss-wanted-plaque{opacity:0!important;visibility:hidden!important}
 .mrpg-actor.is-ko-ash{animation:koAsh154 620ms cubic-bezier(.25,.7,.3,1) forwards !important;pointer-events:none}
@@ -4350,7 +4407,7 @@ body:has(#view-battle.active) #topbar{display:none}
         </span>
         <span>
           <div class="brand-title">星燈城堡遠征隊</div>
-          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v15.6</div>
+          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜獵人 × 海賊　v15.7</div>
         </span>
       </button>
 
@@ -4465,10 +4522,15 @@ body:has(#view-battle.active) #topbar{display:none}
                   <div class="name-plate">
                     <span id="battle-hero-name">魯夫</span>
                     <span class="lv" id="battle-hero-lv">Lv.1</span>
+                    <span class="hp-combo-badge157" id="hp-combo-badge157" hidden>x2</span>
                   </div>
                   <div class="hp-track">
                     <div class="hp-fill hero" id="hero-hp-fill" style="width:100%;"></div>
                     <div class="hp-label" id="hero-hp-label">100 / 100</div>
+                  </div>
+                  <div class="super-gauge-wrap157" id="super-gauge-wrap157" title="格鬥氣條：答對累積・連擊加倍・答錯扣氣">
+                    <div class="super-gauge-bar157"><div class="super-gauge-fill157" id="super-gauge-fill157" style="width:0%;"></div><span class="super-gauge-tick157" style="left:25%;"></span><span class="super-gauge-tick157" style="left:50%;"></span><span class="super-gauge-tick157" style="left:75%;"></span></div>
+                    <span class="super-gauge-label157" id="super-gauge-label157">氣 0%</span>
                   </div>
                   <div class="battle-xp-track" title="角色經驗條"><div class="battle-xp-fill" id="battle-xp-fill" style="width:0%;"></div></div>
                   <div class="equipped-gear-strip" id="battle-gear-strip"></div>
@@ -4525,6 +4587,8 @@ body:has(#view-battle.active) #topbar{display:none}
 
             <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
             <div class="vfx-overlay" id="vfx-overlay" aria-hidden="true"></div>
+            <div class="combo-banner157" id="combo-banner157" aria-hidden="true" hidden></div>
+            <div class="super-overlay157" id="super-overlay157" aria-hidden="true" hidden></div>
 
             <div class="stage-quick-actions">
               <button type="button" class="mini-pill-btn" id="btn-demo-fx" hidden aria-hidden="true" tabindex="-1">⚡ 試看連擊</button>
@@ -4907,9 +4971,9 @@ body:has(#view-battle.active) #topbar{display:none}
   <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="settings-title">遊戲設定 ・ v15.6</h3>
+        <h3 id="settings-title">遊戲設定 ・ v15.7</h3>
         <button type="button" class="nav-btn ghost" id="btn-close-settings">關閉</button>
-      </div><div class="volume11"><div class="vol-row153"><label>🎼 配樂音量<input type="range" min="0" max="100" id="musicVol"><span class="vol-pct153" id="musicVolPct">52%</span></label><label>⚔️ 音效音量<input type="range" min="0" max="100" id="fxVol"><span class="vol-pct153" id="fxVolPct">65%</span></label><button id="mute11" type="button">全部靜音</button></div><div class="bgm-status153" id="bgmStatus153">目前曲目：大廳・星燈歸鄉（RO風）（點擊畫面後啟動）</div></div><details id="update156" open class="update11"><summary>v15.6　擊破完全消失不留屍體・連對提早擊破說明校正・王國城堡地名翻新</summary><p><strong>1. 擊破後完全消失（絕不留屍體／灰階圖）：</strong>小怪／菁英／BOSS 血量歸零後立刻播放擊破演出（<strong>灰飛煙滅</strong>或<strong>打飛走</strong>，BOSS 加強版含<strong>慢動作聚光＋三重衝擊波＋金色灰燼消散</strong>，全程 ≤ 1.2 秒可跳過）。演出結束即以 <code>.is-vanished</code> 徹底隱藏敵人本體、陰影與懸賞牌，不留倒地屍體、也不會因重繪或換題跳回屍體圖；下一段敵人登場時正常現身。</p><p><strong>2. 連對提早擊破規則校正（與實際程式一致）：</strong>小怪段連對 <strong>3 題</strong>、菁英段連對 <strong>3 題</strong>觸發「連對提早擊破」加獎（小怪 +20 經驗／+1 星幣、菁英 +30 經驗／+2 星幣；答錯歸零；<strong>BOSS 段不提早</strong>）。一般三題波次累計命中 2 題即血量歸零並立刻消散不留屍體，第 3 題連對發放提早擊破獎勵並銜接下一段；剩餘題目仍照常計分。</p><p><strong>3. 九大據點全面翻新為王國城堡風格：</strong>「彰化星燈遠征隊」更名「<strong>星燈城堡遠征隊</strong>」，九大據點與相關稱號改採奇幻城堡命名（潮汐海堡、燈塔守望堡、鐵輪鐘樓堡、砂影古城堡、黃金蒸汽堡、薔薇鬥技堡、翡翠高地堡、聖火神殿堡、星冕王座城；「彰化王」改為「<strong>王城霸主</strong>」）。<strong>保留全部既有存檔 ID、1,401 題庫（含地理題原題）、RO 風音樂、三段戰鬥、佔領、排行榜與月考不混冊設定。</strong></p><div style="font-size:12px;font-weight:700;margin-top:6px;">試聽各場景配樂（點擊啟動音訊）：</div><div class="audition153" id="bgmAudition153"><button type="button" data-audition="map">大廳歸鄉 (98s)</button><button type="button" data-audition="shop">商店吉他口琴</button><button type="button" data-audition="mob">小怪跳弓木管</button><button type="button" data-audition="elite">菁英顫音銅管</button><button type="button" data-audition="boss">BOSS交響搖滾</button><button type="button" data-audition="boss_rage">半血升調狂暴</button><button type="button" data-audition="win">勝利凱旋弦樂</button><button type="button" data-audition="fail">失敗鋼琴低迴</button><button type="button" data-audition="mock">模擬考柔琴</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">試聽音效：</div><div class="sfx-row153" id="sfxAudition153"><button type="button" data-sfx="swing">揮擊</button><button type="button" data-sfx="hit">命中</button><button type="button" data-sfx="crit">暴擊</button><button type="button" data-sfx="break">破防</button><button type="button" data-sfx="ko">擊破</button><button type="button" data-sfx="level">升級</button><button type="button" data-sfx="capture">佔領</button><button type="button" data-sfx="gacha">扭蛋</button><button type="button" data-sfx="gacha_ssr">SSR大獎</button></div><div style="font-size:12px;font-weight:700;margin-top:6px;">預覽擊破演出：</div><div class="sfx-row153" id="koDemo154"><button type="button" data-ko-demo="ash">灰飛煙滅</button><button type="button" data-ko-demo="launch">打飛走</button><button type="button" data-ko-demo="boss">BOSS加強版</button></div><div class="ko-demo-box154" id="koDemoBox154"><div class="ko-demo-dummy154" id="koDemoDummy154">敵</div></div></details><details id="update155" class="update11"><summary>v15.5　RO風溫暖懷舊配樂・交響搖滾 BOSS（學風格不抄曲）</summary><p><strong>1. 大廳「星燈歸鄉」（F 大調・98.2 秒循環）：</strong>以 100% 原創、可哼唱的 <code>HOME_A</code> 主題動機貫穿大廳、勝利凱旋弦樂與失敗黃昏鋼琴。採 A-B-A'-Bridge-Coda 結構，結合<strong>力度感＋延音踏板鋼琴（含非諧波泛音與擊鎚雜訊）、5.2Hz 延遲揉弦弦樂群、木管對答、豎琴琶音與輕柔撥弦</strong>。</p><p><strong>2. 全場景個性編曲：</strong>商店市集（<strong>原音吉他＋口琴感簧片主奏</strong>）、小怪戰（<strong>輕快弦樂跳弓 spiccato＋木管＋輕鼓不吵</strong>）、菁英戰（<strong>緊張弦樂顫音 tremolo＋銅管短句</strong>）、BOSS 戰（<strong>交響＋過載電吉他搖滾</strong>，半血升調 +3 半音、162 BPM 雙踏全齊奏）、勝利（<strong>溫暖凱旋弦樂變奏</strong>）、失敗（<strong>低迴鋼琴</strong>）、模擬考（<strong>專注柔琴</strong>）。零 8-bit 方波。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，盡力透過揉弦、擊鎚與泛音貼近真實樂器質感，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update154" class="update11"><summary>v15.4　熱血動漫搖滾配樂・專屬主題動機・擊破演出・連對提早擊破</summary><p><strong>1. 專屬「彰化星燈」熱血動漫搖滾配樂（StarScore v15.4）：</strong>全面告別復古遊戲感！以原創 8 音主題動機（<code>[0,4,3,2,4,7,6,4]</code>）貫穿大廳、小怪、菁英、BOSS、覺醒、勝利與失敗。編制改採<strong>真空管過載電吉他 riff／主奏、合成器貝斯與現代鼓組（大鼓／小鼓／hi-hat／筒鼓／銅鈸）</strong>，弦樂與銅管退居磅礡鋪底不主導；半血覺醒升調 +3 半音、加速至 <strong>168 BPM 並啟動雙踏大鼓</strong>＋合唱吶喊墊！7 首循環曲皆 ≥ 60 秒且具 A-B-A 段落變化，零復古 8-bit 方波。</p><p><strong>2. 敵人擊破演出（≤ 1.2 秒・可點畫面跳過）：</strong>小怪／菁英輪替<strong>「灰飛煙滅」（粒子灰燼消散）</strong>或<strong>「打飛走」（旋轉噴射＋彗星拖尾）</strong>；BOSS 擊破為加強版（<strong>慢動作聚光＋雙重衝擊波＋大量金色灰飛煙滅</strong>）。</p><p><strong>3. 連對提早擊破：</strong>小怪段連對 3 題提早擊破進菁英、菁英段連對 3 題提早擊破進 BOSS（剩餘題目照常計分，結算加發提早擊破獎勵；答錯歸零；BOSS 段不提早）。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，使用過載塑形與現代鼓組合成，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update153" class="update11"><summary>v15.3　原創交響配樂・動態混音・打擊音效重製</summary><p><strong>1. 全原創 Web Audio 交響合成引擎：</strong>導入立體聲合成音樂廳殘響（ConvolverNode IR ~2.2s）、動態壓縮限制器與左右聲像擺位，含弦樂分部（小提琴 I/II、中提琴、大提琴、低音提琴）、銅管（法國號／小號／低音銅管）、木管（長笛／雙簧管）、合唱墊（Aah/Ooh 雙共振峰）、豎琴、鋼琴與定音鼓／大鼓／小鼓／鈸。完全原創旋律，未使用任何有版權音樂。</p><p><strong>2. 九大獨立場景曲目（循環曲皆 ≥ 60 秒・A-B-A' 段落變化）：</strong>大廳（70.0s）、小怪撥弦（61.9s）、菁英銅管低音（65.5s）、首領全交響（70.6s）、半血覺醒升調 +3 半音加速至 152 BPM 齊奏（63.2s）、商店豎琴（65.5s）、模擬考專注鋼琴（63.2s），以及勝利銅管凱旋／失敗低弦下行單次樂章。</p><p><strong>3. 動態混音與音效重製：</strong>Combo 連對逐層疊加（+1 層）、答錯逐層抽掉（-1 層）；BOSS 殘血（≤25%／第三型態）與玩家危急（≤32%）觸發心跳鼓；重製揮擊、命中、暴擊、破防、擊破、升級、佔領與扭蛋等 18 種音效。英聽播放自動將配樂降至 12%，音量與靜音記憶於本機。保留全部 1,401 題庫與所有既有系統。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，層次與空間感大幅優於單音循環，但<strong>不等同真人錄製交響樂團音源取樣庫</strong>。</p></details><details id="quota17" class="update11"><summary>v15.2　逐題校訂與月考範圍</summary><p>複核新增 304 題。278 題留原冊，7 題改冊，19 題僅供跨冊複習。全庫 1,401 題，月考可抽 1287 題。</p><table style="width:100%;font-size:12px;text-align:center;border-collapse:collapse"><thead><tr><th>科目</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>月考</th><th>跨冊</th></tr></thead><tbody><tr><th>國文</th><td style="padding:3px 0;">32</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">32</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">27</td><td style="padding:3px 0;">170</td><td style="padding:3px 0;">57</td></tr><tr><th>英文</th><td style="padding:3px 0;">36</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">38</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">53</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">19</td><td style="padding:3px 0;">218</td><td style="padding:3px 0;">32</td></tr><tr><th>數學</th><td style="padding:3px 0;">96</td><td style="padding:3px 0;">106</td><td style="padding:3px 0;">97</td><td style="padding:3px 0;">99</td><td style="padding:3px 0;">107</td><td style="padding:3px 0;">95</td><td style="padding:3px 0;">600</td><td style="padding:3px 0;">6</td></tr><tr><th>社會</th><td style="padding:3px 0;">24</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">29</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">14</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">146</td><td style="padding:3px 0;">15</td></tr><tr><th>自然</th><td style="padding:3px 0;">25</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">153</td><td style="padding:3px 0;">4</td></tr></tbody></table><p>英文九下差 1 題。社會合計差 4 題，九下差 6 題。補充內容不列入配額。上冊比對 115 學年、下冊比對 114 學年公開對照表，實際範圍依老師公告。</p><details><summary>本次保留跨冊的 19 題</summary><p>p16-en-6-0-0｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-1｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-2｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-3｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-so-6-15-0｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-1｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-2｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-3｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-18-1｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-2｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-3｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-19-0｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-1｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-2｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-3｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-sc-2-5-0｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-1｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-2｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-3｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p></details></details><details class="update11" id="quota16"><summary>v15.1　舊版統計（歷史紀錄）</summary><p>月考池 980 → 1306 題。117 題中 22 題對應到單冊，剩下 95 題僅供跨冊複習。新增國文 144、社會 80、自然 76、英文 4 題，數學未新增。全庫 1401 題。</p><div style="overflow:auto"><table style="width:100%;min-width:290px;text-align:center;font-size:clamp(10px,2.7vw,12px);border-collapse:collapse;white-space:nowrap"><thead><tr><th>科目</th><th>階段</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>合計</th><th>未定</th></tr></thead><tbody><tr style="background:#f4f6fc;color:#152949"><td>國文</td><td>補前</td><td>4</td><td>1</td><td>2</td><td>6</td><td>2</td><td>3</td><td>18</td><td>65</td></tr><tr style="background:#d6f4e8;color:#152949"><td>國文</td><td>補後</td><td>32</td><td>25</td><td>28</td><td>32</td><td>26</td><td>27</td><td>170</td><td>57</td></tr><tr style="background:#f4f6fc;color:#152949"><td>英文</td><td>補前</td><td>36</td><td>36</td><td>33</td><td>29</td><td>52</td><td>19</td><td>205</td><td>41</td></tr><tr style="background:#d6f4e8;color:#152949"><td>英文</td><td>補後</td><td>36</td><td>36</td><td>38</td><td>36</td><td>53</td><td>23</td><td>222</td><td>28</td></tr><tr style="background:#f4f6fc;color:#152949"><td>數學</td><td>補前</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#d6f4e8;color:#152949"><td>數學</td><td>補後</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#f4f6fc;color:#152949"><td>社會</td><td>補前</td><td>16</td><td>9</td><td>14</td><td>5</td><td>28</td><td>4</td><td>76</td><td>5</td></tr><tr style="background:#d6f4e8;color:#152949"><td>社會</td><td>補後</td><td>28</td><td>25</td><td>26</td><td>25</td><td>28</td><td>25</td><td>157</td><td>4</td></tr><tr style="background:#f4f6fc;color:#152949"><td>自然</td><td>補前</td><td>13</td><td>7</td><td>18</td><td>11</td><td>19</td><td>13</td><td>81</td><td>0</td></tr><tr style="background:#d6f4e8;color:#152949"><td>自然</td><td>補後</td><td>25</td><td>27</td><td>26</td><td>27</td><td>27</td><td>25</td><td>157</td><td>0</td></tr></tbody></table></div><p>合計只計可抽取的月考題。每科至少 150 題、各冊至少 20 題。新題均為自編，解析附取材依據。國文及社會上冊依 115 學年、下冊參照 114 學年公開對照表，實際段考以校方公告為準。</p><details><summary>跨冊保留清單（95 題）</summary><p><b>英文 e-05</b>　公告時間判讀<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-06</b>　公告細節查證<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-07</b>　條件句與替代方案<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-08</b>　辨別事實與意見<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-09</b>　聽力位置與時態轉折<br>自編聽力兼考過去與現在方位，無對應課文</p><p><b>英文 e-10</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-19</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-31</b>　聽力計畫變更<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 port-12</b>　聽力・到達時間<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-16</b>　辨別事實與意見<br>判別事實與意見屬跨冊閱讀策略</p><p><b>英文 e-21</b>　海報與時刻表綜合判讀<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-22</b>　推論條件與限制<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-23</b>　主旨與對象判斷<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-24</b>　長篇書信事件排序<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-25</b>　時間推論<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-26</b>　代名詞指涉與態度<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-27</b>　聽力數字與價格<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 em-04</b>　英聽價格計算<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 e-30</b>　聽力偏好與轉折<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 e-32</b>　聽力建議與回應<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-16</b>　英聽條件推論<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-11</b>　公告資訊判讀<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 em-12</b>　閱讀推論<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 port-8</b>　閱讀因果<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-9</b>　條件與期限<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-10</b>　觀點比較<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-11</b>　聽力・會合地點<br>集合地點僅考大門位置，未涉及路線指引</p><p><b>英文 port-13</b>　聽力・購物目的<br>購物目的聽力，無特定課節錨點</p><p><b>數學 plus-215</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-323</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-431</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-539</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-647</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 port-31</b>　無條件進位與最低運費<br>整數除法、進位與運費的跨年級應用</p><p><b>國文 c-01</b>　轉折與文意主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-14</b>　轉折句判讀<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 cm-09</b>　句子主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 port-7</b>　文意轉折<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 wx-11</b>　同一事件的兩面性<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-02</b>　論證與對比手法<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-10</b>　比較兩段觀點差異<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-03</b>　譬喻的喻體與本體<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 cm-02</b>　修辭判讀<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 c-05</b>　成語語境誤用辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 cm-01</b>　成語用字辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 wx-13</b>　成語「言簡意賅」<br>成語字形或用法不限定特定一冊</p><p><b>國文 c-06</b>　短文推論與證據<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-07</b>　人物態度轉變<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-08</b>　寓意延伸<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-15</b>　文言實詞與文意理解<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-16</b>　文言對話與人物觀點<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-17</b>　文言時間詞與語境<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-18</b>　議論文論點判讀<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-19</b>　詞句深層含義<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-20</b>　寫作策略與結構<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-21</b>　感官摹寫與景物<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-22</b>　人物情懷推論<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-23</b>　修辭辨識：聽覺與嗅覺<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-24</b>　文言寓意比較<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-25</b>　多音字「鮮」與文意<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-26</b>　錯別字辨析<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-27</b>　語病與冗詞<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-29</b>　文言一詞多義「故」<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 cm-03</b>　一詞多義與語境<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 c-32</b>　多音字辨析<br>多音字組合來自多個語境，無指定篇目</p><p><b>國文 c-33</b>　論說文舉例效力<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 cm-14</b>　邏輯謬誤<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 wx-9</b>　引述異見與反駁<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 c-34</b>　新詩意象解讀<br>自編新詩，無法指定某冊詩選</p><p><b>國文 c-35</b>　古詩季節判讀<br>蘇軾贈劉景文，未找到南一六冊對應篇章</p><p><b>國文 c-38</b>　小說視角辨析<br>自編小說視角題，不能因文類就歸九下</p><p><b>國文 c-40</b>　邏輯推論：必要與充分<br>公告條件及例外的跨冊推論</p><p><b>國文 wx-7</b>　告示中的例外條件<br>公告條件及例外的跨冊推論</p><p><b>國文 c-42</b>　句子重組與脈絡<br>句序銜接屬跨冊寫作能力</p><p><b>國文 cm-05</b>　古今詞義「顏色」<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-06</b>　主旨寓意<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-11</b>　議論證據<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-12</b>　論點與情境應用<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-15</b>　跨文本比較<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-16</b>　寫作策略<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-18</b>　語氣判讀<br>反詰語氣在多冊出現</p><p><b>國文 wx-6</b>　先憂後樂的胸襟<br>岳陽樓記未見於本次對照的南一目次</p><p><b>國文 wx-8</b>　結構助詞「之」<br>醉翁亭記與赤壁賦跨篇語法辨析</p><p><b>國文 wx-10</b>　物件與人物情感<br>自編門牌故事，無課文錨點</p><p><b>國文 wx-12</b>　對偶與句式結構<br>句式對偶不等於九上對聯規則</p><p><b>國文 port-1</b>　敘事線索<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-2</b>　態度轉折<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-3</b>　跨段推論<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-4</b>　文言實詞「直」<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-5</b>　因果推論<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-6</b>　人物評價<br>渡橋自編文言題組，未對應指定篇章</p><p><b>社會 s-34</b>　外部效果（外部成本）<br>外部成本與九上資源分配相關，未核到該版明列此概念</p><p><b>社會 port-14</b>　長條圖的最大值<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-15</b>　往返人次的差額<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-16</b>　圖表推論的限制<br>交通人次圖表只考數據推讀，無特定社會科章節</p></details></details><details class="update11"><summary>v15　六王狂暴進化</summary><p>每位守關王都有全新的第三型態和專屬招式。首度降至 25% 時，答對會格擋狂暴必殺技，接下來答錯才會受傷。圖鑑可自由重播，保留原題庫及進度。</p><button type="button" class="rpg-btn navy" id="review15">觀看六王狂暴圖鑑</button></details><details class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
+      </div><div class="volume11"><div class="vol-row153"><label>🎼 配樂音量<input type="range" min="0" max="100" id="musicVol"><span class="vol-pct153" id="musicVolPct">52%</span></label><label>⚔️ 音效音量<input type="range" min="0" max="100" id="fxVol"><span class="vol-pct153" id="fxVolPct">65%</span></label><button id="mute11" type="button">全部靜音</button></div><div class="bgm-status153" id="bgmStatus153">目前曲目：大廳・星燈歸鄉（RO風）（點擊畫面後啟動）</div></div><details id="update157" open class="update11"><summary>v15.7　連擊姿勢進化・格鬥天王氣條・完美大招（一般連擊 ≤ 0.8s／大招 ≤ 1.5s）</summary><p><strong>1. 連擊姿勢逐段變化（不重複上一擊）：</strong>連 1 普通揮擊 → 連 2 二段連打（左揮接右揮）→ 連 3 三段連打加突進 → 連 4 以上騰空連打（螺旋／雙閃／流星三式輪替，絕不重複上一擊姿勢），一般連擊全程 <strong>≤ 0.8 秒</strong>。</p><p><strong>2. 連擊特效與常駐連擊數：</strong>畫面中央大字顯示「<strong>2連擊！</strong>」「<strong>3連擊！</strong>」逐級放大，搭配刀光殘影、命中火花與<strong>打擊音階梯上升</strong>；英雄血條旁常駐連擊徽章，<strong>答錯碎裂歸零</strong>。</p><p><strong>3. 格鬥天王式氣條與完美大招：</strong>答對累積氣條（連擊加倍：連 1 +22、連 2 +28、連 3 +34、連 4+ +40）、答錯扣氣 <strong>-25%</strong>；氣滿閃爍提示「<strong>大招就緒</strong>」。氣滿後下一題答對（場上有存活敵人）自動釋放大招（全屏切入特效、專屬 <code>tier4</code> 大招姿勢、傷害爆字、敵人加強版消散不留屍體，全程 <strong>≤ 1.5 秒可跳過</strong>）；若整場<strong>零失誤</strong>則升級為「<strong>完美大招</strong>」（加慢動作＋強震屏，結算標記完美達成）。</p><p style="font-size:12px;color:#475569;margin:4px 0;">完整保留：1,401 題庫、三段戰鬥、擊破完全消散（無屍體）、連對提早擊破、RO 風配樂、佔領排行榜與月考不混冊。</p><div style="font-size:12px;font-weight:700;margin-top:6px;">試聽各場景配樂（點擊啟動音訊）：</div><div class="audition153" id="bgmAudition153"><button type="button" data-audition="map">大廳歸鄉 (98s)</button><button type="button" data-audition="shop">商店吉他口琴</button><button type="button" data-audition="mob">小怪跳弓木管</button><button type="button" data-audition="elite">菁英顫音銅管</button><button type="button" data-audition="boss">BOSS交響搖滾</button><button type="button" data-audition="boss_rage">半血升調狂暴</button><button type="button" data-audition="win">勝利凱旋弦樂</button><button type="button" data-audition="fail">失敗鋼琴低迴</button><button type="button" data-audition="mock">模擬考柔琴</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">試聽音效：</div><div class="sfx-row153" id="sfxAudition153"><button type="button" data-sfx="swing">揮擊</button><button type="button" data-sfx="hit">命中</button><button type="button" data-sfx="crit">暴擊</button><button type="button" data-sfx="break">破防</button><button type="button" data-sfx="ko">擊破</button><button type="button" data-sfx="level">升級</button><button type="button" data-sfx="capture">佔領</button><button type="button" data-sfx="gacha">扭蛋</button><button type="button" data-sfx="gacha_ssr">SSR大獎</button></div><div style="font-size:12px;font-weight:700;margin-top:6px;">預覽擊破演出：</div><div class="sfx-row153" id="koDemo154"><button type="button" data-ko-demo="ash">灰飛煙滅</button><button type="button" data-ko-demo="launch">打飛走</button><button type="button" data-ko-demo="boss">BOSS加強版</button></div><div class="ko-demo-box154" id="koDemoBox154"><div class="ko-demo-dummy154" id="koDemoDummy154">敵</div></div></details><details id="update156" class="update11"><summary>v15.6　擊破完全消失不留屍體・連對提早擊破說明校正・王國城堡地名翻新</summary><p><strong>1. 擊破後完全消失（絕不留屍體／灰階圖）：</strong>小怪／菁英／BOSS 血量歸零後立刻播放擊破演出（<strong>灰飛煙滅</strong>或<strong>打飛走</strong>，BOSS 加強版含<strong>慢動作聚光＋三重衝擊波＋金色灰燼消散</strong>，全程 ≤ 1.2 秒可跳過）。演出結束即以 <code>.is-vanished</code> 徹底隱藏敵人本體、陰影與懸賞牌，不留倒地屍體、也不會因重繪或換題跳回屍體圖；下一段敵人登場時正常現身。</p><p><strong>2. 連對提早擊破規則校正（與實際程式一致）：</strong>小怪段連對 <strong>3 題</strong>、菁英段連對 <strong>3 題</strong>觸發「連對提早擊破」加獎（小怪 +20 經驗／+1 星幣、菁英 +30 經驗／+2 星幣；答錯歸零；<strong>BOSS 段不提早</strong>）。一般三題波次累計命中 2 題即血量歸零並立刻消散不留屍體，第 3 題連對發放提早擊破獎勵並銜接下一段；剩餘題目仍照常計分。</p><p><strong>3. 九大據點全面翻新為王國城堡風格：</strong>「彰化星燈遠征隊」更名「<strong>星燈城堡遠征隊</strong>」，九大據點與相關稱號改採奇幻城堡命名（潮汐海堡、燈塔守望堡、鐵輪鐘樓堡、砂影古城堡、黃金蒸汽堡、薔薇鬥技堡、翡翠高地堡、聖火神殿堡、星冕王座城；「彰化王」改為「<strong>王城霸主</strong>」）。<strong>保留全部既有存檔 ID、1,401 題庫（含地理題原題）、RO 風音樂、三段戰鬥、佔領、排行榜與月考不混冊設定。</strong></p></details><details id="update155" class="update11"><summary>v15.5　RO風溫暖懷舊配樂・交響搖滾 BOSS（學風格不抄曲）</summary><p><strong>1. 大廳「星燈歸鄉」（F 大調・98.2 秒循環）：</strong>以 100% 原創、可哼唱的 <code>HOME_A</code> 主題動機貫穿大廳、勝利凱旋弦樂與失敗黃昏鋼琴。採 A-B-A'-Bridge-Coda 結構，結合<strong>力度感＋延音踏板鋼琴（含非諧波泛音與擊鎚雜訊）、5.2Hz 延遲揉弦弦樂群、木管對答、豎琴琶音與輕柔撥弦</strong>。</p><p><strong>2. 全場景個性編曲：</strong>商店市集（<strong>原音吉他＋口琴感簧片主奏</strong>）、小怪戰（<strong>輕快弦樂跳弓 spiccato＋木管＋輕鼓不吵</strong>）、菁英戰（<strong>緊張弦樂顫音 tremolo＋銅管短句</strong>）、BOSS 戰（<strong>交響＋過載電吉他搖滾</strong>，半血升調 +3 半音、162 BPM 雙踏全齊奏）、勝利（<strong>溫暖凱旋弦樂變奏</strong>）、失敗（<strong>低迴鋼琴</strong>）、模擬考（<strong>專注柔琴</strong>）。零 8-bit 方波。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，盡力透過揉弦、擊鎚與泛音貼近真實樂器質感，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update154" class="update11"><summary>v15.4　熱血動漫搖滾配樂・專屬主題動機・擊破演出・連對提早擊破</summary><p><strong>1. 專屬「彰化星燈」熱血動漫搖滾配樂（StarScore v15.4）：</strong>全面告別復古遊戲感！以原創 8 音主題動機（<code>[0,4,3,2,4,7,6,4]</code>）貫穿大廳、小怪、菁英、BOSS、覺醒、勝利與失敗。編制改採<strong>真空管過載電吉他 riff／主奏、合成器貝斯與現代鼓組（大鼓／小鼓／hi-hat／筒鼓／銅鈸）</strong>，弦樂與銅管退居磅礡鋪底不主導；半血覺醒升調 +3 半音、加速至 <strong>168 BPM 並啟動雙踏大鼓</strong>＋合唱吶喊墊！7 首循環曲皆 ≥ 60 秒且具 A-B-A 段落變化，零復古 8-bit 方波。</p><p><strong>2. 敵人擊破演出（≤ 1.2 秒・可點畫面跳過）：</strong>小怪／菁英輪替<strong>「灰飛煙滅」（粒子灰燼消散）</strong>或<strong>「打飛走」（旋轉噴射＋彗星拖尾）</strong>；BOSS 擊破為加強版（<strong>慢動作聚光＋雙重衝擊波＋大量金色灰飛煙滅</strong>）。</p><p><strong>3. 連對提早擊破：</strong>小怪段連對 3 題提早擊破進菁英、菁英段連對 3 題提早擊破進 BOSS（剩餘題目照常計分，結算加發提早擊破獎勵；答錯歸零；BOSS 段不提早）。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，使用過載塑形與現代鼓組合成，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update153" class="update11"><summary>v15.3　原創交響配樂・動態混音・打擊音效重製</summary><p><strong>1. 全原創 Web Audio 交響合成引擎：</strong>導入立體聲合成音樂廳殘響（ConvolverNode IR ~2.2s）、動態壓縮限制器與左右聲像擺位，含弦樂分部（小提琴 I/II、中提琴、大提琴、低音提琴）、銅管（法國號／小號／低音銅管）、木管（長笛／雙簧管）、合唱墊（Aah/Ooh 雙共振峰）、豎琴、鋼琴與定音鼓／大鼓／小鼓／鈸。完全原創旋律，未使用任何有版權音樂。</p><p><strong>2. 九大獨立場景曲目（循環曲皆 ≥ 60 秒・A-B-A' 段落變化）：</strong>大廳（70.0s）、小怪撥弦（61.9s）、菁英銅管低音（65.5s）、首領全交響（70.6s）、半血覺醒升調 +3 半音加速至 152 BPM 齊奏（63.2s）、商店豎琴（65.5s）、模擬考專注鋼琴（63.2s），以及勝利銅管凱旋／失敗低弦下行單次樂章。</p><p><strong>3. 動態混音與音效重製：</strong>Combo 連對逐層疊加（+1 層）、答錯逐層抽掉（-1 層）；BOSS 殘血（≤25%／第三型態）與玩家危急（≤32%）觸發心跳鼓；重製揮擊、命中、暴擊、破防、擊破、升級、佔領與扭蛋等 18 種音效。英聽播放自動將配樂降至 12%，音量與靜音記憶於本機。保留全部 1,401 題庫與所有既有系統。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，層次與空間感大幅優於單音循環，但<strong>不等同真人錄製交響樂團音源取樣庫</strong>。</p></details><details id="quota17" class="update11"><summary>v15.2　逐題校訂與月考範圍</summary><p>複核新增 304 題。278 題留原冊，7 題改冊，19 題僅供跨冊複習。全庫 1,401 題，月考可抽 1287 題。</p><table style="width:100%;font-size:12px;text-align:center;border-collapse:collapse"><thead><tr><th>科目</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>月考</th><th>跨冊</th></tr></thead><tbody><tr><th>國文</th><td style="padding:3px 0;">32</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">32</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">27</td><td style="padding:3px 0;">170</td><td style="padding:3px 0;">57</td></tr><tr><th>英文</th><td style="padding:3px 0;">36</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">38</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">53</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">19</td><td style="padding:3px 0;">218</td><td style="padding:3px 0;">32</td></tr><tr><th>數學</th><td style="padding:3px 0;">96</td><td style="padding:3px 0;">106</td><td style="padding:3px 0;">97</td><td style="padding:3px 0;">99</td><td style="padding:3px 0;">107</td><td style="padding:3px 0;">95</td><td style="padding:3px 0;">600</td><td style="padding:3px 0;">6</td></tr><tr><th>社會</th><td style="padding:3px 0;">24</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">29</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">14</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">146</td><td style="padding:3px 0;">15</td></tr><tr><th>自然</th><td style="padding:3px 0;">25</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">153</td><td style="padding:3px 0;">4</td></tr></tbody></table><p>英文九下差 1 題。社會合計差 4 題，九下差 6 題。補充內容不列入配額。上冊比對 115 學年、下冊比對 114 學年公開對照表，實際範圍依老師公告。</p><details><summary>本次保留跨冊的 19 題</summary><p>p16-en-6-0-0｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-1｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-2｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-3｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-so-6-15-0｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-1｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-2｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-3｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-18-1｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-2｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-3｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-19-0｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-1｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-2｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-3｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-sc-2-5-0｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-1｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-2｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-3｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p></details></details><details class="update11" id="quota16"><summary>v15.1　舊版統計（歷史紀錄）</summary><p>月考池 980 → 1306 題。117 題中 22 題對應到單冊，剩下 95 題僅供跨冊複習。新增國文 144、社會 80、自然 76、英文 4 題，數學未新增。全庫 1401 題。</p><div style="overflow:auto"><table style="width:100%;min-width:290px;text-align:center;font-size:clamp(10px,2.7vw,12px);border-collapse:collapse;white-space:nowrap"><thead><tr><th>科目</th><th>階段</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>合計</th><th>未定</th></tr></thead><tbody><tr style="background:#f4f6fc;color:#152949"><td>國文</td><td>補前</td><td>4</td><td>1</td><td>2</td><td>6</td><td>2</td><td>3</td><td>18</td><td>65</td></tr><tr style="background:#d6f4e8;color:#152949"><td>國文</td><td>補後</td><td>32</td><td>25</td><td>28</td><td>32</td><td>26</td><td>27</td><td>170</td><td>57</td></tr><tr style="background:#f4f6fc;color:#152949"><td>英文</td><td>補前</td><td>36</td><td>36</td><td>33</td><td>29</td><td>52</td><td>19</td><td>205</td><td>41</td></tr><tr style="background:#d6f4e8;color:#152949"><td>英文</td><td>補後</td><td>36</td><td>36</td><td>38</td><td>36</td><td>53</td><td>23</td><td>222</td><td>28</td></tr><tr style="background:#f4f6fc;color:#152949"><td>數學</td><td>補前</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#d6f4e8;color:#152949"><td>數學</td><td>補後</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#f4f6fc;color:#152949"><td>社會</td><td>補前</td><td>16</td><td>9</td><td>14</td><td>5</td><td>28</td><td>4</td><td>76</td><td>5</td></tr><tr style="background:#d6f4e8;color:#152949"><td>社會</td><td>補後</td><td>28</td><td>25</td><td>26</td><td>25</td><td>28</td><td>25</td><td>157</td><td>4</td></tr><tr style="background:#f4f6fc;color:#152949"><td>自然</td><td>補前</td><td>13</td><td>7</td><td>18</td><td>11</td><td>19</td><td>13</td><td>81</td><td>0</td></tr><tr style="background:#d6f4e8;color:#152949"><td>自然</td><td>補後</td><td>25</td><td>27</td><td>26</td><td>27</td><td>27</td><td>25</td><td>157</td><td>0</td></tr></tbody></table></div><p>合計只計可抽取的月考題。每科至少 150 題、各冊至少 20 題。新題均為自編，解析附取材依據。國文及社會上冊依 115 學年、下冊參照 114 學年公開對照表，實際段考以校方公告為準。</p><details><summary>跨冊保留清單（95 題）</summary><p><b>英文 e-05</b>　公告時間判讀<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-06</b>　公告細節查證<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-07</b>　條件句與替代方案<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-08</b>　辨別事實與意見<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-09</b>　聽力位置與時態轉折<br>自編聽力兼考過去與現在方位，無對應課文</p><p><b>英文 e-10</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-19</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-31</b>　聽力計畫變更<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 port-12</b>　聽力・到達時間<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-16</b>　辨別事實與意見<br>判別事實與意見屬跨冊閱讀策略</p><p><b>英文 e-21</b>　海報與時刻表綜合判讀<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-22</b>　推論條件與限制<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-23</b>　主旨與對象判斷<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-24</b>　長篇書信事件排序<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-25</b>　時間推論<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-26</b>　代名詞指涉與態度<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-27</b>　聽力數字與價格<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 em-04</b>　英聽價格計算<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 e-30</b>　聽力偏好與轉折<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 e-32</b>　聽力建議與回應<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-16</b>　英聽條件推論<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-11</b>　公告資訊判讀<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 em-12</b>　閱讀推論<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 port-8</b>　閱讀因果<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-9</b>　條件與期限<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-10</b>　觀點比較<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-11</b>　聽力・會合地點<br>集合地點僅考大門位置，未涉及路線指引</p><p><b>英文 port-13</b>　聽力・購物目的<br>購物目的聽力，無特定課節錨點</p><p><b>數學 plus-215</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-323</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-431</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-539</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-647</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 port-31</b>　無條件進位與最低運費<br>整數除法、進位與運費的跨年級應用</p><p><b>國文 c-01</b>　轉折與文意主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-14</b>　轉折句判讀<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 cm-09</b>　句子主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 port-7</b>　文意轉折<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 wx-11</b>　同一事件的兩面性<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-02</b>　論證與對比手法<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-10</b>　比較兩段觀點差異<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-03</b>　譬喻的喻體與本體<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 cm-02</b>　修辭判讀<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 c-05</b>　成語語境誤用辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 cm-01</b>　成語用字辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 wx-13</b>　成語「言簡意賅」<br>成語字形或用法不限定特定一冊</p><p><b>國文 c-06</b>　短文推論與證據<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-07</b>　人物態度轉變<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-08</b>　寓意延伸<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-15</b>　文言實詞與文意理解<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-16</b>　文言對話與人物觀點<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-17</b>　文言時間詞與語境<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-18</b>　議論文論點判讀<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-19</b>　詞句深層含義<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-20</b>　寫作策略與結構<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-21</b>　感官摹寫與景物<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-22</b>　人物情懷推論<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-23</b>　修辭辨識：聽覺與嗅覺<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-24</b>　文言寓意比較<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-25</b>　多音字「鮮」與文意<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-26</b>　錯別字辨析<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-27</b>　語病與冗詞<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-29</b>　文言一詞多義「故」<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 cm-03</b>　一詞多義與語境<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 c-32</b>　多音字辨析<br>多音字組合來自多個語境，無指定篇目</p><p><b>國文 c-33</b>　論說文舉例效力<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 cm-14</b>　邏輯謬誤<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 wx-9</b>　引述異見與反駁<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 c-34</b>　新詩意象解讀<br>自編新詩，無法指定某冊詩選</p><p><b>國文 c-35</b>　古詩季節判讀<br>蘇軾贈劉景文，未找到南一六冊對應篇章</p><p><b>國文 c-38</b>　小說視角辨析<br>自編小說視角題，不能因文類就歸九下</p><p><b>國文 c-40</b>　邏輯推論：必要與充分<br>公告條件及例外的跨冊推論</p><p><b>國文 wx-7</b>　告示中的例外條件<br>公告條件及例外的跨冊推論</p><p><b>國文 c-42</b>　句子重組與脈絡<br>句序銜接屬跨冊寫作能力</p><p><b>國文 cm-05</b>　古今詞義「顏色」<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-06</b>　主旨寓意<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-11</b>　議論證據<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-12</b>　論點與情境應用<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-15</b>　跨文本比較<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-16</b>　寫作策略<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-18</b>　語氣判讀<br>反詰語氣在多冊出現</p><p><b>國文 wx-6</b>　先憂後樂的胸襟<br>岳陽樓記未見於本次對照的南一目次</p><p><b>國文 wx-8</b>　結構助詞「之」<br>醉翁亭記與赤壁賦跨篇語法辨析</p><p><b>國文 wx-10</b>　物件與人物情感<br>自編門牌故事，無課文錨點</p><p><b>國文 wx-12</b>　對偶與句式結構<br>句式對偶不等於九上對聯規則</p><p><b>國文 port-1</b>　敘事線索<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-2</b>　態度轉折<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-3</b>　跨段推論<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-4</b>　文言實詞「直」<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-5</b>　因果推論<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-6</b>　人物評價<br>渡橋自編文言題組，未對應指定篇章</p><p><b>社會 s-34</b>　外部效果（外部成本）<br>外部成本與九上資源分配相關，未核到該版明列此概念</p><p><b>社會 port-14</b>　長條圖的最大值<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-15</b>　往返人次的差額<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-16</b>　圖表推論的限制<br>交通人次圖表只考數據推讀，無特定社會科章節</p></details></details><details class="update11"><summary>v15　六王狂暴進化</summary><p>每位守關王都有全新的第三型態和專屬招式。首度降至 25% 時，答對會格擋狂暴必殺技，接下來答錯才會受傷。圖鑑可自由重播，保留原題庫及進度。</p><button type="button" class="rpg-btn navy" id="review15">觀看六王狂暴圖鑑</button></details><details class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
       <label class="toggle-row">
         <span>🏴‍☠️ 海上餐廳使用上傳概念圖（魯夫與夥伴）</span>
         <input type="checkbox" id="opt-use-concept" checked />
@@ -9124,6 +9188,36 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
     layer.appendChild(el);
     setTimeout(() => el.remove(), 1250);
   }
+  let comboBannerTimer157 = null;
+  function showComboBanner157(streak) {
+    const el = document.getElementById("combo-banner157");
+    if (!el || streak < 2) return;
+    const cls = streak >= 5 ? "c5" : streak === 4 ? "c4" : streak === 3 ? "c3" : "c2";
+    el.textContent = `${streak}連擊！`;
+    el.className = `combo-banner157 ${cls}`;
+    el.hidden = false;
+    void el.offsetWidth;
+    if (comboBannerTimer157) clearTimeout(comboBannerTimer157);
+    comboBannerTimer157 = setTimeout(() => { el.hidden = true; }, 780);
+  }
+  function showSuperOverlay157(isPerfect, heroAvatar, heroName, moveName) {
+    const ov = document.getElementById("super-overlay157");
+    if (!ov) return;
+    ov.className = isPerfect ? "super-overlay157 is-perfect" : "super-overlay157";
+    ov.innerHTML = `<div class="super-band157"><img src="${heroAvatar || ""}" alt="" /><div class="super-txt157"><small>${isPerfect ? "NO-MISS PERFECT SUPER" : "SUPER ART ・ MAX"}</small><b>${isPerfect ? "★ 完美大招！" : "超必殺大招！"}</b></div></div>`;
+    ov.hidden = false;
+    void ov.offsetWidth;
+  }
+  const AIR_VARIANTS_157 = ["air_spiral", "air_cross", "air_meteor"];
+  function pickComboPose157(streak, lastId) {
+    if (streak <= 1) return "single_slash";
+    if (streak === 2) return lastId === "twin_lr" ? "rush_triple" : "twin_lr";
+    if (streak === 3) return lastId === "rush_triple" ? "air_spiral" : "rush_triple";
+    const idx = Math.max(0, streak - 4) % AIR_VARIANTS_157.length;
+    let pick = AIR_VARIANTS_157[idx];
+    if (pick === lastId) pick = AIR_VARIANTS_157[(idx + 1) % AIR_VARIANTS_157.length];
+    return pick;
+  }
 
   let freezeUntil=0,slowUntil=0;
   // One shared contact clock for the normal, ultimate and awakened attacks.
@@ -9236,10 +9330,13 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
       const el = document.getElementById(id);
       if (el) {
         el.style.transform = ""; el.style.transition = "";
-        el.classList.remove("is-windup", "is-hurt", "is-ko", "is-ko-ash", "is-ko-launch", "is-hitstop", "is-gear2", "is-gear3", "is-ult", "is-nen", "is-godspeed");
+        el.classList.remove("is-windup", "is-hurt", "is-ko", "is-ko-ash", "is-ko-launch", "is-hitstop", "is-gear2", "is-gear3", "is-ult", "is-nen", "is-godspeed", "is-air-combo", "is-super-aura", "is-perfect-aura");
       }
     });
-    document.getElementById("battle-stage")?.classList.remove("is-boss-slowmo");
+    const stg = document.getElementById("battle-stage");
+    if (stg) stg.classList.remove("is-boss-slowmo", "is-perfect-slowmo", "shake-heavy");
+    const ov = document.getElementById("super-overlay157");
+    if (ov) { ov.hidden = true; ov.className = "super-overlay157"; ov.innerHTML = ""; }
     removeKoSkipPill();
   }
 
@@ -9259,6 +9356,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
     setPose(role, pose) { setActorPose(role, pose); },
 
     isBusy() { return isPlaying || window.BossPhase.busy; },
+    showComboBanner(streak) { showComboBanner157(streak); },
     skip() {
       if (!koFinishFn) return false;
       activeTimers.forEach((id) => clearTimeout(id));
@@ -9298,16 +9396,19 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
         if (opts.onDone) opts.onDone();
       };
 
-      if(move.signature && move.signature.n>0){
-        isPlaying=true;
-        window.Signature.battle(opts,motionEnabled,finish);
-        return;
-      }
+      const streak = Math.max(1, opts.streak || 1);
+      const isSuper = !!opts.isSuper;
+      const isPerfectSuper = !!opts.isPerfectSuper;
+      const poseVariant = isSuper ? (isPerfectSuper ? "super_perfect" : "super_normal") : pickComboPose157(streak, opts.lastPoseId || "");
+      window.BattleFX._lastPoseId = poseVariant;
+      if (opts.onPosePicked) opts.onPosePicked(poseVariant);
+
       if (!motionEnabled) {
+        if (streak >= 2) showComboBanner157(streak);
         if (opts.onImpact) opts.onImpact();
         setActorPose("boss", "hurt");
         if (isKO) { const bEl = document.getElementById("actor-boss"); if (bEl) { bEl.classList.remove("is-ko","crew-fallen"); bEl.classList.add("is-ko-ash"); } }
-        showDmgPop(targetPt.x / Math.max(1, width), Math.max(0.18, (targetPt.y - 44) / Math.max(1, height)), dmgText, "boss", tier);
+        showDmgPop(targetPt.x / Math.max(1, width), Math.max(0.18, (targetPt.y - 44) / Math.max(1, height)), dmgText, "boss", isSuper ? 4 : tier);
         schedule(finish, 260);
         return;
       }
@@ -9315,181 +9416,308 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
       isPlaying = true;
       const hero = document.getElementById("actor-hero");
       const boss = document.getElementById("actor-boss");
+      const stageEl = document.getElementById("battle-stage");
       const isCaster = fxKind === "thunder" || fxKind === "zeus";
       const dashPx = calcDashDist(isCaster);
+      const triggerHeavyShake = () => {
+        if (!stageEl) return;
+        stageEl.classList.remove("shake-heavy");
+        void stageEl.offsetWidth;
+        stageEl.classList.add("shake-heavy");
+      };
 
-      // PHASE 1: WINDUP (0 - 170ms)
-      showCallout(moveLabel, true, tier);
+      const applyKoDefeat = (ip, enhanced = false) => {
+        koFinishFn = finish;
+        showKoSkipPill();
+        if (opts.bossFinalKO || (isSuper && enhanced)) {
+          stageEl?.classList.add(isPerfectSuper ? "is-perfect-slowmo" : "is-boss-slowmo");
+          spawnShockRing(ip.x, ip.y, "#fde047", enhanced ? 195 : 170, 0.46, 10);
+          spawnShockRing(ip.x, ip.y, isPerfectSuper ? "#ffffff" : "#ef4444", enhanced ? 150 : 125, 0.36, 7);
+          spawnShockRing(ip.x, ip.y, "#ec4899", 104, 0.30, 5);
+          if (opts.koStyle === "launch" && !opts.bossFinalKO) {
+            boss?.classList.add("is-ko-launch");
+            spawnLaunchTrail(ip.x, ip.y);
+          } else {
+            schedule(() => { boss?.classList.add("is-ko-ash"); spawnAshBurst(ip.x, ip.y, enhanced ? 145 : 130, true); }, opts.bossFinalKO ? 120 : 80);
+          }
+        } else {
+          const chosenStyle = opts.koStyle || (lastKoStyle = lastKoStyle === "ash" ? "launch" : "ash");
+          if (boss) boss.dataset.koStyle = chosenStyle;
+          if (chosenStyle === "launch") { boss?.classList.add("is-ko-launch"); spawnLaunchTrail(ip.x, ip.y); }
+          else { boss?.classList.add("is-ko-ash"); spawnAshBurst(ip.x, ip.y, 76, false); }
+        }
+      };
+
+      // ===== BRANCH A: KOF SUPER / PERFECT SUPER (<= 1.5s, skippable!) =====
+      if (isSuper) {
+        koFinishFn = finish;
+        showKoSkipPill();
+        showSuperOverlay157(isPerfectSuper, opts.heroAvatar, opts.heroName, moveLabel);
+        if (typeof playSfx === "function") playSfx("super_cast", isPerfectSuper ? 2 : 1);
+        if (isPerfectSuper) stageEl?.classList.add("is-perfect-slowmo");
+        if (hero) {
+          hero.classList.add("is-windup", isPerfectSuper ? "is-perfect-aura" : "is-super-aura");
+          setActorPose("hero", "tier4");
+          hero.style.transition = "transform 180ms cubic-bezier(0.3, 0, 0.7, 1)";
+          hero.style.transform = "translateX(-28px) scale(1.16, 0.9)";
+        }
+        spawnSpeedLines(isPerfectSuper ? "#ffffff" : "#fde047", isPerfectSuper ? 26 : 18, 0.56);
+
+        // Dash & Afterimages
+        schedule(() => {
+          if (typeof playSfx === "function") playSfx("swing", 4);
+          setActorPose("hero", "tier4");
+          spawnAfterimages("hero", dashPx * 1.12, 1, 6, isPerfectSuper ? "godspeed-tint" : "gear3-tint");
+          if (hero) {
+            hero.classList.remove("is-windup");
+            hero.style.transition = "transform 180ms cubic-bezier(0.1, 0.92, 0.24, 1)";
+            hero.style.transform = `translateX(${Math.round(dashPx * 1.06)}px) translateY(${isPerfectSuper ? -28 : -16}px) scale(1.22)`;
+          }
+        }, 230);
+
+        // Massive Super Impact
+        schedule(() => {
+          const ip = getActorImpactXY("boss");
+          triggerHeavyShake();
+          if (streak >= 2) showComboBanner157(streak);
+          spawnImpactFlash(ip.x, ip.y, isPerfectSuper ? "#ffffff" : "#fde047", isPerfectSuper ? 235 : 195);
+          spawnShockRing(ip.x, ip.y, "#fde047", 190, 0.52, 16);
+          spawnShockRing(ip.x, ip.y, isPerfectSuper ? "#ec4899" : "#ef4444", 145, 0.44, 11);
+          spawnPixelBurst(ip.x, ip.y, ["#ffffff", "#fde047", "#f97316", "#ec4899", "#38bdf8"], isPerfectSuper ? 86 : 62, 145, 480, 260, 9);
+          for (let k = 0; k < 5; k++) {
+            schedule(() => {
+              effects.push({
+                type: "slash", x: ip.x + (k - 2) * 18, y: ip.y + (k % 2 ? -22 : 18),
+                angle: -1.1 + k * 0.55, scale: isPerfectSuper ? 1.55 : 1.38,
+                color: k % 2 ? "#ffffff" : (isPerfectSuper ? "#fde047" : "#fb923c"), t: 0, dur: 0.34
+              });
+            }, k * 34);
+          }
+          showDmgPop(ip.x / Math.max(1, width), Math.max(0.14, (ip.y - 68) / Math.max(1, height)), dmgText, "boss", 4);
+          if (isKO) showKoBanner(isPerfectSuper ? "PERFECT K.O.!" : "SUPER K.O.!", "win");
+          setActorPose("boss", "hurt");
+          if (boss) {
+            if (isKO) applyKoDefeat(ip, true);
+            else {
+              boss.classList.add("is-hurt");
+              boss.style.transition = "transform 220ms ease-out";
+              boss.style.transform = `translateX(${isPerfectSuper ? 44 : 34}px) rotate(8deg)`;
+            }
+          }
+          if (opts.onImpact) opts.onImpact();
+        }, isPerfectSuper ? 460 : 420);
+
+        // Return leap
+        schedule(() => {
+          if (hero) {
+            hero.style.transition = "transform 220ms cubic-bezier(0.2, 0.85, 0.4, 1)";
+            hero.style.transform = `translateX(${Math.round(dashPx * 0.36)}px) translateY(-30px) scale(1.0)`;
+          }
+          if (boss && !isKO) {
+            boss.style.transition = "transform 220ms ease-out";
+            boss.style.transform = "";
+            boss.classList.remove("is-hurt");
+          }
+        }, isPerfectSuper ? 960 : 860);
+
+        schedule(() => {
+          setActorPose("hero", opts.heroIsKO ? "ko" : "idle");
+          if (hero) { hero.style.transition = "transform 200ms cubic-bezier(0.3, 0.9, 0.4, 1)"; hero.style.transform = ""; }
+        }, isPerfectSuper ? 1180 : 1060);
+
+        schedule(() => { koFinishFn = null; finish(); }, isPerfectSuper ? 1420 : 1260);
+        return;
+      }
+
+      // ===== BRANCH B: ESCALATING COMBO POSES (<= 0.8s normal; KO <= 1.2s!) =====
+      const slashColors = {
+        single_slash: move.slashColor || "#fde047",
+        twin_lr: "#38bdf8",
+        rush_triple: "#fb7185",
+        air_spiral: "#38bdf8",
+        air_cross: "#ec4899",
+        air_meteor: "#fde047"
+      };
+      if (streak >= 2) showComboBanner157(streak);
+      else showCallout(moveLabel, true, 1);
+
       setActorPose("hero", "idle");
       if (hero) {
         hero.classList.add("is-windup");
-        if (fxKind === "gear2") { hero.classList.add("is-gear2"); spawnSteamPuffs(getActorImpactXY("hero").x, getActorImpactXY("hero").y, 12); }
-        else if (fxKind === "gear3") { hero.classList.add("is-gear3"); }
-        else if (fxKind === "nen_rock" || fxKind === "nen_max") { hero.classList.add("is-nen"); }
-        else if (fxKind === "godspeed") { hero.classList.add("is-godspeed"); }
-        else if (tier >= 3) { hero.classList.add("is-ult"); }
-        hero.style.transition = "transform 165ms cubic-bezier(0.3, 0, 0.7, 1)";
-        hero.style.transform = tier >= 4 ? "translateX(-30px) scale(1.12, 0.88)" : "translateX(-22px) scale(1.08, 0.9)";
+        if (poseVariant.startsWith("air_")) hero.classList.add("is-air-combo");
+        else if (fxKind === "gear2") hero.classList.add("is-gear2");
+        else if (fxKind === "gear3") hero.classList.add("is-gear3");
+        else if (fxKind === "nen_rock" || fxKind === "nen_max") hero.classList.add("is-nen");
+        else if (fxKind === "godspeed") hero.classList.add("is-godspeed");
+        hero.style.transition = "transform 110ms cubic-bezier(0.3, 0, 0.7, 1)";
+        hero.style.transform = poseVariant.startsWith("air_")
+          ? "translateX(-16px) translateY(-10px) scale(1.06, 0.92)"
+          : "translateX(-20px) scale(1.08, 0.9)";
       }
 
-      // PHASE 2: DASH / TRANSFORM + AFTERIMAGES (170 - 350ms)
+      // Dash + first pose (110ms)
       schedule(() => {
-        if (typeof playSfx === "function") playSfx("swing", tier);
-        setActorPose("hero", poseKey);
-        const ghostTint = fxKind === "gear2" ? "gear2-tint"
-          : fxKind === "gear3" ? "gear3-tint"
-          : (fxKind === "nen_rock" || fxKind === "nen_max") ? "nen-tint"
-          : fxKind === "godspeed" ? "godspeed-tint"
-          : tier >= 3 ? "ult-tint" : "hero-tint";
-        spawnAfterimages("hero", dashPx, 1, tier >= 3 ? 5 : 3, ghostTint);
-        if (fxKind === "gear2") spawnSpeedLines("#fda4af", 18, 0.52);
-        else if (fxKind === "rocket" || fxKind === "twin_slash") spawnSpeedLines("#7dd3fc", 10, 0.36);
-        else if (fxKind === "sanzen") spawnSpeedLines("#6ee7b7", 16, 0.48);
-        else if (fxKind === "nen_max") spawnSpeedLines("#fde047", 18, 0.5);
-        else if (fxKind === "godspeed") spawnSpeedLines("#38bdf8", 22, 0.52);
-
-        if (hero) {
-          hero.classList.remove("is-windup");
-          hero.style.transition = "transform 160ms cubic-bezier(0.12, 0.9, 0.28, 1)";
-          const extraScale = (fxKind === "gear3" || fxKind === "nen_max") ? " scale(1.2)" : tier >= 3 ? " scale(1.08)" : "";
-          hero.style.transform = `translateX(${dashPx}px) translateY(${fxKind === "gear3" ? -18 : -10}px) rotate(${move.dashTilt || "6deg"})${extraScale}`;
-        }
-      }, 170);
-
-      // PHASE 3: HITSTOP + SIGNATURE TIER VFX + SPARKS + SHAKE (340 - 460ms)
-      schedule(() => {
-        const ip = getActorImpactXY("boss");
-        if (fxKind === "gear3") {
-
-
-          spawnImpactFlash(ip.x, ip.y, "#a855f7", 190);
-          spawnShockRing(ip.x, ip.y, "#1e1b4b", 165, 0.52, 18);
-          spawnShockRing(ip.x, ip.y, "#fde047", 132, 0.45, 10);
-          spawnPixelBurst(ip.x, ip.y, move.burstColors, 52, 120, 440, 260, 9);
-        } else if (fxKind === "gear2") {
-
-          spawnImpactFlash(ip.x, ip.y, "#fb7185", 138);
-          spawnShockRing(ip.x, ip.y, "#fda4af", 122, 0.42, 11);
-          spawnSteamPuffs(ip.x - 40, ip.y + 18, 10);
-          spawnPixelBurst(ip.x, ip.y, move.burstColors, 38, 130, 390, 240, 7);
-        } else if (fxKind === "nen_rock") {
-
-          spawnImpactFlash(ip.x, ip.y, "#f59e0b", 155);
-          spawnShockRing(ip.x, ip.y, "#fde047", 138, 0.46, 13);
-          spawnPixelBurst(ip.x, ip.y, move.burstColors, 42, 120, 400, 220, 8);
-        } else if (fxKind === "nen_max") {
-
-
-          spawnImpactFlash(ip.x, ip.y, "#fde047", 200);
-          spawnShockRing(ip.x, ip.y, "#f97316", 172, 0.54, 18);
-          spawnShockRing(ip.x, ip.y, "#fef08a", 134, 0.46, 12);
-          spawnPixelBurst(ip.x, ip.y, move.burstColors, 56, 135, 450, 210, 9);
-        } else if (fxKind === "godspeed") {
-
-
-          spawnLightningBolt(ip.x - 24, ip.y + 42, "#38bdf8", 8, 0.48, -14);
-          spawnLightningBolt(ip.x, ip.y + 44, "#e0f2fe", 10, 0.54, 0);
-          spawnLightningBolt(ip.x + 24, ip.y + 42, "#67e8f9", 8, 0.48, 14);
-          spawnImpactFlash(ip.x, ip.y, "#38bdf8", 178);
-          spawnShockRing(ip.x, ip.y, "#67e8f9", 148, 0.5, 13);
-          spawnPixelBurst(ip.x, ip.y, move.burstColors, 50, 140, 450, 220, 8);
-        } else if (fxKind === "thunder") {
-
-          spawnLightningBolt(ip.x, ip.y + 38, "#38bdf8", 7, 0.46, 0);
-          spawnImpactFlash(ip.x, ip.y, "#fde047", 145);
-          spawnShockRing(ip.x, ip.y, "#facc15", 118, 0.42, 9);
-          spawnPixelBurst(ip.x, ip.y, move.burstColors, 34, 110, 360, 250, 7);
-        } else if (fxKind === "zeus") {
-
-          spawnLightningBolt(ip.x - 28, ip.y + 42, "#fde047", 8, 0.52, -16);
-          spawnLightningBolt(ip.x, ip.y + 44, "#38bdf8", 10, 0.56, 0);
-          spawnLightningBolt(ip.x + 28, ip.y + 42, "#fb923c", 8, 0.52, 16);
-          spawnImpactFlash(ip.x, ip.y, "#fde047", 185);
-          spawnShockRing(ip.x, ip.y, "#fde047", 155, 0.52, 14);
-          spawnPixelBurst(ip.x, ip.y, move.burstColors, 52, 130, 440, 230, 8);
-        } else if (fxKind === "sanzen") {
-
-          spawnCyclone(ip.x, ip.y, "#34d399", 0.55);
-          spawnImpactFlash(ip.x, ip.y, "#fde047", 160);
-          spawnPixelBurst(ip.x, ip.y, move.burstColors, 48, 120, 420, 230, 8);
+        if (typeof playSfx === "function") playSfx("swing", Math.min(4, streak));
+        if (hero) hero.classList.remove("is-windup");
+        if (poseVariant === "single_slash") {
+          setActorPose("hero", poseKey);
+          spawnAfterimages("hero", dashPx, 1, 2, "hero-tint");
+          if (hero) {
+            hero.style.transition = "transform 130ms cubic-bezier(0.12, 0.9, 0.28, 1)";
+            hero.style.transform = `translateX(${dashPx}px) translateY(-6px) rotate(6deg)`;
+          }
+        } else if (poseVariant === "twin_lr") {
+          // Hit 1: LEFT backhand sweep
+          setActorPose("hero", "attack");
+          spawnAfterimages("hero", dashPx, 1, 3, "hero-tint");
+          spawnSpeedLines("#7dd3fc", 10, 0.28);
+          if (hero) {
+            hero.style.transition = "transform 120ms cubic-bezier(0.12, 0.9, 0.28, 1)";
+            hero.style.transform = `translateX(${Math.round(dashPx * 0.92)}px) translateY(-8px) scaleX(-1) rotate(-10deg)`;
+          }
+        } else if (poseVariant === "rush_triple") {
+          // Explosive forward dash
+          setActorPose("hero", "tier3");
+          spawnAfterimages("hero", dashPx * 1.15, 1, 4, "gear2-tint");
+          spawnSpeedLines("#fda4af", 18, 0.36);
+          if (hero) {
+            hero.style.transition = "transform 115ms cubic-bezier(0.08, 0.95, 0.2, 1)";
+            hero.style.transform = `translateX(${Math.round(dashPx * 1.16)}px) translateY(-12px) rotate(-12deg) scale(1.08)`;
+          }
+        } else if (poseVariant === "air_spiral") {
+          // Airborne launch + spiral
+          setActorPose("hero", "tier3");
+          spawnAfterimages("hero", dashPx, 1, 5, "godspeed-tint");
+          spawnSpeedLines("#38bdf8", 20, 0.38);
+          if (hero) {
+            hero.style.transition = "transform 135ms cubic-bezier(0.1, 0.92, 0.25, 1)";
+            hero.style.transform = `translateX(${Math.round(dashPx * 0.95)}px) translateY(-62px) rotate(-14deg) scale(1.1)`;
+          }
+        } else if (poseVariant === "air_cross") {
+          setActorPose("hero", "attack");
+          spawnAfterimages("hero", dashPx, 1, 5, "ult-tint");
+          spawnSpeedLines("#ec4899", 20, 0.38);
+          if (hero) {
+            hero.style.transition = "transform 130ms cubic-bezier(0.1, 0.92, 0.25, 1)";
+            hero.style.transform = `translateX(${Math.round(dashPx * 1.04)}px) translateY(-54px) scaleX(-1) rotate(12deg) scale(1.08)`;
+          }
         } else {
-
-          spawnImpactFlash(ip.x, ip.y, move.slashColor, isKO ? 155 : 108);
-          spawnShockRing(ip.x, ip.y, move.slashColor, isKO ? 148 : 96, isKO ? 0.56 : 0.36, isKO ? 12 : 8);
-          spawnPixelBurst(ip.x, ip.y, move.burstColors, isKO ? 46 : 26, 105, isKO ? 410 : 320, 270, isKO ? 8 : 6);
-        }
-
-        const strikes = move.strikes || 1;
-        for (let k = 0; k < strikes; k++) {
-          schedule(() => {
-            effects.push({
-              type: "slash",
-              x: ip.x + (k - (strikes - 1) / 2) * (fxKind === "gear2" ? 16 : 20),
-              y: ip.y + (k % 2 ? -18 : 14),
-              angle: -0.75 + k * 0.62,
-              scale: tier >= 4 ? 1.32 : tier === 3 ? 1.12 : 1,
-              color: move.slashColor,
-              t: 0, dur: 0.3
-            });
-          }, k * (fxKind === "gear2" || fxKind === "sanzen" ? 38 : 50));
-        }
-
-        showDmgPop(ip.x / Math.max(1, width), Math.max(0.16, (ip.y - 58) / Math.max(1, height)), dmgText, "boss", tier);
-        if (isKO) showKoBanner("K.O.!", "win");
-
-        setActorPose("boss", "hurt");
-        if (boss) {
-          if (isKO) {
-            koFinishFn = finish;
-            showKoSkipPill();
-            const stageEl = document.getElementById("battle-stage");
-            if (opts.bossFinalKO) {
-              stageEl?.classList.add("is-boss-slowmo");
-              spawnShockRing(ip.x, ip.y, "#fde047", 170, 0.46, 9);
-              spawnShockRing(ip.x, ip.y, "#ef4444", 125, 0.36, 6);
-              spawnShockRing(ip.x, ip.y, "#ffffff", 90, 0.28, 4);
-              schedule(() => { boss.classList.add("is-ko-ash"); spawnAshBurst(ip.x, ip.y, 130, true); }, 160);
-            } else {
-              const chosenStyle = opts.koStyle || (lastKoStyle = lastKoStyle === "ash" ? "launch" : "ash");
-              boss.dataset.koStyle = chosenStyle;
-              if (chosenStyle === "launch") { boss.classList.add("is-ko-launch"); spawnLaunchTrail(ip.x, ip.y); }
-              else { boss.classList.add("is-ko-ash"); spawnAshBurst(ip.x, ip.y, 76, false); }
-            }
-          } else {
-            boss.classList.add("is-hurt");
-            boss.style.transition = opts.dramatic?"transform 255ms ease-out":"transform 95ms ease-out";
-            const knock = tier >= 4 ? 32 : tier === 3 ? 24 : 18;
-            boss.style.transform = `translateX(${knock}px) rotate(5deg)`;
+          // air_meteor
+          setActorPose("hero", "tier4");
+          spawnAfterimages("hero", dashPx, 1, 5, "gear3-tint");
+          spawnSpeedLines("#fde047", 22, 0.4);
+          if (hero) {
+            hero.style.transition = "transform 135ms cubic-bezier(0.1, 0.92, 0.25, 1)";
+            hero.style.transform = `translateX(${Math.round(dashPx * 1.0)}px) translateY(-74px) rotate(8deg) scale(1.16)`;
           }
         }
+      }, 115);
 
+      // Mid combo follow-up pose (245ms — ensures twin left->right, rush 3-hit, aerial slam!)
+      if (poseVariant !== "single_slash") {
+        schedule(() => {
+          const ip = getActorImpactXY("boss");
+          if (poseVariant === "twin_lr") {
+            // Left sweep spark + RIGHT cross swing
+            effects.push({ type: "slash", x: ip.x - 14, y: ip.y - 12, angle: -0.95, scale: 1.08, color: "#38bdf8", t: 0, dur: 0.24 });
+            setActorPose("hero", "attack");
+            if (hero) {
+              hero.style.transition = "transform 95ms ease-out";
+              hero.style.transform = `translateX(${Math.round(dashPx * 1.04)}px) translateY(-4px) scaleX(1) rotate(14deg)`;
+            }
+          } else if (poseVariant === "rush_triple") {
+            effects.push({ type: "slash", x: ip.x - 18, y: ip.y + 10, angle: -0.8, scale: 1.15, color: "#fb7185", t: 0, dur: 0.22 });
+            setActorPose("hero", "attack");
+            if (hero) {
+              hero.style.transition = "transform 85ms ease-out";
+              hero.style.transform = `translateX(${Math.round(dashPx * 1.2)}px) translateY(-2px) rotate(14deg) scale(1.06)`;
+            }
+          } else if (poseVariant === "air_spiral") {
+            effects.push({ type: "slash", x: ip.x, y: ip.y - 24, angle: 0.65, scale: 1.22, color: "#38bdf8", t: 0, dur: 0.26 });
+            setActorPose("hero", "attack");
+            if (hero) {
+              hero.style.transition = "transform 95ms ease-in";
+              hero.style.transform = `translateX(${Math.round(dashPx * 1.08)}px) translateY(-34px) rotate(16deg) scale(1.1)`;
+            }
+          } else if (poseVariant === "air_cross") {
+            effects.push({ type: "slash", x: ip.x + 12, y: ip.y - 22, angle: -1.2, scale: 1.24, color: "#ec4899", t: 0, dur: 0.26 });
+            setActorPose("hero", "tier3");
+            if (hero) {
+              hero.style.transition = "transform 95ms ease-in";
+              hero.style.transform = `translateX(${Math.round(dashPx * 1.12)}px) translateY(-68px) scaleX(1) rotate(-8deg) scale(1.12)`;
+            }
+          } else {
+            // air_meteor plunge
+            setActorPose("hero", "tier4");
+            if (hero) {
+              hero.style.transition = "transform 95ms cubic-bezier(0.55, 0, 1, 1)";
+              hero.style.transform = `translateX(${Math.round(dashPx * 1.08)}px) translateY(-8px) rotate(18deg) scale(1.22)`;
+            }
+          }
+        }, 235);
+      }
+
+      // Main impact (320ms normal; keeps total <= 780ms non-KO!)
+      schedule(() => {
+        const ip = getActorImpactXY("boss");
+        const sc = slashColors[poseVariant] || "#fde047";
+        const hitCount = poseVariant === "single_slash" ? 1 : poseVariant === "twin_lr" ? 2 : poseVariant === "rush_triple" ? 3 : 4;
+        spawnImpactFlash(ip.x, ip.y, sc, isKO ? 165 : (hitCount >= 3 ? 142 : 112));
+        spawnShockRing(ip.x, ip.y, sc, isKO ? 152 : (96 + hitCount * 14), 0.36, isKO ? 12 : 8);
+        spawnPixelBurst(ip.x, ip.y, move.burstColors || [sc, "#ffffff", "#fde047"], isKO ? 48 : (22 + hitCount * 7), 115, isKO ? 420 : 350, 260, isKO ? 8 : 6);
+        for (let k = 0; k < Math.min(3, hitCount); k++) {
+          schedule(() => {
+            effects.push({
+              type: "slash", x: ip.x + (k - 1) * 18, y: ip.y + (k % 2 ? -16 : 14),
+              angle: -0.75 + k * 0.72, scale: 1.05 + hitCount * 0.08,
+              color: k % 2 ? "#ffffff" : sc, t: 0, dur: 0.28
+            });
+          }, k * 36);
+        }
+        if (poseVariant === "rush_triple") {
+          setActorPose("hero", "tier4");
+          if (hero) hero.style.transform = `translateX(${Math.round(dashPx * 1.24)}px) translateY(-6px) rotate(4deg) scale(1.12)`;
+        }
+        showDmgPop(ip.x / Math.max(1, width), Math.max(0.16, (ip.y - 58) / Math.max(1, height)), dmgText, "boss", Math.min(4, Math.max(tier, hitCount)));
+        if (isKO) showKoBanner("K.O.!", "win");
+        setActorPose("boss", "hurt");
+        if (boss) {
+          if (isKO) applyKoDefeat(ip, false);
+          else {
+            boss.classList.add("is-hurt");
+            boss.style.transition = "transform 85ms ease-out";
+            boss.style.transform = `translateX(${16 + hitCount * 5}px) rotate(5deg)`;
+          }
+        }
         if (opts.onImpact) opts.onImpact();
-      }, 300);
+      }, 320);
 
-      // PHASE 4: JUMP BACK ARC (all KO cinematics <= 1.2s!)
+      // Jump back + finish (<= 780ms non-KO! KO stays <= 1.2s!)
       schedule(() => {
         if (hero) {
-          hero.style.transition = "transform 200ms cubic-bezier(0.2, 0.85, 0.4, 1)";
-          hero.style.transform = `translateX(${Math.round(dashPx * 0.42)}px) translateY(-34px) scale(0.98)`;
+          hero.style.transition = "transform 165ms cubic-bezier(0.2, 0.85, 0.4, 1)";
+          hero.style.transform = `translateX(${Math.round(dashPx * 0.4)}px) translateY(-28px) scale(0.98)`;
         }
         if (boss && !isKO) {
-          boss.style.transition = "transform 220ms ease-out";
+          boss.style.transition = "transform 170ms ease-out";
           boss.style.transform = "";
           boss.classList.remove("is-hurt");
         }
-      }, opts.bossFinalKO ? 620 : isKO ? 520 : (opts.dramatic ? 695 : 555));
+      }, isKO ? (opts.bossFinalKO ? 620 : 520) : 495);
 
       schedule(() => {
         setActorPose("hero", opts.heroIsKO ? "ko" : "idle");
-        if (hero) {
-          hero.style.transition = "transform 220ms cubic-bezier(0.3, 0.9, 0.4, 1)";
-          hero.style.transform = "";
-        }
+        if (hero) { hero.style.transition = "transform 140ms cubic-bezier(0.3, 0.9, 0.4, 1)"; hero.style.transform = ""; }
         const hp = getActorImpactXY("hero");
-        spawnPixelBurst(hp.x, hp.y + 52, ["#f1e4bf", "#ffffff"], 7, 30, 95, 160, 4);
-      }, opts.bossFinalKO ? 840 : isKO ? 700 : (opts.dramatic ? 885 : 750));
+        spawnPixelBurst(hp.x, hp.y + 52, ["#f1e4bf", "#ffffff"], 6, 30, 90, 150, 4);
+      }, isKO ? (opts.bossFinalKO ? 840 : 700) : 635);
 
-      schedule(() => { koFinishFn = null; removeKoSkipPill(); document.getElementById("battle-stage")?.classList.remove("is-boss-slowmo"); finish(); }, opts.bossFinalKO ? 1150 : isKO ? 950 : (opts.dramatic ? 1150 : 1020));
+      schedule(() => {
+        koFinishFn = null;
+        removeKoSkipPill();
+        document.getElementById("battle-stage")?.classList.remove("is-boss-slowmo", "is-perfect-slowmo");
+        finish();
+      }, isKO ? (opts.bossFinalKO ? 1150 : 950) : 760);
     },
 
     playBossAttack(opts = {}) {
@@ -11670,7 +11898,7 @@ for(const q of [{"prompt":"選出語意與語法都正確的片語｜The bridge 
   const PROFILES_META_KEY = "changhua_starlantern_v12_profiles";
   const TERRITORY_STORE_KEY = "changhua_starlantern_v12_territories";
   const LEADERBOARD_STORE_KEY = "changhua_starlantern_v12_leaderboard";
-  const APP_VERSION = "v15.6";
+  const APP_VERSION = "v15.7";
   const FOURTEEN_DAYS_MS = 14 * 86400000;
   const ONE_DAY_MS = 24 * 3600000;
   const HERO_MAX_HP = 100;
@@ -13375,6 +13603,10 @@ const score = (() => {
       case "win": playTimpani(fxBus, 53, t, 0.38); [65, 69, 72, 77].forEach((m, i) => playStrings(fxBus, m, t + i * 0.08, 0.7, 0.09, { bright: 2100 })); break;
       case "fail": playPiano(fxBus, 50, t, 0.9, 0.7, 0.12, 0, true); playStrings(fxBus, 38, t + 0.08, 0.9, 0.08, { bright: 620 }); break;
       case "click": sweep(t, 0.05, 2100, 900, 0.10, 2.0); sub(t, 420, 180, 0.04, 0.07); break;
+      case "combo_step": { const stp = [0,2,4,7,9,12,14,16,19,21,24,26][Math.max(0, Math.min(11, Math.round(power) - 1))]; const f = 330 * Math.pow(2, stp / 12); sub(t, 195 + stp * 5, 48, 0.22, 0.42); metal(t, f, 0.16, 0.22); sweep(t, 0.10, 1200 + stp * 140, 420, 0.22, 1.3); break; }
+      case "combo_break": sweep(t, 0.28, 3600, 220, 0.34, 1.8); sub(t, 140, 42, 0.30, 0.40); metal(t, 280, 0.14, 0.26); break;
+      case "super_ready": [65, 69, 72, 77, 81, 84].forEach((m, i) => playHarp(fxBus, m, t + i * 0.042, 0.11, 0.95)); playBrass(fxBus, 65, t + 0.08, 0.45, 0.10, false); break;
+      case "super_cast": playTimpani(fxBus, 41, t, 0.65); sweep(t, 0.36, 520, 5600, 0.34, 1.5); playBrass(fxBus, 53, t + 0.05, 0.62, 0.14, true); playBrass(fxBus, 65, t + 0.10, 0.72, 0.12, true); if (power >= 2) { playCrash(fxBus, t + 0.06, 1.7, 0.24); playStrings(fxBus, 77, t + 0.08, 0.95, 0.11, { bright: 2600 }); } break;
     }
   }
 
@@ -14708,6 +14940,12 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
       xpStart: xpInfo.total,
       xpEarned: 0,
       maxCombo: 0,
+      superGauge: 0,
+      battleMistakes: 0,
+      superCount: 0,
+      perfectSuperCount: 0,
+      lastComboPoseId: "",
+      lastSuperKind: "",
       lastMoveName: "",
       lastDmgDealt: 0,
       answers: [],
@@ -15085,6 +15323,26 @@ const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
         comboEl.className = "combo-pill";
       }
     }
+    // v15.7 persistent combo counter beside HP bar
+    const hpCombo = document.getElementById("hp-combo-badge157");
+    if (hpCombo && !hpCombo.classList.contains("is-shatter")) {
+      if (streak >= 2) {
+        hpCombo.hidden = false;
+        hpCombo.className = `hp-combo-badge157 ${streak >= 4 ? "c4" : streak === 3 ? "c3" : "c2"}`;
+        hpCombo.textContent = `x${streak}`;
+      } else {
+        hpCombo.hidden = true;
+        hpCombo.className = "hp-combo-badge157";
+      }
+    }
+    // v15.7 KOF Super Gauge
+    const gWrap = document.getElementById("super-gauge-wrap157");
+    const gFill = document.getElementById("super-gauge-fill157");
+    const gLbl = document.getElementById("super-gauge-label157");
+    const gVal = Math.max(0, Math.min(100, Math.round(ab.superGauge || 0)));
+    if (gFill) gFill.style.width = `${gVal}%`;
+    if (gWrap) gWrap.classList.toggle("is-ready", gVal >= 100);
+    if (gLbl) gLbl.textContent = gVal >= 100 ? "大招就緒" : `氣 ${gVal}%`;
   }
   function updateTimerDisplay(ab) {
     const badge = document.getElementById("timer-badge");
@@ -15121,11 +15379,24 @@ const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
     el.classList.add(cls);
     setTimeout(() => el.classList.remove(cls), 460);
   }
-  function spawnVfx(kind, dmgText, isKO = false, onImpact = null, onDone = null, overrideMove = null) {
+  function triggerComboShatter157(prevStreak) {
+    const el = document.getElementById("hp-combo-badge157");
+    if (!el || prevStreak < 2) return;
+    el.hidden = false;
+    el.textContent = `x${prevStreak}`;
+    el.className = "hp-combo-badge157 is-shatter";
+    void el.offsetWidth;
+    setTimeout(() => { if (el.classList.contains("is-shatter")) { el.className = "hp-combo-badge157"; el.hidden = true; } }, 490);
+  }
+  function spawnVfx(kind, dmgText, isKO = false, onImpact = null, onDone = null, overrideMove = null, extra = {}) {
     const ab = state.activeBattle;
     const hero = getActiveHeroObj();
-    if(ab?.afterKO){onDone?.();return}
     const streak = ab ? getStreakFromAnswers(ab.answers) : 1;
+    if (ab?.afterKO) {
+      if (kind === "boss" && streak >= 2) { window.BattleFX?.showComboBanner?.(streak); playSfx("combo_step", streak); }
+      onDone?.();
+      return;
+    }
     const tierIdx = getComboTierIndex(streak);
     const moveObj = overrideMove || hero?.moves?.[tierIdx] || hero?.moves?.[0];
     const heroIsKO = !!(ab && ab.heroHp <= 0);
@@ -15135,15 +15406,24 @@ const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
         const useSagaMove = !moveObj?.evolved && !moveObj?.signature && tierIdx === 0 && hero.id === "luffy" && ab?.customLuffyMove;
         window.BattleFX.playHeroAttack({
           dmgText,
+          streak,
+          isSuper: !!extra.isSuper,
+          isPerfectSuper: !!extra.isPerfectSuper,
+          lastPoseId: ab?.lastComboPoseId || "",
+          heroAvatar: hero.avatar,
+          heroName: hero.name,
+          onPosePicked: (pid) => { if (ab) ab.lastComboPoseId = pid; },
           isKO:isKO&&!BossPhase.thresholds(ab,ab.lastDmgDealt).length,
           bossFinalKO:!!(isKO&&!BossPhase.thresholds(ab,ab.lastDmgDealt).length&&(!ab?.waveVersion||ab.wave===2)),
           heroIsKO,
           bossIsKO,
-          move: moveObj,power:tierIdx+1,
-          dramatic:!!(ab&&(!ab.waveVersion||ab.wave===2)&&(isKO||BossPhase.thresholds(ab,ab.lastDmgDealt).length||(!BossPhase.active(ab)&&(ab.bossHp-ab.lastDmgDealt)*2<=ab.bossMaxHp))),
+          move: moveObj,power:extra.isSuper?4:(tierIdx+1),
+          dramatic:!!(extra.isSuper||(ab&&(!ab.waveVersion||ab.wave===2)&&(isKO||BossPhase.thresholds(ab,ab.lastDmgDealt).length||(!BossPhase.active(ab)&&(ab.bossHp-ab.lastDmgDealt)*2<=ab.bossMaxHp)))),
           moveName: useSagaMove ? ab.customLuffyMove : moveObj?.name,
           onImpact: () => {
-            playSfx("hit",tierIdx+1);if(isKO&&!BossPhase.thresholds(ab,ab.lastDmgDealt).length)playSfx("ko");
+            playSfx("combo_step", streak);
+            playSfx("hit", extra.isSuper ? 4 : (tierIdx + 1));
+            if (isKO && !BossPhase.thresholds(ab, ab.lastDmgDealt).length) playSfx("ko");
             if (onImpact) onImpact();
           },
           onDone: () => { if (onDone) onDone(); }
@@ -15244,6 +15524,7 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
       }
       return;
     }
+    const prevStreak157 = getStreakFromAnswers(ab.answers);
     remember(qSubj,q.id,ab.poolType==='duel');
     ab.answers[ab.index] = {
       qId: q.id, subject: qSubj, chosen: origChosen, chosenDisplay: isTimeout ? null : dispIdx,
@@ -15262,19 +15543,44 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
       const original=hero?.moves?.[tierIdx] || hero?.moves?.[0];
       const numCorrect=ab.answers.filter(a=>a?.isCorrect).length;
       const moveObj=ab.mode==="exam"?original:Signature.ultimate(evo.move(qSubj,numCorrect,original),hero,evo.stage(),numCorrect,streak);
-      const baseDamage=calcHeroAttackDmg(streak,lv,hero)+(moveObj?.bonus||0);
-      const hitPower=baseDamage+3*((q.difficulty||2)-1);
+      let isSuper157 = false, isPerfectSuper157 = false;
+      if (!ab.afterKO && (ab.superGauge || 0) >= 100) {
+        isSuper157 = true;
+        isPerfectSuper157 = (ab.battleMistakes || 0) === 0;
+        ab.superGauge = 0;
+        ab.superCount = (ab.superCount || 0) + 1;
+        if (isPerfectSuper157) ab.perfectSuperCount = (ab.perfectSuperCount || 0) + 1;
+        ab.lastSuperKind = isPerfectSuper157 ? "perfect" : "normal";
+      } else {
+        ab.lastSuperKind = "";
+        const prevG = ab.superGauge || 0;
+        const charge = 22 + (streak >= 4 ? 18 : streak === 3 ? 12 : streak === 2 ? 6 : 0);
+        ab.superGauge = Math.min(100, prevG + charge);
+        if (prevG < 100 && ab.superGauge >= 100) {
+          playSfx("super_ready");
+          showToast(ab.afterKO ? "🔥 氣條已滿！大招保留至下一位敵人登場釋放！" : "🔥 氣條已滿！【大招就緒】下一題答對自動釋放！");
+        }
+      }
+      const rawBase=calcHeroAttackDmg(streak,lv,hero)+(moveObj?.bonus||0);
+      const mult157=isPerfectSuper157?1.85:isSuper157?1.55:1;
+      const hitPower=Math.round((rawBase+3*((q.difficulty||2)-1))*mult157);
       const dmg=voyage.active(ab)?voyage.damage(ab,hitPower):numCorrect===8?Math.max(ab.bossHp,hitPower):hitPower;
       if(!voyage.active(ab)&&dmg>hitPower)ab.lootText="掌握八題，精準一擊擊倒守關王！";
       if(firstTry)learn.reward(ab,streak);
       const xpGain = 15 + (tierIdx * 5);
-      ab.lastMoveName = moveObj?.name || "";
+      ab.lastMoveName = isPerfectSuper157 ? `★ 完美大招・${moveObj?.name || ""}` : isSuper157 ? `超必殺・${moveObj?.name || ""}` : (moveObj?.name || "");
       ab.lastDmgDealt = dmg;
       if(firstTry)voyage.gain(ab,xpGain);
       const isKO=ab.bossHp>0&&dmg>=ab.bossHp;
-      const dmgLabel = tierIdx >= 2 ? `-${dmg} CRIT!` : `-${dmg}`;
-      spawnVfx("boss", dmgLabel, isKO, updateBarsOnly, finalizeAndRender, moveObj);
+      const dmgLabel = isPerfectSuper157 ? `-${dmg} PERFECT!` : isSuper157 ? `-${dmg} SUPER!` : tierIdx >= 2 ? `-${dmg} CRIT!` : `-${dmg}`;
+      spawnVfx("boss", dmgLabel, isKO, updateBarsOnly, finalizeAndRender, moveObj, { isSuper: isSuper157, isPerfectSuper: isPerfectSuper157 });
     } else {
+      ab.battleMistakes = (ab.battleMistakes || 0) + 1;
+      ab.lastSuperKind = "";
+      const prevG = ab.superGauge || 0;
+      ab.superGauge = Math.max(0, prevG - 25);
+      if (prevStreak157 >= 2) { playSfx("combo_break"); triggerComboShatter157(prevStreak157); }
+      if (prevG > ab.superGauge) showToast("連擊歸零！氣條 -25%");
       ab.lastDmgDealt = bossAtk;
       const nextHp = Math.max(0, ab.heroHp - bossAtk);
       const isKO = nextHp === 0 && ab.heroHp > 0;
@@ -15312,7 +15618,8 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
       card.className = "feedback-card ok";
       const bossDownNote = ab.bossHp === 0 && ab.index < ab.deck.length - 1 ? "（本段敵人已擊破並消散，餘題照常計分。）" : "";
       const streakNow = getStreakFromAnswers(ab.answers);
-      const streakBadge = streakNow >= 2 ? `<span class="review-meta-chip">連擊 x${streakNow}（×${calcComboMultiplier(streakNow)}）</span>` : "";
+      const superChip = ab.lastSuperKind === "perfect" ? `<span class="review-meta-chip" style="background:#fef08a;color:#78350f;border:1px solid #ca8a04;">★ 完美大招</span>` : ab.lastSuperKind === "normal" ? `<span class="review-meta-chip" style="background:#fed7aa;color:#9a3412;">超必殺大招</span>` : (ab.superGauge >= 100 ? `<span class="review-meta-chip" style="background:#fecaca;color:#991b1b;">大招就緒</span>` : "");
+      const streakBadge = (streakNow >= 2 ? `<span class="review-meta-chip">連擊 x${streakNow}（×${calcComboMultiplier(streakNow)}）</span>` : "") + superChip;
       card.innerHTML = `
         <div class="feedback-head"><div class="feedback-title">✨ 答對了！${moveNote} −${dmgNum} HP ${bossDownNote}</div>${streakBadge}</div>
         <div class="feedback-clue"><div class="feedback-choices">正確答案：<strong>(${correctLetter}) ${escapeHtml(q.options[q.answer])}</strong></div><strong>解題重點：</strong>${escapeHtml(q.clue)}${source13(q)}${q.audioScript ? `<div style="margin-top:4px; color:#0f766e;"><strong>聽力原文：</strong>${escapeHtml(q.audioScript)}</div>` : ""}</div>
@@ -15539,7 +15846,7 @@ if(o.action==='unknown'||o.action==='rival')return '<div class="v12-subpanel">'+
           ${lvUpHtml}
           ${storyLine ? `<div class="story-quote">${escapeHtml(storyLine)}</div>` : ""}
         </div>
-        ${terOutcomeHtml}${duelOutcomeHtml}${ab.earlyKoReward?.waves?.length ? `<div class="v12-subpanel" id="early-ko-settle154" style="border-color:#d97706; background:#fffbeb;"><strong>⚡ 連對提早擊破獎勵（${escapeHtml(ab.earlyKoReward.waves.join("・"))}）：經驗 +${ab.earlyKoReward.xp}・星幣 +${ab.earlyKoReward.coins}</strong></div>` : ""}
+        ${terOutcomeHtml}${duelOutcomeHtml}${ab.perfectSuperCount > 0 ? `<div class="v12-subpanel" id="perfect-super-settle157" style="border-color:#ca8a04; background:linear-gradient(90deg,#fef9c3,#fffbeb); color:#78350f;"><strong>👑 完美大招達成！整場零失誤連擊奧義（釋放 ×${ab.perfectSuperCount}）</strong></div>` : ab.superCount > 0 ? `<div class="v12-subpanel" id="normal-super-settle157" style="border-color:#ea580c; background:#fff7ed; color:#9a3412;"><strong>🔥 本場釋放超必殺大招 ×${ab.superCount}</strong></div>` : ""}${ab.earlyKoReward?.waves?.length ? `<div class="v12-subpanel" id="early-ko-settle154" style="border-color:#d97706; background:#fffbeb;"><strong>⚡ 連對提早擊破獎勵（${escapeHtml(ab.earlyKoReward.waves.join("・"))}）：經驗 +${ab.earlyKoReward.xp}・星幣 +${ab.earlyKoReward.coins}</strong></div>` : ""}
 ${ab.receipt13?receipt13(ab):''}
         <div class="result-score-grid">
           <div class="score-box"><div class="label">首次答對</div><div class="val">${firstCorrect} / ${ab.deck.length}</div></div>
