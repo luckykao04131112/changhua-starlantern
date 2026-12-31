@@ -72,6 +72,32 @@
   ];
 
   const SPEC_PITY_MAX = 20;
+  const UR_PITY_MAX = 50;
+  const UR_HERO_SPECS_V16 = [
+    { id: "ur_hero_whiterose", heroId: "whiterose", name: "UR・白玫瑰", rate: 0.5, desc: "UR 限定角色（0.5%・50抽必出任一UR）：治療連擊 x2+ 回 6 HP、大招回 20 HP" },
+    { id: "ur_hero_blackrose", heroId: "blackrose", name: "UR・黑玫瑰", rate: 0.5, desc: "UR 限定角色（0.5%・50抽必出任一UR）：答錯荊棘反傷 -8 HP、大招 +25%" },
+    { id: "ur_hero_blacksamurai", heroId: "blacksamurai", name: "UR・黑武士", rate: 0.5, desc: "UR 限定角色（0.5%・50抽必出任一UR）：居合斬 x3+ ×1.18、大招 ×1.32" },
+  ];
+  const ENEMY_ATK_SPEC = {
+    bifang:        { move: "赤火掠空！",     fx: "flame",        colors: ["#fef08a","#fb923c","#dc2626"], shake: "sm", glyph: "🔥" },
+    ninetail_cub:  { move: "狐火九尾！",     fx: "flame",        colors: ["#fde047","#f97316","#f43f5e"], shake: "sm", glyph: "🦊" },
+    taotie_cub:    { move: "銅印噬爪！",     fx: "claw",         colors: ["#fde68a","#34d399","#92400e"], shake: "sm", glyph: "🐾" },
+    zhulong_shade: { move: "燭影炎弧！",     fx: "volt",         colors: ["#fde047","#f43f5e","#6366f1"], shake: "sm", glyph: "⚡" },
+    xiangliu_clone:{ move: "碧紫毒霧！",     fx: "poison",       colors: ["#6ee7b7","#10b981","#9333ea"], shake: "sm", glyph: "☠" },
+    qiongqi:       { move: "黑翼裂風！",     fx: "wind",         colors: ["#e2e8f0","#f43f5e","#475569"], shake: "md", glyph: "🌪" },
+    hundun:        { move: "紫符虛空震！",   fx: "void",         colors: ["#f5d0fe","#c084fc","#f97316"], shake: "md", glyph: "✦" },
+    taowu:         { move: "鐵鬃獠牙衝！",   fx: "tusk",         colors: ["#fde68a","#b45309","#ef4444"], shake: "md", glyph: "💥" },
+    jiuying:       { move: "水火雙吐息！",   fx: "dual_elem",    colors: ["#fb923c","#38bdf8","#ef4444"], shake: "md", glyph: "🔥" },
+    bashe:         { move: "玄淵吞噬！",     fx: "abyss",        colors: ["#34d399","#0f766e","#a855f7"], shake: "md", glyph: "🌑" },
+    hundun_boss:   { move: "太初虛空破！",   fx: "boss_chaos",   colors: ["#fdf4ff","#c084fc","#f43f5e","#fde047"], shake: "lg", glyph: "🌀" },
+    taotie_boss:   { move: "萬噬銅淵！",     fx: "boss_maw",     colors: ["#fef08a","#ca8a04","#b91c1c","#1e293b"], shake: "lg", glyph: "👑" },
+    qiongqi_king:  { move: "黑翼雷罡！",     fx: "boss_tempest", colors: ["#e0f2fe","#a855f7","#f43f5e","#fde047"], shake: "lg", glyph: "⚡" },
+    zhulong_boss:  { move: "晝夜交替炎！",   fx: "boss_solar",   colors: ["#ffffff","#fef08a","#ea580c","#b91c1c"], shake: "lg", glyph: "☀" },
+    yinglong_boss: { move: "雲霆決堤！",     fx: "boss_flood",   colors: ["#e0f2fe","#38bdf8","#fde047","#0284c7"], shake: "lg", glyph: "🐉" },
+    xingtian_boss: { move: "干戚崩天！",     fx: "boss_axe",     colors: ["#fecaca","#ef4444","#f59e0b","#ffffff"], shake: "lg", glyph: "🪓" },
+    chiyou_boss:   { move: "九黎兵戈陣！",   fx: "boss_war",     colors: ["#fde047","#dc2626","#7c3aed","#f97316"], shake: "lg", glyph: "⚔" },
+  };
+  let koCleanupTimer = null;
   let H = null; // hooks passed by main script
   let timerId = null;
   let busy = false;
@@ -159,6 +185,16 @@
         shardCost: 50,
       });
     }
+    // 6. 3 UR限定角色（各約 0.5%，特殊券抽，50 抽保底必出任一 UR）
+    for (const uh of UR_HERO_SPECS_V16) {
+      const ha = art().heroes?.[uh.heroId];
+      out.push({
+        id: uh.id, pool: "limited", type: "hero", rarity: "UR",
+        cat: "UR 限定角色", name: uh.name, icon: "👑",
+        heroId: uh.heroId, src: ha?.avatar || "", frame: "ur",
+        ratePct: uh.rate, desc: uh.desc, shardCost: 0,
+      });
+    }
     return out;
   }
 
@@ -184,6 +220,7 @@
     }
     if (typeof st.gachaSpecTickets !== "number") st.gachaSpecTickets = 0;
     if (typeof st.specPity !== "number") st.specPity = 0;
+    if (typeof st.urPity !== "number") st.urPity = 0;
     if (!Array.isArray(st.ownedPets)) st.ownedPets = [];
     if (typeof st.equippedPet !== "string") st.equippedPet = "";
     if (!Array.isArray(st.ownedSkins)) st.ownedSkins = [];
@@ -306,6 +343,11 @@
     run.skipPending = 0;
     run.floorMistakes = 0;
     run.weakFloor = isWeakFloor(floor);
+    run.enemyVanished = false;
+    run.koDone = false;
+    run.koMode = "";
+    run.enemyAttacking = false;
+    run.enemyAtkSpec = null;
     if (!keepHp) {
       run.heroMaxHp = H.heroMaxHp();
       run.heroHp = run.heroMaxHp;
@@ -347,6 +389,7 @@
     tw.runActive = run;
     H.saveState();
     H.syncArena?.();
+    H.updateHeader?.();
     render();
     startTimer();
   }
@@ -431,6 +474,73 @@
     setTimeout(() => el.remove(), 1100);
   }
 
+  function spawnTowerParticles(mode, colors) {
+    const stage = document.getElementById("v16-stage");
+    if (!stage || document.body.classList.contains("no-motion")) return;
+    const cols = Array.isArray(colors) && colors.length ? colors : ["#fef08a", "#fb923c", "#f43f5e", "#e2e8f0"];
+    if (mode === "boss-ash" || mode === "ash") {
+      const cnt = mode === "boss-ash" ? 36 : 22;
+      if (mode === "boss-ash") {
+        const ring = document.createElement("div");
+        ring.className = "v16-shock-ring";
+        stage.appendChild(ring);
+        setTimeout(() => ring.remove(), 950);
+      }
+      for (let i = 0; i < cnt; i++) {
+        const pt = document.createElement("span");
+        pt.className = "v16-ash-dot";
+        const ang = (Math.PI * 2 * i) / cnt + (Math.random() - 0.5) * 0.4;
+        const dist = (mode === "boss-ash" ? 75 : 48) + Math.random() * 88;
+        pt.style.setProperty("--dx", `${Math.round(Math.cos(ang) * dist)}px`);
+        pt.style.setProperty("--dy", `${Math.round(Math.sin(ang) * dist - 42)}px`);
+        pt.style.background = cols[i % cols.length];
+        pt.style.width = pt.style.height = `${5 + (i % 5) * 2}px`;
+        pt.style.animationDelay = `${(i % 6) * 28}ms`;
+        stage.appendChild(pt);
+        setTimeout(() => pt.remove(), 1100);
+      }
+    } else if (mode === "launch") {
+      const tr = document.createElement("div");
+      tr.className = "v16-launch-streak";
+      stage.appendChild(tr);
+      setTimeout(() => tr.remove(), 800);
+    }
+  }
+
+  function spawnEnemyAtkFx(creatureId) {
+    const stage = document.getElementById("v16-stage");
+    const spec = ENEMY_ATK_SPEC[creatureId] || { move: "妖氣襲擊！", fx: "flame", colors: ["#fde047","#fb923c","#dc2626"], shake: "sm", glyph: "💥" };
+    if (!stage) return spec;
+    const isMotion = !document.body.classList.contains("no-motion");
+    if (isMotion) {
+      const beam = document.createElement("div");
+      beam.className = `v16-enemy-fx fx-${spec.fx}`;
+      beam.style.setProperty("--fx-c1", spec.colors[0]);
+      beam.style.setProperty("--fx-c2", spec.colors[1] || spec.colors[0]);
+      beam.style.setProperty("--fx-c3", spec.colors[2] || spec.colors[0]);
+      beam.innerHTML = `<span class="v16-enemy-fx-glyph">${spec.glyph}</span>`;
+      stage.appendChild(beam);
+      setTimeout(() => beam.remove(), spec.shake === "lg" ? 950 : 680);
+
+      const shakeCls = `is-shake-${spec.shake}`;
+      stage.classList.remove("is-shake-sm", "is-shake-md", "is-shake-lg");
+      void stage.offsetWidth;
+      stage.classList.add(shakeCls);
+      setTimeout(() => stage.classList.remove(shakeCls), 520);
+
+      for (let i = 0; i < (spec.shake === "lg" ? 18 : spec.shake === "md" ? 12 : 8); i++) {
+        const sp = document.createElement("span");
+        sp.className = "v16-hit-spark";
+        sp.style.setProperty("--sx", `${Math.round((Math.random() - 0.5) * 90)}px`);
+        sp.style.setProperty("--sy", `${Math.round((Math.random() - 0.5) * 75)}px`);
+        sp.style.background = spec.colors[i % spec.colors.length];
+        stage.appendChild(sp);
+        setTimeout(() => sp.remove(), 580);
+      }
+    }
+    return spec;
+  }
+
   function showChestBanner(info) {
     const mount = document.getElementById("v16-chest-mount");
     if (!mount) return;
@@ -447,7 +557,14 @@
       <button type="button" class="rpg-btn jade" id="v16-chest-ok">收下寶箱，繼續攀登 →</button>
     </div>`;
     document.getElementById("v16-chest-ok").onclick = () => {
+      const st = H.getState();
+      const run = st?.tower?.runActive;
+      if (run) {
+        run.chestPending = null;
+        H.saveState();
+      }
       mount.hidden = true;
+      H.updateHeader?.();
       nextStep();
     };
   }
@@ -459,6 +576,8 @@
     const isNew = unlockCodex(run.creatureId, run.floor);
     run.enemyHp = 0;
     run.enemyVanished = true;
+    run.koDone = false;
+    run.koMode = run.isBoss ? "boss-ash" : (Math.random() < 0.5 ? "ash" : "launch");
     H.playSfx?.(run.isBoss ? "ko" : "tier");
     const xp = run.isBoss ? 50 : run.isElite ? 30 : 18;
     const stars = run.isBoss ? 2 : run.isElite ? 1 : 0;
@@ -489,14 +608,13 @@
       if (run.floor >= 50) addTitle("title_tower_myth");
     }
 
-    // Streak skip: 5+ consecutive => +1 floor; 10+ consecutive => +2 floors (never skip a 10× boss floor!)
+    // Streak skip: 5+ consecutive => +1 floor; 10+ consecutive => +2 floors (never skip 5× elite OR 10× boss floors!)
     let skipAdd = 0;
     if (!run.isBoss && run.streak >= 5) {
       const want = run.streak >= 10 ? 2 : 1;
       let target = run.floor + 1;
       for (let i = 0; i < want; i++) {
-        if (target % 10 === 0) break; // stop AT boss floor!
-        if ((target + 1) % 10 === 0) { target += 1; break; }
+        if (target % 5 === 0) break; // stop AT elite (5×) or boss (10×) floor!
         target += 1;
       }
       skipAdd = Math.max(0, target - (run.floor + 1));
@@ -505,6 +623,7 @@
     run.clearMsg = `${viaSuper ? "⚡ 大招直接清層！" : "✨ 成功清層！"}解鎖【${c?.name || ""}】${isNew ? "（新圖鑑）" : ""}，+${xp} EXP${stars ? ` / +${stars} ★` : ""}${skipAdd ? `｜連對跳層 +${skipAdd}！` : ""}`;
     recordFloorPeak(run.floor);
     H.syncArena?.();
+    H.updateHeader?.();
     H.saveState();
   }
 
@@ -529,6 +648,7 @@
     run.chestPending = null;
     run.skipPending = 0;
 
+    let pendingBanner = null;
     if (isCorrect) {
       run.totalCorrect = (run.totalCorrect || 0) + 1;
       run.streak = (run.streak || 0) + 1;
@@ -549,10 +669,10 @@
       run.heroPose = isSuper ? "ult" : "attack";
       run.enemyHit = true;
       H.playSfx?.(isSuper ? "ko" : run.streak >= 3 ? "crit" : "hit");
-      flashFx(
-        isSuper ? `★ ${hero.name} 大招清層！-${dmg}` : `${run.streak >= 2 ? `${run.streak} 連擊！` : "命中！"}-${dmg}`,
-        isSuper ? "is-super" : "is-hit"
-      );
+      pendingBanner = {
+        text: isSuper ? `★ ${hero.name} 大招清層！-${dmg}` : `${run.streak >= 2 ? `${run.streak} 連擊！` : "命中！"}-${dmg}`,
+        cls: isSuper ? "is-super" : "is-hit",
+      };
 
       // Update weak-subject / title progression
       run.lastFeedback = {
@@ -578,12 +698,15 @@
       run.heroHp = Math.max(0, run.heroHp - 10);
       run.heroPose = "hurt";
       run.enemyHit = false;
+      run.enemyAttacking = true;
+      const atkSpec = ENEMY_ATK_SPEC[run.creatureId] || { move: "妖氣襲擊！", fx: "flame", colors: ["#fde047","#fb923c","#dc2626"], shake: "sm", glyph: "💥" };
+      run.enemyAtkSpec = atkSpec;
       const pasW = applyHeroPassiveWrong(hero.id);
       if (pasW.thornDmg > 0) run.enemyHp = Math.max(1, run.enemyHp - pasW.thornDmg);
       H.playSfx?.(isTimeout ? "hurt" : "combo_break");
       const nextFloor = Math.max(1, run.floor - 3);
       run.dropPending = { from: run.floor, to: nextFloor };
-      flashFx(isTimeout ? "逾時 −10 HP！掉 3 層" : `答錯 −10 HP！掉至第 ${nextFloor} 層`, "is-hurt");
+      pendingBanner = { text: `${BY_ID[run.creatureId]?.name || ""}・${atkSpec.move} −10 HP！掉至第 ${nextFloor} 層`, cls: "is-hurt" };
       H.recordWrong?.("tower", slot.subj, q, origIdx);
       if (run.heroHp <= 0) {
         run.dead = true;
@@ -597,21 +720,38 @@
 
     busy = true;
     render();
+    if (pendingBanner) flashFx(pendingBanner.text, pendingBanner.cls);
+    if (run.enemyAttacking) {
+      spawnEnemyAtkFx(run.creatureId);
+    }
+    if (run.enemyVanished && run.koMode) {
+      const cSpec = ENEMY_ATK_SPEC[run.creatureId];
+      spawnTowerParticles(run.koMode, cSpec?.colors);
+      clearTimeout(koCleanupTimer);
+      koCleanupTimer = setTimeout(() => {
+        run.koDone = true;
+        const ew = document.getElementById("v16-enemy-wrap");
+        if (ew) { ew.classList.add("is-corpse-gone"); }
+      }, run.isBoss ? 1000 : 780);
+    }
     setTimeout(() => {
       busy = false;
       run.heroPose = "idle";
       run.enemyHit = false;
+      run.enemyAttacking = false;
       const hImg = document.getElementById("v16-hero-sprite");
       if (hImg && !run.dead) {
         const ha = art().heroes?.[hero.id] || {};
         hImg.src = ha.idle || hero.idle || "";
         hImg.classList.remove("is-dash", "is-hurt", "is-ult");
       }
-      document.getElementById("v16-enemy-wrap")?.classList.remove("is-hit");
-    }, run.lastFeedback?.isSuper ? 850 : 420);
+      const ew = document.getElementById("v16-enemy-wrap");
+      ew?.classList.remove("is-hit", "is-enemy-atk");
+    }, run.lastFeedback?.isSuper ? 850 : 480);
 
     H.saveState();
     H.syncArena?.();
+    H.updateHeader?.();
     if (run.chestPending) showChestBanner(run.chestPending);
   }
 
@@ -666,6 +806,7 @@
     tw.runActive = null;
     H.saveState();
     H.syncArena?.();
+    H.updateHeader?.();
     H.renderHub?.();
     if (msg) H.showToast?.(msg);
   }
@@ -749,7 +890,7 @@
         <h2>🏯 無限鎮妖塔・山海經試煉</h2>
         <p>層數無上限｜每層 5 題五科輪替｜越爬越難計時越短｜答錯掉 3 層｜連對跳層｜氣條滿大招直接清層！</p>
         <div class="v16-rule-grid">
-          <div><strong>毎 10 層寶箱</strong><br>必掉特殊扭蛋券（弱科層雙倍），保底 20 抽傳說！</div>
+          <div><strong>每 10 層寶箱</strong><br>必掉特殊扭蛋券（弱科層雙倍），20 抽必傳說、50 抽必 UR！</div>
           <div><strong>首戰守塔 Boss</strong><br>F10【混沌獸】→ 饕餮 → 窮奇王 → 燭龍 → 應龍 → 刑天 → 蚩尤 循環強化</div>
           <div><strong>三新角色特性</strong><br>白玫瑰治療連擊｜黑玫瑰荊棘大招｜黑武士居合暴擊</div>
         </div>
@@ -819,7 +960,7 @@
             <img id="v16-hero-sprite" class="v16-hero-sprite ${run.heroPose === "attack" ? "is-dash" : run.heroPose === "hurt" ? "is-hurt" : run.heroPose === "ult" ? "is-ult" : ""}" style="${heroSkin ? `filter:${heroSkin.aura}` : ""}" src="${heroImgSrc}" alt="${hero.name}" />
             <div class="v16-shadow"></div>
           </div>
-          <div id="v16-enemy-wrap" class="v16-enemy-wrap ${run.enemyHit ? "is-hit" : ""} ${run.enemyVanished ? "is-vanished" : ""}">
+          <div id="v16-enemy-wrap" class="v16-enemy-wrap ${run.enemyHit ? "is-hit" : ""} ${run.enemyAttacking ? "is-enemy-atk" : ""} ${run.enemyVanished ? (run.koDone ? "is-corpse-gone" : (run.koMode === "launch" ? "is-ko-launch" : run.koMode === "boss-ash" ? "is-ko-boss-ash" : "is-ko-ash")) : ""}">
             ${renderCreatureImgOrSeal(c.id, `v16-enemy-sprite ${run.isBoss ? "is-boss" : ""}`, false, false)}
             <div class="v16-shadow"></div>
           </div>
@@ -833,6 +974,12 @@
           <span class="stage-tag">${SUBJ_LABEL[slot.subj]}・難度 ${q.difficulty || 2}</span>
           ${q.source?.unit ? `<span style="font-size:.75rem;color:#64748b;">${q.source.unit}</span>` : ""}
         </div>
+        ${q.audioScript ? `<div class="v16-audio-bar">
+          <button type="button" class="rpg-btn jade" id="v16-audio-play" style="padding:5px 10px;font-size:.8rem;">🔊 播放聽力</button>
+          <button type="button" class="rpg-btn navy" id="v16-audio-slow" style="padding:5px 10px;font-size:.8rem;">🐢 慢速播放</button>
+          <button type="button" class="rpg-btn ghost" id="v16-audio-script-btn" style="padding:5px 10px;font-size:.8rem;">📜 顯示題稿</button>
+          <div id="v16-audio-status" class="v16-audio-status" hidden></div>
+        </div>` : ""}
         ${q.passageBody ? `<details class="v16-passage"><summary>${q.passageTitle || "閱讀短文（點擊展開）"}</summary><p>${q.passageBody}</p></details>` : ""}
         <div class="v16-prompt">${q.prompt}</div>
         <div class="v16-options" id="v16-options">
@@ -860,6 +1007,25 @@
       </div>` : ""}
     `;
 
+    if (q?.audioScript) {
+      const stEl = document.getElementById("v16-audio-status");
+      const showScript = (prefix) => {
+        if (!stEl) return;
+        stEl.hidden = false;
+        stEl.textContent = `${prefix}${q.audioScript}`;
+      };
+      const doPlay = (rate) => {
+        if (stEl) { stEl.hidden = false; stEl.textContent = "🔊 正在播放聽力…"; }
+        if (H.speakScript) {
+          H.speakScript(q.audioScript, rate, () => showScript("語音播放失敗，已自動顯示題稿："));
+        } else {
+          showScript("目前裝置不支援語音，已顯示題稿：");
+        }
+      };
+      document.getElementById("v16-audio-play")?.addEventListener("click", () => doPlay(0.95));
+      document.getElementById("v16-audio-slow")?.addEventListener("click", () => doPlay(0.72));
+      document.getElementById("v16-audio-script-btn")?.addEventListener("click", () => showScript("聽力題稿："));
+    }
     body.querySelectorAll("[data-v16-opt]").forEach((btn) => {
       btn.onclick = () => submitAnswer(Number(btn.dataset.v16Opt), false);
     });
@@ -971,6 +1137,16 @@
     PET_SPECS_V16,
     SHANHAI_FX_V16,
     SPEC_PITY_MAX,
+    UR_PITY_MAX,
+    UR_HERO_SPECS_V16,
+    ENEMY_ATK_SPEC,
+    computeSkipAdd: (floor, isBoss, streak) => {
+      if (isBoss || streak < 5) return 0;
+      const want = streak >= 10 ? 2 : 1;
+      let target = floor + 1;
+      for (let i = 0; i < want; i++) { if (target % 5 === 0) break; target += 1; }
+      return Math.max(0, target - (floor + 1));
+    },
     init,
     openTower,
     render,

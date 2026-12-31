@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script><script src="v16-art.js"></script><script src="v16-tower.js"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>星燈城堡遠征隊 v16｜無限鎮妖塔・山海經與三新角色</title>
+  <title>星燈城堡遠征隊 v16.1｜UR 扭蛋・鎮妖塔修復與特效補齊</title>
   <meta name="description" content="家庭自學版，五科練習、錯題複測與星燈冒險。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Crect x='11' y='5' width='10' height='3' rx='1' fill='%23f9e29c'/%3E%3Crect x='8' y='8' width='16' height='15' rx='5' fill='%23f59e0b' stroke='%23f9e29c' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='7' rx='2' fill='%23fef3c7'/%3E%3Crect x='12' y='23' width='8' height='3' rx='1' fill='%23f9e29c'/%3E%3C/svg%3E" />
 
@@ -4625,6 +4625,139 @@ body:has(#view-battle.active) #topbar{display:none}
   .v16-pet-float { width: 42px; height: 42px; left: -12px; }
 }
 
+
+/* === v16.1 UR RARITY, ENEMY ATTACK FX, KO ASH/LAUNCH VANISH & TOWER AUDIO === */
+.rarity-pill.UR {
+  background: linear-gradient(135deg, #b91c1c, #d97706 45%, #7e22ce);
+  color: #fef9c3; border: 1px solid #fde047; font-weight: 900;
+  box-shadow: 0 0 8px rgba(253,224,71,.65);
+}
+.gacha-pop-card.UR {
+  background: linear-gradient(160deg, #450a0a, #4c1d95 55%, #78350f);
+  border: 2.5px solid #fde047; color: #fef9c3;
+  box-shadow: 0 0 22px rgba(244,63,94,.65), 0 0 38px rgba(253,224,71,.45);
+}
+.gacha-pop-card.UR strong { color: #fef08a !important; }
+.gacha-av-thumb158.frame-ur { border: 3px solid #fde047; box-shadow: 0 0 14px #f43f5e, 0 0 24px #fde047; }
+.gacha-fx-overlay158.is-ur { background: radial-gradient(circle, rgba(254,240,138,.38), rgba(190,18,60,.52), rgba(15,23,42,.92)); }
+.gacha-fx-overlay158.is-ur .gacha-fx-card158 { border-color: #fde047; box-shadow: 0 0 42px #f43f5e, 0 0 68px #fde047; }
+.v16-ur-pity-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: .75rem; font-weight: 900; color: #fef08a; margin-top: 4px;
+}
+.v16-ur-track { height: 7px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 2px; border: 1px solid rgba(253,224,71,.35); }
+.v16-ur-fill { height: 100%; background: linear-gradient(90deg, #be123c, #f59e0b, #a855f7, #fde047); transition: width .3s ease; }
+
+.v16-audio-bar {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px;
+  padding: 6px 10px; margin-bottom: 8px;
+}
+.v16-audio-status { width: 100%; font-size: .8rem; color: #1e3a8a; font-weight: 700; margin-top: 2px; line-height: 1.45; }
+
+.v16-enemy-wrap.is-enemy-atk .v16-enemy-sprite { animation: v16EnemyLunge .46s cubic-bezier(.2,.8,.2,1); }
+@keyframes v16EnemyLunge {
+  0% { transform: translateX(0) scale(1); }
+  28% { transform: translateX(18px) scale(1.06); }
+  58% { transform: translateX(-88px) scale(1.14); filter: brightness(1.35); }
+  100% { transform: translateX(0) scale(1); }
+}
+.v16-stage.is-shake-sm { animation: v16ShakeSm .32s ease; }
+.v16-stage.is-shake-md { animation: v16ShakeMd .42s ease; }
+.v16-stage.is-shake-lg { animation: v16ShakeLg .52s ease; }
+@keyframes v16ShakeSm { 0%,100%{transform:translate(0,0)} 25%{transform:translate(-4px,2px)} 50%{transform:translate(4px,-2px)} 75%{transform:translate(-2px,1px)} }
+@keyframes v16ShakeMd { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-7px,3px)} 40%{transform:translate(7px,-4px)} 60%{transform:translate(-5px,2px)} 80%{transform:translate(5px,-2px)} }
+@keyframes v16ShakeLg { 0%,100%{transform:translate(0,0)} 15%{transform:translate(-11px,5px)} 30%{transform:translate(10px,-6px)} 45%{transform:translate(-9px,4px)} 60%{transform:translate(8px,-3px)} 75%{transform:translate(-5px,2px)} }
+
+.v16-enemy-fx {
+  position: absolute; right: 24%; top: 52%; z-index: 6; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  width: 72px; height: 72px; border-radius: 50%;
+  background: radial-gradient(circle, var(--fx-c1), var(--fx-c2) 55%, transparent 78%);
+  box-shadow: 0 0 26px var(--fx-c2), 0 0 44px var(--fx-c3);
+  animation: v16ProjSweep .6s ease-out forwards;
+}
+.v16-enemy-fx.fx-boss_chaos, .v16-enemy-fx.fx-boss_maw, .v16-enemy-fx.fx-boss_tempest,
+.v16-enemy-fx.fx-boss_solar, .v16-enemy-fx.fx-boss_flood, .v16-enemy-fx.fx-boss_axe, .v16-enemy-fx.fx-boss_war {
+  width: 118px; height: 118px; border: 3px solid var(--fx-c1);
+  animation: v16BossSweep .88s ease-out forwards;
+}
+.v16-enemy-fx.fx-dual_elem {
+  background: linear-gradient(90deg, #fb923c, #ef4444 48%, #38bdf8 52%, #e0f2fe);
+}
+.v16-enemy-fx-glyph { font-size: 2rem; filter: drop-shadow(0 0 8px #000); }
+@keyframes v16ProjSweep {
+  0% { transform: translate(0,-20%) scale(.5) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  85% { transform: translate(-220px,-10%) scale(1.3) rotate(-25deg); opacity: 1; }
+  100% { transform: translate(-255px,-8%) scale(1.65) rotate(-40deg); opacity: 0; }
+}
+@keyframes v16BossSweep {
+  0% { transform: translate(0,-30%) scale(.45) rotate(0deg); opacity: 0; }
+  22% { opacity: 1; transform: translate(-60px,-22%) scale(1.15) rotate(12deg); }
+  75% { transform: translate(-235px,-12%) scale(1.55) rotate(-18deg); opacity: 1; }
+  100% { transform: translate(-275px,-10%) scale(2.1) rotate(-32deg); opacity: 0; }
+}
+.v16-hit-spark {
+  position: absolute; left: 26%; top: 56%; width: 9px; height: 9px; border-radius: 50%;
+  z-index: 7; pointer-events: none; animation: v16Spark .55s ease-out forwards;
+}
+@keyframes v16Spark {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(.2); opacity: 0; }
+}
+
+.v16-enemy-wrap.is-ko-ash { animation: v16KoAsh .76s ease-out forwards; pointer-events: none; }
+.v16-enemy-wrap.is-ko-boss-ash { animation: v16KoBossAsh .98s ease-out forwards; pointer-events: none; }
+.v16-enemy-wrap.is-ko-launch { animation: v16KoLaunch .72s cubic-bezier(.3,.1,.7,1) forwards; pointer-events: none; }
+.v16-enemy-wrap.is-corpse-gone { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+.v16-enemy-wrap.is-corpse-gone .v16-shadow { opacity: 0 !important; }
+@keyframes v16KoAsh {
+  0% { opacity: 1; filter: brightness(1); transform: scale(1); }
+  30% { opacity: .95; filter: brightness(2.4) saturate(.2); transform: scale(1.04) translateY(-4px); }
+  100% { opacity: 0; filter: brightness(3) blur(5px); transform: scale(.65) translateY(-34px); }
+}
+@keyframes v16KoBossAsh {
+  0% { opacity: 1; filter: brightness(1); transform: scale(1); }
+  25% { opacity: 1; filter: brightness(2.6) hue-rotate(30deg); transform: scale(1.1); }
+  65% { opacity: .65; filter: brightness(3) blur(3px); transform: scale(.92) translateY(-14px); }
+  100% { opacity: 0; filter: brightness(3.5) blur(8px); transform: scale(.45) translateY(-46px); }
+}
+@keyframes v16KoLaunch {
+  0% { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1); }
+  25% { opacity: 1; transform: translate(35px,-28px) rotate(120deg) scale(.95); }
+  100% { opacity: 0; transform: translate(380px,-220px) rotate(720deg) scale(.18); }
+}
+.v16-ash-dot {
+  position: absolute; right: 24%; top: 58%; border-radius: 50%; z-index: 7; pointer-events: none;
+  box-shadow: 0 0 8px #fef08a; animation: v16AshFly 1.0s ease-out forwards;
+}
+@keyframes v16AshFly {
+  0% { transform: translate(0,0) scale(1.1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(.1); opacity: 0; }
+}
+.v16-shock-ring {
+  position: absolute; right: 22%; top: 56%; width: 42px; height: 42px; border-radius: 50%;
+  border: 5px solid #fde047; box-shadow: 0 0 26px #c084fc; z-index: 6; pointer-events: none;
+  animation: v16Shock .92s ease-out forwards;
+}
+@keyframes v16Shock {
+  0% { transform: translate(50%,-50%) scale(.4); opacity: 1; }
+  100% { transform: translate(50%,-50%) scale(5.6); opacity: 0; }
+}
+.v16-launch-streak {
+  position: absolute; right: 22%; top: 52%; width: 240px; height: 10px;
+  background: linear-gradient(90deg, transparent, #fde047, #ffffff);
+  transform-origin: left center; transform: rotate(-28deg);
+  border-radius: 999px; z-index: 6; pointer-events: none;
+  animation: v16LaunchStreak .72s ease-out forwards;
+}
+@keyframes v16LaunchStreak {
+  0% { opacity: .95; transform: rotate(-28deg) scaleX(.2); }
+  50% { opacity: .9; transform: rotate(-28deg) scaleX(1.3); }
+  100% { opacity: 0; transform: rotate(-28deg) translateX(180px) scaleX(.6); }
+}
+
 </style></head>
 <body>
   <div class="app-shell">
@@ -4641,7 +4774,7 @@ body:has(#view-battle.active) #topbar{display:none}
         </span>
         <span>
           <div class="brand-title">星燈城堡遠征隊</div>
-          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜無限鎮妖塔　v16</div>
+          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜無限鎮妖塔　v16.1</div>
         </span>
       </button>
 
@@ -4937,7 +5070,7 @@ body:has(#view-battle.active) #topbar{display:none}
             <div>
               <h1 style="margin:0; font-size:1.38rem; color:var(--navy-950);">⭐ 星燈扭蛋與收集中心（純學習獎勵・無真錢）</h1>
               <p style="margin:4px 0 0; font-size:0.84rem; color:var(--ink-muted);">
-                普通券／星幣抽取<strong>頭像池（22 款）</strong>、<strong>技能特效池（12 款）</strong>與<strong>夥伴裝備池（15 款）</strong>（50 抽保底史詩+）；鎮妖塔寶箱掉落的<strong>特殊扭蛋券</strong>專抽第 4 池<strong>「限定池・山海經與新角色」（20 抽保底傳說）</strong>！
+                普通券／星幣抽取<strong>頭像池（22 款）</strong>、<strong>技能特效池（12 款）</strong>與<strong>夥伴裝備池（15 款）</strong>（50 抽保底史詩+）；鎮妖塔寶箱掉落的<strong>特殊扭蛋券</strong>專抽第 4 池<strong>「限定池・鎮妖塔（含 3 位 UR 角色各 0.5%，20 抽必傳說、50 抽必出任一 UR）」</strong>！
               </p>
             </div>
             <button type="button" class="rpg-btn navy" id="btn-gacha-back">← 返回地圖</button>
@@ -4947,7 +5080,7 @@ body:has(#view-battle.active) #topbar{display:none}
             <button type="button" class="rpg-btn" data-gpool="avatar">🖼 頭像池（22）</button>
             <button type="button" class="rpg-btn ghost" data-gpool="fx">✨ 技能特效池（12）</button>
             <button type="button" class="rpg-btn ghost" data-gpool="classic">🎭 夥伴／裝飾池（15）</button>
-            <button type="button" class="rpg-btn ghost" data-gpool="limited" style="border-color:#c084fc;">🎟 限定池・鎮妖塔（27）</button>
+            <button type="button" class="rpg-btn ghost" data-gpool="limited" style="border-color:#f43f5e;">🎟 限定池・鎮妖塔（30・含UR）</button>
           </div>
           <div class="gacha-stage-card">
             <div class="gacha-machine" id="gacha-machine" aria-hidden="true">
@@ -5248,9 +5381,9 @@ body:has(#view-battle.active) #topbar{display:none}
   <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="settings-title">遊戲設定 ・ v16</h3>
+        <h3 id="settings-title">遊戲設定 ・ v16.1</h3>
         <button type="button" class="nav-btn ghost" id="btn-close-settings">關閉</button>
-      </div><div class="volume11"><div class="vol-row153"><label>🎼 配樂音量<input type="range" min="0" max="100" id="musicVol"><span class="vol-pct153" id="musicVolPct">52%</span></label><label>⚔️ 音效音量<input type="range" min="0" max="100" id="fxVol"><span class="vol-pct153" id="fxVolPct">65%</span></label><button id="mute11" type="button">全部靜音</button></div><div class="bgm-status153" id="bgmStatus153">目前曲目：大廳・星燈歸鄉（RO風）（點擊畫面後啟動）</div></div><details id="update16" open class="update11"><summary>v16　無限鎮妖塔・山海經圖鑑・特殊扭蛋券・限定池擴充・白玫瑰／黑玫瑰／黑武士</summary><p><strong>1. 無限鎮妖塔：</strong>層數無上限，每層 5 題五科輪替，越爬越難、計時越短（沿用 <code>v15.9</code> 時間戳截止制，切出網頁照倒數）；答錯掉 3 層、連對 5 題跳層（絕不跳過 10× Boss 層）、氣條滿格下題答對自動釋放大招清層！每週榜記錄本週最高層，<strong>歷史最高永久保留</strong>。</p><p><strong>2. 山海經妖怪圖鑑（17 隻）：</strong>小怪 5（畢方、九尾狐幼體、饕餮幼獸、燭龍影、相柳分身，全數專屬像素圖）、菁英 5（窮奇、混沌、檮杌、九嬰專屬圖；巴蛇待補圖以封印靈影標註）、每 10 層守塔 Boss 7（混沌獸專屬圖置於 F10 首戰；饕餮、窮奇王、燭龍、應龍、刑天、蚩尤待補圖以封印靈影標註，循環加強，絕不貼圖充數）。打贏立即解鎖圖鑑。</p><p><strong>3. 特殊扭蛋券與限定池（27 款）：</strong>每 10 層寶箱必掉特殊券（<strong>弱科層雙倍</strong>）；特殊券<strong>只能抽第 4 池「限定池（鎮妖塔）」</strong>，<strong>保底 20 抽必得傳說</strong>！限定池涵蓋 10 款真實妖怪頭像、4 款山海經大招特效、5 款登塔稱號、5 款真實妖怪隨行夥伴與 3 款新角色覺醒造型；普通券／星幣維持抽原本三池與 50 抽保底。</p><p><strong>4. 三位新角色（可選主角，不做額外自創角色）：</strong><strong>白玫瑰</strong>（治療連擊）、<strong>黑玫瑰</strong>（荊棘大招與反傷）、<strong>黑武士</strong>（居合斬暴擊）；專屬 4 姿勢像素圖與招式，限定池可抽覺醒造型光環。</p><p><strong>5. 保留與穩定修復：</strong>完整承襲 <code>v15.9</code> 三大修復（時間戳倒數、暫存回城／繼續戰鬥／放棄本場、移除殘留 <code>#modal-territories</code> 監聽防地圖空白），並保留三段戰鬥、連擊姿勢、氣條大招、擊破消散、扭蛋三池保底、月考不混冊、錯題本、<code>1,401</code> 題與 RO 配樂；佔領地維持移除。</p></details><details id="update159" class="update11"><summary>v15.9　三大問題修復：時間戳倒數防切頁暫停・暫存／繼續／放棄戰鬥・重載地圖穩健顯示</summary><p><strong>1. 切出網頁不暫停倒數：</strong>戰鬥計時改為<strong>時間戳截止制（<code>qDeadlineMs</code>）</strong>，不再於 <code>document.hidden</code> 時停表；切回分頁／視窗立即重算真實剩餘秒數，逾時判定為逾時、<strong>扣 10 HP 並進入觀念確認</strong>（同題鎖定只扣一次）。</p><p><strong>2. 暫存回城／繼續戰鬥與放棄本場：</strong>解除動畫旗標卡死（<code>isPlaying</code>／<code>BossPhase.busy</code>）造成的按鈕無反應，並於暫存列與戰鬥畫面皆提供<strong>「放棄這場戰鬥」</strong>（兩段式點擊確認、不卡訂正迴圈），可清除卡死暫存且保留等級、星幣、收集與錯題本。</p><p><strong>3. 重載地圖不空白（舊存檔完整相容）：</strong>啟動改判斷 <code>document.readyState</code> 確保必執行 <code>init()</code>，過濾舊存檔歷史列異常值、以 <code>safeTown13</code> 防護未知關卡 ID，並保護 <code>renderHub()</code> 絕不因單一異常紀錄阻斷地圖渲染；不刪除任何存檔。</p><div style="font-size:12px;font-weight:700;margin-top:6px;">試聽各場景配樂（點擊啟動音訊）：</div><div class="audition153" id="bgmAudition153"><button type="button" data-audition="map">大廳歸鄉 (98s)</button><button type="button" data-audition="shop">商店吉他口琴</button><button type="button" data-audition="mob">小怪跳弓木管</button><button type="button" data-audition="elite">菁英顫音銅管</button><button type="button" data-audition="boss">BOSS交響搖滾</button><button type="button" data-audition="boss_rage">半血升調狂暴</button><button type="button" data-audition="win">勝利凱旋弦樂</button><button type="button" data-audition="fail">失敗鋼琴低迴</button><button type="button" data-audition="mock">模擬考柔琴</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">試聽音效：</div><div class="sfx-row153" id="sfxAudition153"><button type="button" data-sfx="swing">揮擊</button><button type="button" data-sfx="hit">命中</button><button type="button" data-sfx="crit">暴擊</button><button type="button" data-sfx="break">破防</button><button type="button" data-sfx="ko">擊破</button><button type="button" data-sfx="level">升級</button><button type="button" data-sfx="capture">佔領</button><button type="button" data-sfx="gacha">扭蛋</button><button type="button" data-sfx="gacha_ssr">SSR大獎</button></div><div style="font-size:12px;font-weight:700;margin-top:6px;">預覽擊破演出：</div><div class="sfx-row153" id="koDemo154"><button type="button" data-ko-demo="ash">灰飛煙滅</button><button type="button" data-ko-demo="launch">打飛走</button><button type="button" data-ko-demo="boss">BOSS加強版</button></div><div class="ko-demo-box154" id="koDemoBox154"><div class="ko-demo-dummy154" id="koDemoDummy154">敵</div></div></details><details id="update158" class="update11"><summary>v15.8　扭蛋擴充（頭像＋技能特效）・50 抽保底碎片・移除佔領地</summary><p><strong>1. 移除佔領地（保留所有星幣／等級／存檔）：</strong>移除領地駐守入口、插旗、奪地戰、駐守領獎、佔領榜與首頁／結算佔地文字，地圖據點改為純淨城堡關卡；既有星幣、等級、角色與已領獎勵全部保留不追回。</p><p><strong>2. 頭像池（22 款）與技能特效池（12 款）：</strong>新增五科守護者、六 Boss Q 版、連擊姿勢與限定金框頭像（稀有度：<strong>普通／稀有／史詩／傳說</strong>），裝備後大廳、戰鬥與排行榜同步顯示！技能特效池含大招皮膚（<strong>火焰拳／雷電槍／星燈爆裂／冰霜斬</strong>）、連擊刀光顏色與擊破消散特效，裝備後下一題戰鬥立刻生效。</p><p><strong>3. 保底、碎片與收集冊：</strong><strong>50 抽必出史詩以上</strong>（抽出即重置保底）；重複轉扭蛋碎片（普通 +2／稀有 +5／史詩 +12／傳說 +30），可於碎片商店兌換限定金框頭像與特效；收集冊支援「全部／缺件／已擁有」篩選。</p><p><strong>4. 學習綁定與防沉迷：</strong>每日首抽免費、連續登入送抽獎券、五科全打送<strong>十連券</strong>、今日弱科答對機率掉券（日上限 3）、完美大招結算必掉<strong>限定券</strong>；抽卡附金光與<strong>傳說全屏特效</strong>。每日抽卡上限 <strong>30 抽</strong>（20 抽溫馨提醒），純學習獎勵、不賣真錢。</p></details><details id="update157" class="update11"><summary>v15.7　連擊姿勢進化・格鬥天王氣條・完美大招（一般連擊 ≤ 0.8s／大招 ≤ 1.5s）</summary><p><strong>1. 連擊姿勢逐段變化（不重複上一擊）：</strong>連 1 普通揮擊 → 連 2 二段連打（左揮接右揮）→ 連 3 三段連打加突進 → 連 4 以上騰空連打（螺旋／雙閃／流星三式輪替，絕不重複上一擊姿勢），一般連擊全程 <strong>≤ 0.8 秒</strong>。</p><p><strong>2. 連擊特效與常駐連擊數：</strong>畫面中央大字顯示「<strong>2連擊！</strong>」「<strong>3連擊！</strong>」逐級放大，搭配刀光殘影、命中火花與<strong>打擊音階梯上升</strong>；英雄血條旁常駐連擊徽章，<strong>答錯碎裂歸零</strong>。</p><p><strong>3. 格鬥天王式氣條與完美大招：</strong>答對累積氣條（連擊加倍：連 1 +22、連 2 +28、連 3 +34、連 4+ +40）、答錯扣氣 <strong>-25%</strong>；氣滿閃爍提示「<strong>大招就緒</strong>」。氣滿後下一題答對（場上有存活敵人）自動釋放大招（全屏切入特效、專屬 <code>tier4</code> 大招姿勢、傷害爆字、敵人加強版消散不留屍體，全程 <strong>≤ 1.5 秒可跳過</strong>）；若整場<strong>零失誤</strong>則升級為「<strong>完美大招</strong>」（加慢動作＋強震屏，結算標記完美達成）。</p><p style="font-size:12px;color:#475569;margin:4px 0;">完整保留：1,401 題庫、三段戰鬥、擊破完全消散（無屍體）、連對提早擊破、RO 風配樂、佔領排行榜與月考不混冊。</p></details><details id="update156" class="update11"><summary>v15.6　擊破完全消失不留屍體・連對提早擊破說明校正・王國城堡地名翻新</summary><p><strong>1. 擊破後完全消失（絕不留屍體／灰階圖）：</strong>小怪／菁英／BOSS 血量歸零後立刻播放擊破演出（<strong>灰飛煙滅</strong>或<strong>打飛走</strong>，BOSS 加強版含<strong>慢動作聚光＋三重衝擊波＋金色灰燼消散</strong>，全程 ≤ 1.2 秒可跳過）。演出結束即以 <code>.is-vanished</code> 徹底隱藏敵人本體、陰影與懸賞牌，不留倒地屍體、也不會因重繪或換題跳回屍體圖；下一段敵人登場時正常現身。</p><p><strong>2. 連對提早擊破規則校正（與實際程式一致）：</strong>小怪段連對 <strong>3 題</strong>、菁英段連對 <strong>3 題</strong>觸發「連對提早擊破」加獎（小怪 +20 經驗／+1 星幣、菁英 +30 經驗／+2 星幣；答錯歸零；<strong>BOSS 段不提早</strong>）。一般三題波次累計命中 2 題即血量歸零並立刻消散不留屍體，第 3 題連對發放提早擊破獎勵並銜接下一段；剩餘題目仍照常計分。</p><p><strong>3. 九大據點全面翻新為王國城堡風格：</strong>「彰化星燈遠征隊」更名「<strong>星燈城堡遠征隊</strong>」，九大據點與相關稱號改採奇幻城堡命名（潮汐海堡、燈塔守望堡、鐵輪鐘樓堡、砂影古城堡、黃金蒸汽堡、薔薇鬥技堡、翡翠高地堡、聖火神殿堡、星冕王座城；「彰化王」改為「<strong>王城霸主</strong>」）。<strong>保留全部既有存檔 ID、1,401 題庫（含地理題原題）、RO 風音樂、三段戰鬥、佔領、排行榜與月考不混冊設定。</strong></p></details><details id="update155" class="update11"><summary>v15.5　RO風溫暖懷舊配樂・交響搖滾 BOSS（學風格不抄曲）</summary><p><strong>1. 大廳「星燈歸鄉」（F 大調・98.2 秒循環）：</strong>以 100% 原創、可哼唱的 <code>HOME_A</code> 主題動機貫穿大廳、勝利凱旋弦樂與失敗黃昏鋼琴。採 A-B-A'-Bridge-Coda 結構，結合<strong>力度感＋延音踏板鋼琴（含非諧波泛音與擊鎚雜訊）、5.2Hz 延遲揉弦弦樂群、木管對答、豎琴琶音與輕柔撥弦</strong>。</p><p><strong>2. 全場景個性編曲：</strong>商店市集（<strong>原音吉他＋口琴感簧片主奏</strong>）、小怪戰（<strong>輕快弦樂跳弓 spiccato＋木管＋輕鼓不吵</strong>）、菁英戰（<strong>緊張弦樂顫音 tremolo＋銅管短句</strong>）、BOSS 戰（<strong>交響＋過載電吉他搖滾</strong>，半血升調 +3 半音、162 BPM 雙踏全齊奏）、勝利（<strong>溫暖凱旋弦樂變奏</strong>）、失敗（<strong>低迴鋼琴</strong>）、模擬考（<strong>專注柔琴</strong>）。零 8-bit 方波。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，盡力透過揉弦、擊鎚與泛音貼近真實樂器質感，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update154" class="update11"><summary>v15.4　熱血動漫搖滾配樂・專屬主題動機・擊破演出・連對提早擊破</summary><p><strong>1. 專屬「彰化星燈」熱血動漫搖滾配樂（StarScore v15.4）：</strong>全面告別復古遊戲感！以原創 8 音主題動機（<code>[0,4,3,2,4,7,6,4]</code>）貫穿大廳、小怪、菁英、BOSS、覺醒、勝利與失敗。編制改採<strong>真空管過載電吉他 riff／主奏、合成器貝斯與現代鼓組（大鼓／小鼓／hi-hat／筒鼓／銅鈸）</strong>，弦樂與銅管退居磅礡鋪底不主導；半血覺醒升調 +3 半音、加速至 <strong>168 BPM 並啟動雙踏大鼓</strong>＋合唱吶喊墊！7 首循環曲皆 ≥ 60 秒且具 A-B-A 段落變化，零復古 8-bit 方波。</p><p><strong>2. 敵人擊破演出（≤ 1.2 秒・可點畫面跳過）：</strong>小怪／菁英輪替<strong>「灰飛煙滅」（粒子灰燼消散）</strong>或<strong>「打飛走」（旋轉噴射＋彗星拖尾）</strong>；BOSS 擊破為加強版（<strong>慢動作聚光＋雙重衝擊波＋大量金色灰飛煙滅</strong>）。</p><p><strong>3. 連對提早擊破：</strong>小怪段連對 3 題提早擊破進菁英、菁英段連對 3 題提早擊破進 BOSS（剩餘題目照常計分，結算加發提早擊破獎勵；答錯歸零；BOSS 段不提早）。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，使用過載塑形與現代鼓組合成，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update153" class="update11"><summary>v15.3　原創交響配樂・動態混音・打擊音效重製</summary><p><strong>1. 全原創 Web Audio 交響合成引擎：</strong>導入立體聲合成音樂廳殘響（ConvolverNode IR ~2.2s）、動態壓縮限制器與左右聲像擺位，含弦樂分部（小提琴 I/II、中提琴、大提琴、低音提琴）、銅管（法國號／小號／低音銅管）、木管（長笛／雙簧管）、合唱墊（Aah/Ooh 雙共振峰）、豎琴、鋼琴與定音鼓／大鼓／小鼓／鈸。完全原創旋律，未使用任何有版權音樂。</p><p><strong>2. 九大獨立場景曲目（循環曲皆 ≥ 60 秒・A-B-A' 段落變化）：</strong>大廳（70.0s）、小怪撥弦（61.9s）、菁英銅管低音（65.5s）、首領全交響（70.6s）、半血覺醒升調 +3 半音加速至 152 BPM 齊奏（63.2s）、商店豎琴（65.5s）、模擬考專注鋼琴（63.2s），以及勝利銅管凱旋／失敗低弦下行單次樂章。</p><p><strong>3. 動態混音與音效重製：</strong>Combo 連對逐層疊加（+1 層）、答錯逐層抽掉（-1 層）；BOSS 殘血（≤25%／第三型態）與玩家危急（≤32%）觸發心跳鼓；重製揮擊、命中、暴擊、破防、擊破、升級、佔領與扭蛋等 18 種音效。英聽播放自動將配樂降至 12%，音量與靜音記憶於本機。保留全部 1,401 題庫與所有既有系統。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，層次與空間感大幅優於單音循環，但<strong>不等同真人錄製交響樂團音源取樣庫</strong>。</p></details><details id="quota17" class="update11"><summary>v15.2　逐題校訂與月考範圍</summary><p>複核新增 304 題。278 題留原冊，7 題改冊，19 題僅供跨冊複習。全庫 1,401 題，月考可抽 1287 題。</p><table style="width:100%;font-size:12px;text-align:center;border-collapse:collapse"><thead><tr><th>科目</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>月考</th><th>跨冊</th></tr></thead><tbody><tr><th>國文</th><td style="padding:3px 0;">32</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">32</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">27</td><td style="padding:3px 0;">170</td><td style="padding:3px 0;">57</td></tr><tr><th>英文</th><td style="padding:3px 0;">36</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">38</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">53</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">19</td><td style="padding:3px 0;">218</td><td style="padding:3px 0;">32</td></tr><tr><th>數學</th><td style="padding:3px 0;">96</td><td style="padding:3px 0;">106</td><td style="padding:3px 0;">97</td><td style="padding:3px 0;">99</td><td style="padding:3px 0;">107</td><td style="padding:3px 0;">95</td><td style="padding:3px 0;">600</td><td style="padding:3px 0;">6</td></tr><tr><th>社會</th><td style="padding:3px 0;">24</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">29</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">14</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">146</td><td style="padding:3px 0;">15</td></tr><tr><th>自然</th><td style="padding:3px 0;">25</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">153</td><td style="padding:3px 0;">4</td></tr></tbody></table><p>英文九下差 1 題。社會合計差 4 題，九下差 6 題。補充內容不列入配額。上冊比對 115 學年、下冊比對 114 學年公開對照表，實際範圍依老師公告。</p><details><summary>本次保留跨冊的 19 題</summary><p>p16-en-6-0-0｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-1｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-2｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-3｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-so-6-15-0｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-1｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-2｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-3｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-18-1｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-2｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-3｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-19-0｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-1｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-2｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-3｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-sc-2-5-0｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-1｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-2｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-3｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p></details></details><details class="update11" id="quota16"><summary>v15.1　舊版統計（歷史紀錄）</summary><p>月考池 980 → 1306 題。117 題中 22 題對應到單冊，剩下 95 題僅供跨冊複習。新增國文 144、社會 80、自然 76、英文 4 題，數學未新增。全庫 1401 題。</p><div style="overflow:auto"><table style="width:100%;min-width:290px;text-align:center;font-size:clamp(10px,2.7vw,12px);border-collapse:collapse;white-space:nowrap"><thead><tr><th>科目</th><th>階段</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>合計</th><th>未定</th></tr></thead><tbody><tr style="background:#f4f6fc;color:#152949"><td>國文</td><td>補前</td><td>4</td><td>1</td><td>2</td><td>6</td><td>2</td><td>3</td><td>18</td><td>65</td></tr><tr style="background:#d6f4e8;color:#152949"><td>國文</td><td>補後</td><td>32</td><td>25</td><td>28</td><td>32</td><td>26</td><td>27</td><td>170</td><td>57</td></tr><tr style="background:#f4f6fc;color:#152949"><td>英文</td><td>補前</td><td>36</td><td>36</td><td>33</td><td>29</td><td>52</td><td>19</td><td>205</td><td>41</td></tr><tr style="background:#d6f4e8;color:#152949"><td>英文</td><td>補後</td><td>36</td><td>36</td><td>38</td><td>36</td><td>53</td><td>23</td><td>222</td><td>28</td></tr><tr style="background:#f4f6fc;color:#152949"><td>數學</td><td>補前</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#d6f4e8;color:#152949"><td>數學</td><td>補後</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#f4f6fc;color:#152949"><td>社會</td><td>補前</td><td>16</td><td>9</td><td>14</td><td>5</td><td>28</td><td>4</td><td>76</td><td>5</td></tr><tr style="background:#d6f4e8;color:#152949"><td>社會</td><td>補後</td><td>28</td><td>25</td><td>26</td><td>25</td><td>28</td><td>25</td><td>157</td><td>4</td></tr><tr style="background:#f4f6fc;color:#152949"><td>自然</td><td>補前</td><td>13</td><td>7</td><td>18</td><td>11</td><td>19</td><td>13</td><td>81</td><td>0</td></tr><tr style="background:#d6f4e8;color:#152949"><td>自然</td><td>補後</td><td>25</td><td>27</td><td>26</td><td>27</td><td>27</td><td>25</td><td>157</td><td>0</td></tr></tbody></table></div><p>合計只計可抽取的月考題。每科至少 150 題、各冊至少 20 題。新題均為自編，解析附取材依據。國文及社會上冊依 115 學年、下冊參照 114 學年公開對照表，實際段考以校方公告為準。</p><details><summary>跨冊保留清單（95 題）</summary><p><b>英文 e-05</b>　公告時間判讀<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-06</b>　公告細節查證<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-07</b>　條件句與替代方案<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-08</b>　辨別事實與意見<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-09</b>　聽力位置與時態轉折<br>自編聽力兼考過去與現在方位，無對應課文</p><p><b>英文 e-10</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-19</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-31</b>　聽力計畫變更<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 port-12</b>　聽力・到達時間<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-16</b>　辨別事實與意見<br>判別事實與意見屬跨冊閱讀策略</p><p><b>英文 e-21</b>　海報與時刻表綜合判讀<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-22</b>　推論條件與限制<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-23</b>　主旨與對象判斷<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-24</b>　長篇書信事件排序<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-25</b>　時間推論<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-26</b>　代名詞指涉與態度<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-27</b>　聽力數字與價格<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 em-04</b>　英聽價格計算<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 e-30</b>　聽力偏好與轉折<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 e-32</b>　聽力建議與回應<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-16</b>　英聽條件推論<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-11</b>　公告資訊判讀<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 em-12</b>　閱讀推論<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 port-8</b>　閱讀因果<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-9</b>　條件與期限<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-10</b>　觀點比較<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-11</b>　聽力・會合地點<br>集合地點僅考大門位置，未涉及路線指引</p><p><b>英文 port-13</b>　聽力・購物目的<br>購物目的聽力，無特定課節錨點</p><p><b>數學 plus-215</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-323</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-431</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-539</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-647</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 port-31</b>　無條件進位與最低運費<br>整數除法、進位與運費的跨年級應用</p><p><b>國文 c-01</b>　轉折與文意主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-14</b>　轉折句判讀<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 cm-09</b>　句子主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 port-7</b>　文意轉折<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 wx-11</b>　同一事件的兩面性<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-02</b>　論證與對比手法<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-10</b>　比較兩段觀點差異<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-03</b>　譬喻的喻體與本體<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 cm-02</b>　修辭判讀<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 c-05</b>　成語語境誤用辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 cm-01</b>　成語用字辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 wx-13</b>　成語「言簡意賅」<br>成語字形或用法不限定特定一冊</p><p><b>國文 c-06</b>　短文推論與證據<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-07</b>　人物態度轉變<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-08</b>　寓意延伸<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-15</b>　文言實詞與文意理解<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-16</b>　文言對話與人物觀點<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-17</b>　文言時間詞與語境<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-18</b>　議論文論點判讀<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-19</b>　詞句深層含義<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-20</b>　寫作策略與結構<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-21</b>　感官摹寫與景物<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-22</b>　人物情懷推論<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-23</b>　修辭辨識：聽覺與嗅覺<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-24</b>　文言寓意比較<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-25</b>　多音字「鮮」與文意<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-26</b>　錯別字辨析<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-27</b>　語病與冗詞<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-29</b>　文言一詞多義「故」<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 cm-03</b>　一詞多義與語境<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 c-32</b>　多音字辨析<br>多音字組合來自多個語境，無指定篇目</p><p><b>國文 c-33</b>　論說文舉例效力<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 cm-14</b>　邏輯謬誤<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 wx-9</b>　引述異見與反駁<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 c-34</b>　新詩意象解讀<br>自編新詩，無法指定某冊詩選</p><p><b>國文 c-35</b>　古詩季節判讀<br>蘇軾贈劉景文，未找到南一六冊對應篇章</p><p><b>國文 c-38</b>　小說視角辨析<br>自編小說視角題，不能因文類就歸九下</p><p><b>國文 c-40</b>　邏輯推論：必要與充分<br>公告條件及例外的跨冊推論</p><p><b>國文 wx-7</b>　告示中的例外條件<br>公告條件及例外的跨冊推論</p><p><b>國文 c-42</b>　句子重組與脈絡<br>句序銜接屬跨冊寫作能力</p><p><b>國文 cm-05</b>　古今詞義「顏色」<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-06</b>　主旨寓意<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-11</b>　議論證據<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-12</b>　論點與情境應用<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-15</b>　跨文本比較<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-16</b>　寫作策略<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-18</b>　語氣判讀<br>反詰語氣在多冊出現</p><p><b>國文 wx-6</b>　先憂後樂的胸襟<br>岳陽樓記未見於本次對照的南一目次</p><p><b>國文 wx-8</b>　結構助詞「之」<br>醉翁亭記與赤壁賦跨篇語法辨析</p><p><b>國文 wx-10</b>　物件與人物情感<br>自編門牌故事，無課文錨點</p><p><b>國文 wx-12</b>　對偶與句式結構<br>句式對偶不等於九上對聯規則</p><p><b>國文 port-1</b>　敘事線索<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-2</b>　態度轉折<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-3</b>　跨段推論<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-4</b>　文言實詞「直」<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-5</b>　因果推論<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-6</b>　人物評價<br>渡橋自編文言題組，未對應指定篇章</p><p><b>社會 s-34</b>　外部效果（外部成本）<br>外部成本與九上資源分配相關，未核到該版明列此概念</p><p><b>社會 port-14</b>　長條圖的最大值<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-15</b>　往返人次的差額<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-16</b>　圖表推論的限制<br>交通人次圖表只考數據推讀，無特定社會科章節</p></details></details><details class="update11"><summary>v15　六王狂暴進化</summary><p>每位守關王都有全新的第三型態和專屬招式。首度降至 25% 時，答對會格擋狂暴必殺技，接下來答錯才會受傷。圖鑑可自由重播，保留原題庫及進度。</p><button type="button" class="rpg-btn navy" id="review15">觀看六王狂暴圖鑑</button></details><details class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
+      </div><div class="volume11"><div class="vol-row153"><label>🎼 配樂音量<input type="range" min="0" max="100" id="musicVol"><span class="vol-pct153" id="musicVolPct">52%</span></label><label>⚔️ 音效音量<input type="range" min="0" max="100" id="fxVol"><span class="vol-pct153" id="fxVolPct">65%</span></label><button id="mute11" type="button">全部靜音</button></div><div class="bgm-status153" id="bgmStatus153">目前曲目：大廳・星燈歸鄉（RO風）（點擊畫面後啟動）</div></div><details id="update161" open class="update11"><summary>v16.1　三角色改 UR 扭蛋（各 0.5%・50 抽保底）・鎮妖塔四項修復・怪物攻擊與灰飛煙滅特效</summary><p><strong>1. 三角色改 UR 扭蛋（已解鎖保留不回收）：</strong><strong>白玫瑰</strong>、<strong>黑玫瑰</strong>、<strong>黑武士</strong>移入「限定池・鎮妖塔（30 款）」，以<strong>特殊扭蛋券</strong>抽取，單角機率約 <strong>0.5%</strong>（合計 1.5%），獨立 <strong>50 抽保底必出任一 UR</strong>（並保留 20 抽傳說保底）；舊存檔已解鎖之角色完整保留絕不回收。</p><p><strong>2. 鎮妖塔四項修復：</strong>修復 F10 守塔寶箱按「收下寶箱」因未清除 <code>chestPending</code> 導致的卡死迴圈；連對跳層改為<strong>不跳過 5× 菁英層與 10× Boss 層</strong>；塔內英語聽力題補齊<strong>播放／慢速／顯示題稿</strong>按鈕（語音失敗自動展開題稿）；清層／答錯／開寶箱／開始與放棄皆<strong>即時同步標頭數值</strong>。</p><p><strong>3. 怪物專屬攻擊特效與擊破消散不留屍體：</strong>17 隻山海經小怪、菁英與 Boss 各具專屬攻擊特效與震屏；擊破後小怪與菁英播放<strong>灰飛煙滅</strong>（發光灰燼）或<strong>打飛走</strong>（星軌飛出），Boss 播放慢動作衝擊波加強版灰飛煙滅，演出結束徹底隱藏絕不留屍體。</p><p><strong>4. 保留不變：</strong>無限鎮妖塔、扭蛋四池、<code>1,401</code> 題題庫、連擊姿勢、氣條完美大招、RO 音樂、月考不混冊、錯題本與 <code>v15.9</code> 三大修復全數保留；領地維持移除。</p></details><details id="update16" class="update11"><summary>v16　無限鎮妖塔・山海經圖鑑・特殊扭蛋券・限定池擴充・白玫瑰／黑玫瑰／黑武士</summary><p><strong>1. 無限鎮妖塔：</strong>層數無上限，每層 5 題五科輪替，越爬越難、計時越短（沿用 <code>v15.9</code> 時間戳截止制，切出網頁照倒數）；答錯掉 3 層、連對 5 題跳層（絕不跳過 10× Boss 層）、氣條滿格下題答對自動釋放大招清層！每週榜記錄本週最高層，<strong>歷史最高永久保留</strong>。</p><p><strong>2. 山海經妖怪圖鑑（17 隻）：</strong>小怪 5（畢方、九尾狐幼體、饕餮幼獸、燭龍影、相柳分身，全數專屬像素圖）、菁英 5（窮奇、混沌、檮杌、九嬰專屬圖；巴蛇待補圖以封印靈影標註）、每 10 層守塔 Boss 7（混沌獸專屬圖置於 F10 首戰；饕餮、窮奇王、燭龍、應龍、刑天、蚩尤待補圖以封印靈影標註，循環加強，絕不貼圖充數）。打贏立即解鎖圖鑑。</p><p><strong>3. 特殊扭蛋券與限定池（27 款）：</strong>每 10 層寶箱必掉特殊券（<strong>弱科層雙倍</strong>）；特殊券<strong>只能抽第 4 池「限定池（鎮妖塔）」</strong>，<strong>保底 20 抽必得傳說</strong>！限定池涵蓋 10 款真實妖怪頭像、4 款山海經大招特效、5 款登塔稱號、5 款真實妖怪隨行夥伴與 3 款新角色覺醒造型；普通券／星幣維持抽原本三池與 50 抽保底。</p><p><strong>4. 三位新角色（可選主角，不做額外自創角色）：</strong><strong>白玫瑰</strong>（治療連擊）、<strong>黑玫瑰</strong>（荊棘大招與反傷）、<strong>黑武士</strong>（居合斬暴擊）；專屬 4 姿勢像素圖與招式，限定池可抽覺醒造型光環。</p><p><strong>5. 保留與穩定修復：</strong>完整承襲 <code>v15.9</code> 三大修復（時間戳倒數、暫存回城／繼續戰鬥／放棄本場、移除殘留 <code>#modal-territories</code> 監聽防地圖空白），並保留三段戰鬥、連擊姿勢、氣條大招、擊破消散、扭蛋三池保底、月考不混冊、錯題本、<code>1,401</code> 題與 RO 配樂；佔領地維持移除。</p></details><details id="update159" class="update11"><summary>v15.9　三大問題修復：時間戳倒數防切頁暫停・暫存／繼續／放棄戰鬥・重載地圖穩健顯示</summary><p><strong>1. 切出網頁不暫停倒數：</strong>戰鬥計時改為<strong>時間戳截止制（<code>qDeadlineMs</code>）</strong>，不再於 <code>document.hidden</code> 時停表；切回分頁／視窗立即重算真實剩餘秒數，逾時判定為逾時、<strong>扣 10 HP 並進入觀念確認</strong>（同題鎖定只扣一次）。</p><p><strong>2. 暫存回城／繼續戰鬥與放棄本場：</strong>解除動畫旗標卡死（<code>isPlaying</code>／<code>BossPhase.busy</code>）造成的按鈕無反應，並於暫存列與戰鬥畫面皆提供<strong>「放棄這場戰鬥」</strong>（兩段式點擊確認、不卡訂正迴圈），可清除卡死暫存且保留等級、星幣、收集與錯題本。</p><p><strong>3. 重載地圖不空白（舊存檔完整相容）：</strong>啟動改判斷 <code>document.readyState</code> 確保必執行 <code>init()</code>，過濾舊存檔歷史列異常值、以 <code>safeTown13</code> 防護未知關卡 ID，並保護 <code>renderHub()</code> 絕不因單一異常紀錄阻斷地圖渲染；不刪除任何存檔。</p><div style="font-size:12px;font-weight:700;margin-top:6px;">試聽各場景配樂（點擊啟動音訊）：</div><div class="audition153" id="bgmAudition153"><button type="button" data-audition="map">大廳歸鄉 (98s)</button><button type="button" data-audition="shop">商店吉他口琴</button><button type="button" data-audition="mob">小怪跳弓木管</button><button type="button" data-audition="elite">菁英顫音銅管</button><button type="button" data-audition="boss">BOSS交響搖滾</button><button type="button" data-audition="boss_rage">半血升調狂暴</button><button type="button" data-audition="win">勝利凱旋弦樂</button><button type="button" data-audition="fail">失敗鋼琴低迴</button><button type="button" data-audition="mock">模擬考柔琴</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">試聽音效：</div><div class="sfx-row153" id="sfxAudition153"><button type="button" data-sfx="swing">揮擊</button><button type="button" data-sfx="hit">命中</button><button type="button" data-sfx="crit">暴擊</button><button type="button" data-sfx="break">破防</button><button type="button" data-sfx="ko">擊破</button><button type="button" data-sfx="level">升級</button><button type="button" data-sfx="capture">佔領</button><button type="button" data-sfx="gacha">扭蛋</button><button type="button" data-sfx="gacha_ssr">SSR大獎</button></div><div style="font-size:12px;font-weight:700;margin-top:6px;">預覽擊破演出：</div><div class="sfx-row153" id="koDemo154"><button type="button" data-ko-demo="ash">灰飛煙滅</button><button type="button" data-ko-demo="launch">打飛走</button><button type="button" data-ko-demo="boss">BOSS加強版</button></div><div class="ko-demo-box154" id="koDemoBox154"><div class="ko-demo-dummy154" id="koDemoDummy154">敵</div></div></details><details id="update158" class="update11"><summary>v15.8　扭蛋擴充（頭像＋技能特效）・50 抽保底碎片・移除佔領地</summary><p><strong>1. 移除佔領地（保留所有星幣／等級／存檔）：</strong>移除領地駐守入口、插旗、奪地戰、駐守領獎、佔領榜與首頁／結算佔地文字，地圖據點改為純淨城堡關卡；既有星幣、等級、角色與已領獎勵全部保留不追回。</p><p><strong>2. 頭像池（22 款）與技能特效池（12 款）：</strong>新增五科守護者、六 Boss Q 版、連擊姿勢與限定金框頭像（稀有度：<strong>普通／稀有／史詩／傳說</strong>），裝備後大廳、戰鬥與排行榜同步顯示！技能特效池含大招皮膚（<strong>火焰拳／雷電槍／星燈爆裂／冰霜斬</strong>）、連擊刀光顏色與擊破消散特效，裝備後下一題戰鬥立刻生效。</p><p><strong>3. 保底、碎片與收集冊：</strong><strong>50 抽必出史詩以上</strong>（抽出即重置保底）；重複轉扭蛋碎片（普通 +2／稀有 +5／史詩 +12／傳說 +30），可於碎片商店兌換限定金框頭像與特效；收集冊支援「全部／缺件／已擁有」篩選。</p><p><strong>4. 學習綁定與防沉迷：</strong>每日首抽免費、連續登入送抽獎券、五科全打送<strong>十連券</strong>、今日弱科答對機率掉券（日上限 3）、完美大招結算必掉<strong>限定券</strong>；抽卡附金光與<strong>傳說全屏特效</strong>。每日抽卡上限 <strong>30 抽</strong>（20 抽溫馨提醒），純學習獎勵、不賣真錢。</p></details><details id="update157" class="update11"><summary>v15.7　連擊姿勢進化・格鬥天王氣條・完美大招（一般連擊 ≤ 0.8s／大招 ≤ 1.5s）</summary><p><strong>1. 連擊姿勢逐段變化（不重複上一擊）：</strong>連 1 普通揮擊 → 連 2 二段連打（左揮接右揮）→ 連 3 三段連打加突進 → 連 4 以上騰空連打（螺旋／雙閃／流星三式輪替，絕不重複上一擊姿勢），一般連擊全程 <strong>≤ 0.8 秒</strong>。</p><p><strong>2. 連擊特效與常駐連擊數：</strong>畫面中央大字顯示「<strong>2連擊！</strong>」「<strong>3連擊！</strong>」逐級放大，搭配刀光殘影、命中火花與<strong>打擊音階梯上升</strong>；英雄血條旁常駐連擊徽章，<strong>答錯碎裂歸零</strong>。</p><p><strong>3. 格鬥天王式氣條與完美大招：</strong>答對累積氣條（連擊加倍：連 1 +22、連 2 +28、連 3 +34、連 4+ +40）、答錯扣氣 <strong>-25%</strong>；氣滿閃爍提示「<strong>大招就緒</strong>」。氣滿後下一題答對（場上有存活敵人）自動釋放大招（全屏切入特效、專屬 <code>tier4</code> 大招姿勢、傷害爆字、敵人加強版消散不留屍體，全程 <strong>≤ 1.5 秒可跳過</strong>）；若整場<strong>零失誤</strong>則升級為「<strong>完美大招</strong>」（加慢動作＋強震屏，結算標記完美達成）。</p><p style="font-size:12px;color:#475569;margin:4px 0;">完整保留：1,401 題庫、三段戰鬥、擊破完全消散（無屍體）、連對提早擊破、RO 風配樂、佔領排行榜與月考不混冊。</p></details><details id="update156" class="update11"><summary>v15.6　擊破完全消失不留屍體・連對提早擊破說明校正・王國城堡地名翻新</summary><p><strong>1. 擊破後完全消失（絕不留屍體／灰階圖）：</strong>小怪／菁英／BOSS 血量歸零後立刻播放擊破演出（<strong>灰飛煙滅</strong>或<strong>打飛走</strong>，BOSS 加強版含<strong>慢動作聚光＋三重衝擊波＋金色灰燼消散</strong>，全程 ≤ 1.2 秒可跳過）。演出結束即以 <code>.is-vanished</code> 徹底隱藏敵人本體、陰影與懸賞牌，不留倒地屍體、也不會因重繪或換題跳回屍體圖；下一段敵人登場時正常現身。</p><p><strong>2. 連對提早擊破規則校正（與實際程式一致）：</strong>小怪段連對 <strong>3 題</strong>、菁英段連對 <strong>3 題</strong>觸發「連對提早擊破」加獎（小怪 +20 經驗／+1 星幣、菁英 +30 經驗／+2 星幣；答錯歸零；<strong>BOSS 段不提早</strong>）。一般三題波次累計命中 2 題即血量歸零並立刻消散不留屍體，第 3 題連對發放提早擊破獎勵並銜接下一段；剩餘題目仍照常計分。</p><p><strong>3. 九大據點全面翻新為王國城堡風格：</strong>「彰化星燈遠征隊」更名「<strong>星燈城堡遠征隊</strong>」，九大據點與相關稱號改採奇幻城堡命名（潮汐海堡、燈塔守望堡、鐵輪鐘樓堡、砂影古城堡、黃金蒸汽堡、薔薇鬥技堡、翡翠高地堡、聖火神殿堡、星冕王座城；「彰化王」改為「<strong>王城霸主</strong>」）。<strong>保留全部既有存檔 ID、1,401 題庫（含地理題原題）、RO 風音樂、三段戰鬥、佔領、排行榜與月考不混冊設定。</strong></p></details><details id="update155" class="update11"><summary>v15.5　RO風溫暖懷舊配樂・交響搖滾 BOSS（學風格不抄曲）</summary><p><strong>1. 大廳「星燈歸鄉」（F 大調・98.2 秒循環）：</strong>以 100% 原創、可哼唱的 <code>HOME_A</code> 主題動機貫穿大廳、勝利凱旋弦樂與失敗黃昏鋼琴。採 A-B-A'-Bridge-Coda 結構，結合<strong>力度感＋延音踏板鋼琴（含非諧波泛音與擊鎚雜訊）、5.2Hz 延遲揉弦弦樂群、木管對答、豎琴琶音與輕柔撥弦</strong>。</p><p><strong>2. 全場景個性編曲：</strong>商店市集（<strong>原音吉他＋口琴感簧片主奏</strong>）、小怪戰（<strong>輕快弦樂跳弓 spiccato＋木管＋輕鼓不吵</strong>）、菁英戰（<strong>緊張弦樂顫音 tremolo＋銅管短句</strong>）、BOSS 戰（<strong>交響＋過載電吉他搖滾</strong>，半血升調 +3 半音、162 BPM 雙踏全齊奏）、勝利（<strong>溫暖凱旋弦樂變奏</strong>）、失敗（<strong>低迴鋼琴</strong>）、模擬考（<strong>專注柔琴</strong>）。零 8-bit 方波。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，盡力透過揉弦、擊鎚與泛音貼近真實樂器質感，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update154" class="update11"><summary>v15.4　熱血動漫搖滾配樂・專屬主題動機・擊破演出・連對提早擊破</summary><p><strong>1. 專屬「彰化星燈」熱血動漫搖滾配樂（StarScore v15.4）：</strong>全面告別復古遊戲感！以原創 8 音主題動機（<code>[0,4,3,2,4,7,6,4]</code>）貫穿大廳、小怪、菁英、BOSS、覺醒、勝利與失敗。編制改採<strong>真空管過載電吉他 riff／主奏、合成器貝斯與現代鼓組（大鼓／小鼓／hi-hat／筒鼓／銅鈸）</strong>，弦樂與銅管退居磅礡鋪底不主導；半血覺醒升調 +3 半音、加速至 <strong>168 BPM 並啟動雙踏大鼓</strong>＋合唱吶喊墊！7 首循環曲皆 ≥ 60 秒且具 A-B-A 段落變化，零復古 8-bit 方波。</p><p><strong>2. 敵人擊破演出（≤ 1.2 秒・可點畫面跳過）：</strong>小怪／菁英輪替<strong>「灰飛煙滅」（粒子灰燼消散）</strong>或<strong>「打飛走」（旋轉噴射＋彗星拖尾）</strong>；BOSS 擊破為加強版（<strong>慢動作聚光＋雙重衝擊波＋大量金色灰飛煙滅</strong>）。</p><p><strong>3. 連對提早擊破：</strong>小怪段連對 3 題提早擊破進菁英、菁英段連對 3 題提早擊破進 BOSS（剩餘題目照常計分，結算加發提早擊破獎勵；答錯歸零；BOSS 段不提早）。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，使用過載塑形與現代鼓組合成，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update153" class="update11"><summary>v15.3　原創交響配樂・動態混音・打擊音效重製</summary><p><strong>1. 全原創 Web Audio 交響合成引擎：</strong>導入立體聲合成音樂廳殘響（ConvolverNode IR ~2.2s）、動態壓縮限制器與左右聲像擺位，含弦樂分部（小提琴 I/II、中提琴、大提琴、低音提琴）、銅管（法國號／小號／低音銅管）、木管（長笛／雙簧管）、合唱墊（Aah/Ooh 雙共振峰）、豎琴、鋼琴與定音鼓／大鼓／小鼓／鈸。完全原創旋律，未使用任何有版權音樂。</p><p><strong>2. 九大獨立場景曲目（循環曲皆 ≥ 60 秒・A-B-A' 段落變化）：</strong>大廳（70.0s）、小怪撥弦（61.9s）、菁英銅管低音（65.5s）、首領全交響（70.6s）、半血覺醒升調 +3 半音加速至 152 BPM 齊奏（63.2s）、商店豎琴（65.5s）、模擬考專注鋼琴（63.2s），以及勝利銅管凱旋／失敗低弦下行單次樂章。</p><p><strong>3. 動態混音與音效重製：</strong>Combo 連對逐層疊加（+1 層）、答錯逐層抽掉（-1 層）；BOSS 殘血（≤25%／第三型態）與玩家危急（≤32%）觸發心跳鼓；重製揮擊、命中、暴擊、破防、擊破、升級、佔領與扭蛋等 18 種音效。英聽播放自動將配樂降至 12%，音量與靜音記憶於本機。保留全部 1,401 題庫與所有既有系統。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，層次與空間感大幅優於單音循環，但<strong>不等同真人錄製交響樂團音源取樣庫</strong>。</p></details><details id="quota17" class="update11"><summary>v15.2　逐題校訂與月考範圍</summary><p>複核新增 304 題。278 題留原冊，7 題改冊，19 題僅供跨冊複習。全庫 1,401 題，月考可抽 1287 題。</p><table style="width:100%;font-size:12px;text-align:center;border-collapse:collapse"><thead><tr><th>科目</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>月考</th><th>跨冊</th></tr></thead><tbody><tr><th>國文</th><td style="padding:3px 0;">32</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">32</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">27</td><td style="padding:3px 0;">170</td><td style="padding:3px 0;">57</td></tr><tr><th>英文</th><td style="padding:3px 0;">36</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">38</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">53</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">19</td><td style="padding:3px 0;">218</td><td style="padding:3px 0;">32</td></tr><tr><th>數學</th><td style="padding:3px 0;">96</td><td style="padding:3px 0;">106</td><td style="padding:3px 0;">97</td><td style="padding:3px 0;">99</td><td style="padding:3px 0;">107</td><td style="padding:3px 0;">95</td><td style="padding:3px 0;">600</td><td style="padding:3px 0;">6</td></tr><tr><th>社會</th><td style="padding:3px 0;">24</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">29</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">14</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">146</td><td style="padding:3px 0;">15</td></tr><tr><th>自然</th><td style="padding:3px 0;">25</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">153</td><td style="padding:3px 0;">4</td></tr></tbody></table><p>英文九下差 1 題。社會合計差 4 題，九下差 6 題。補充內容不列入配額。上冊比對 115 學年、下冊比對 114 學年公開對照表，實際範圍依老師公告。</p><details><summary>本次保留跨冊的 19 題</summary><p>p16-en-6-0-0｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-1｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-2｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-3｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-so-6-15-0｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-1｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-2｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-3｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-18-1｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-2｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-3｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-19-0｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-1｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-2｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-3｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-sc-2-5-0｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-1｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-2｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-3｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p></details></details><details class="update11" id="quota16"><summary>v15.1　舊版統計（歷史紀錄）</summary><p>月考池 980 → 1306 題。117 題中 22 題對應到單冊，剩下 95 題僅供跨冊複習。新增國文 144、社會 80、自然 76、英文 4 題，數學未新增。全庫 1401 題。</p><div style="overflow:auto"><table style="width:100%;min-width:290px;text-align:center;font-size:clamp(10px,2.7vw,12px);border-collapse:collapse;white-space:nowrap"><thead><tr><th>科目</th><th>階段</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>合計</th><th>未定</th></tr></thead><tbody><tr style="background:#f4f6fc;color:#152949"><td>國文</td><td>補前</td><td>4</td><td>1</td><td>2</td><td>6</td><td>2</td><td>3</td><td>18</td><td>65</td></tr><tr style="background:#d6f4e8;color:#152949"><td>國文</td><td>補後</td><td>32</td><td>25</td><td>28</td><td>32</td><td>26</td><td>27</td><td>170</td><td>57</td></tr><tr style="background:#f4f6fc;color:#152949"><td>英文</td><td>補前</td><td>36</td><td>36</td><td>33</td><td>29</td><td>52</td><td>19</td><td>205</td><td>41</td></tr><tr style="background:#d6f4e8;color:#152949"><td>英文</td><td>補後</td><td>36</td><td>36</td><td>38</td><td>36</td><td>53</td><td>23</td><td>222</td><td>28</td></tr><tr style="background:#f4f6fc;color:#152949"><td>數學</td><td>補前</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#d6f4e8;color:#152949"><td>數學</td><td>補後</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#f4f6fc;color:#152949"><td>社會</td><td>補前</td><td>16</td><td>9</td><td>14</td><td>5</td><td>28</td><td>4</td><td>76</td><td>5</td></tr><tr style="background:#d6f4e8;color:#152949"><td>社會</td><td>補後</td><td>28</td><td>25</td><td>26</td><td>25</td><td>28</td><td>25</td><td>157</td><td>4</td></tr><tr style="background:#f4f6fc;color:#152949"><td>自然</td><td>補前</td><td>13</td><td>7</td><td>18</td><td>11</td><td>19</td><td>13</td><td>81</td><td>0</td></tr><tr style="background:#d6f4e8;color:#152949"><td>自然</td><td>補後</td><td>25</td><td>27</td><td>26</td><td>27</td><td>27</td><td>25</td><td>157</td><td>0</td></tr></tbody></table></div><p>合計只計可抽取的月考題。每科至少 150 題、各冊至少 20 題。新題均為自編，解析附取材依據。國文及社會上冊依 115 學年、下冊參照 114 學年公開對照表，實際段考以校方公告為準。</p><details><summary>跨冊保留清單（95 題）</summary><p><b>英文 e-05</b>　公告時間判讀<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-06</b>　公告細節查證<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-07</b>　條件句與替代方案<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-08</b>　辨別事實與意見<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-09</b>　聽力位置與時態轉折<br>自編聽力兼考過去與現在方位，無對應課文</p><p><b>英文 e-10</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-19</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-31</b>　聽力計畫變更<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 port-12</b>　聽力・到達時間<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-16</b>　辨別事實與意見<br>判別事實與意見屬跨冊閱讀策略</p><p><b>英文 e-21</b>　海報與時刻表綜合判讀<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-22</b>　推論條件與限制<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-23</b>　主旨與對象判斷<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-24</b>　長篇書信事件排序<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-25</b>　時間推論<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-26</b>　代名詞指涉與態度<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-27</b>　聽力數字與價格<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 em-04</b>　英聽價格計算<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 e-30</b>　聽力偏好與轉折<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 e-32</b>　聽力建議與回應<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-16</b>　英聽條件推論<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-11</b>　公告資訊判讀<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 em-12</b>　閱讀推論<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 port-8</b>　閱讀因果<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-9</b>　條件與期限<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-10</b>　觀點比較<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-11</b>　聽力・會合地點<br>集合地點僅考大門位置，未涉及路線指引</p><p><b>英文 port-13</b>　聽力・購物目的<br>購物目的聽力，無特定課節錨點</p><p><b>數學 plus-215</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-323</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-431</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-539</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-647</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 port-31</b>　無條件進位與最低運費<br>整數除法、進位與運費的跨年級應用</p><p><b>國文 c-01</b>　轉折與文意主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-14</b>　轉折句判讀<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 cm-09</b>　句子主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 port-7</b>　文意轉折<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 wx-11</b>　同一事件的兩面性<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-02</b>　論證與對比手法<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-10</b>　比較兩段觀點差異<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-03</b>　譬喻的喻體與本體<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 cm-02</b>　修辭判讀<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 c-05</b>　成語語境誤用辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 cm-01</b>　成語用字辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 wx-13</b>　成語「言簡意賅」<br>成語字形或用法不限定特定一冊</p><p><b>國文 c-06</b>　短文推論與證據<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-07</b>　人物態度轉變<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-08</b>　寓意延伸<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-15</b>　文言實詞與文意理解<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-16</b>　文言對話與人物觀點<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-17</b>　文言時間詞與語境<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-18</b>　議論文論點判讀<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-19</b>　詞句深層含義<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-20</b>　寫作策略與結構<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-21</b>　感官摹寫與景物<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-22</b>　人物情懷推論<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-23</b>　修辭辨識：聽覺與嗅覺<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-24</b>　文言寓意比較<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-25</b>　多音字「鮮」與文意<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-26</b>　錯別字辨析<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-27</b>　語病與冗詞<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-29</b>　文言一詞多義「故」<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 cm-03</b>　一詞多義與語境<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 c-32</b>　多音字辨析<br>多音字組合來自多個語境，無指定篇目</p><p><b>國文 c-33</b>　論說文舉例效力<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 cm-14</b>　邏輯謬誤<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 wx-9</b>　引述異見與反駁<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 c-34</b>　新詩意象解讀<br>自編新詩，無法指定某冊詩選</p><p><b>國文 c-35</b>　古詩季節判讀<br>蘇軾贈劉景文，未找到南一六冊對應篇章</p><p><b>國文 c-38</b>　小說視角辨析<br>自編小說視角題，不能因文類就歸九下</p><p><b>國文 c-40</b>　邏輯推論：必要與充分<br>公告條件及例外的跨冊推論</p><p><b>國文 wx-7</b>　告示中的例外條件<br>公告條件及例外的跨冊推論</p><p><b>國文 c-42</b>　句子重組與脈絡<br>句序銜接屬跨冊寫作能力</p><p><b>國文 cm-05</b>　古今詞義「顏色」<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-06</b>　主旨寓意<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-11</b>　議論證據<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-12</b>　論點與情境應用<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-15</b>　跨文本比較<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-16</b>　寫作策略<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-18</b>　語氣判讀<br>反詰語氣在多冊出現</p><p><b>國文 wx-6</b>　先憂後樂的胸襟<br>岳陽樓記未見於本次對照的南一目次</p><p><b>國文 wx-8</b>　結構助詞「之」<br>醉翁亭記與赤壁賦跨篇語法辨析</p><p><b>國文 wx-10</b>　物件與人物情感<br>自編門牌故事，無課文錨點</p><p><b>國文 wx-12</b>　對偶與句式結構<br>句式對偶不等於九上對聯規則</p><p><b>國文 port-1</b>　敘事線索<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-2</b>　態度轉折<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-3</b>　跨段推論<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-4</b>　文言實詞「直」<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-5</b>　因果推論<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-6</b>　人物評價<br>渡橋自編文言題組，未對應指定篇章</p><p><b>社會 s-34</b>　外部效果（外部成本）<br>外部成本與九上資源分配相關，未核到該版明列此概念</p><p><b>社會 port-14</b>　長條圖的最大值<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-15</b>　往返人次的差額<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-16</b>　圖表推論的限制<br>交通人次圖表只考數據推讀，無特定社會科章節</p></details></details><details class="update11"><summary>v15　六王狂暴進化</summary><p>每位守關王都有全新的第三型態和專屬招式。首度降至 25% 時，答對會格擋狂暴必殺技，接下來答錯才會受傷。圖鑑可自由重播，保留原題庫及進度。</p><button type="button" class="rpg-btn navy" id="review15">觀看六王狂暴圖鑑</button></details><details class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
       <label class="toggle-row">
         <span>🏴‍☠️ 海上餐廳使用上傳概念圖（魯夫與夥伴）</span>
         <input type="checkbox" id="opt-use-concept" checked />
@@ -8168,7 +8301,9 @@ window.BANK_MOCK_3YR = {
     },
     whiterose: {
       id: "whiterose",
-      starter: true,
+      starter: false,
+      gachaRate: "UR 0.5%",
+      gachaPool: "limited",
       name: "白玫瑰",
       title: "白薔薇聖騎士",
       styleTag: "治療連擊・聖光",
@@ -8192,7 +8327,9 @@ window.BANK_MOCK_3YR = {
     },
     blackrose: {
       id: "blackrose",
-      starter: true,
+      starter: false,
+      gachaRate: "UR 0.5%",
+      gachaPool: "limited",
       name: "黑玫瑰",
       title: "荊棘暗薔薇",
       styleTag: "荊棘大招・反傷",
@@ -8216,7 +8353,9 @@ window.BANK_MOCK_3YR = {
     },
     blacksamurai: {
       id: "blacksamurai",
-      starter: true,
+      starter: false,
+      gachaRate: "UR 0.5%",
+      gachaPool: "limited",
       name: "黑武士",
       title: "黑甲居合浪人",
       styleTag: "居合斬・高暴擊",
@@ -12253,7 +12392,7 @@ for(const q of [{"prompt":"選出語意與語法都正確的片語｜The bridge 
   const PROFILES_META_KEY = "changhua_starlantern_v12_profiles";
   const TERRITORY_STORE_KEY = "changhua_starlantern_v12_territories";
   const LEADERBOARD_STORE_KEY = "changhua_starlantern_v12_leaderboard";
-  const APP_VERSION = "v16";
+  const APP_VERSION = "v16.1";
   const FOURTEEN_DAYS_MS = 14 * 86400000;
   const ONE_DAY_MS = 24 * 3600000;
   const HERO_MAX_HP = 100;
@@ -12317,7 +12456,7 @@ for(const q of [{"prompt":"選出語意與語法都正確的片語｜The bridge 
       gachaHistory: [],
       xp: 0,
       selectedHero: "luffy",
-      unlockedHeroes: ["luffy", "gon", "whiterose", "blackrose", "blacksamurai"],
+      unlockedHeroes: ["luffy", "gon"],
       ownedGear: [],
       equipped: { weapon: null, armor: null, cosmetic: null, surround: null },
       settledBattles: {},
@@ -12352,6 +12491,7 @@ for(const q of [{"prompt":"選出語意與語法都正確的片語｜The bridge 
       gachaLimTickets: 0,
       gachaSpecTickets: 0,
       specPity: 0,
+      urPity: 0,
       ownedPets: [],
       equippedPet: "",
       ownedSkins: [],
@@ -12410,8 +12550,8 @@ for(const q of [{"prompt":"選出語意與語法都正確的片語｜The bridge 
         gachaOwned: Array.isArray(parsed.gachaOwned) ? parsed.gachaOwned : [],
         gachaHistory: Array.isArray(parsed.gachaHistory) ? parsed.gachaHistory : [],
         unlockedHeroes: Array.isArray(parsed.unlockedHeroes) && parsed.unlockedHeroes.length > 0
-          ? Array.from(new Set(["luffy", "gon", "whiterose", "blackrose", "blacksamurai", ...parsed.unlockedHeroes]))
-          : ["luffy", "gon", "whiterose", "blackrose", "blacksamurai"]
+          ? Array.from(new Set(["luffy", "gon", ...parsed.unlockedHeroes]))
+          : ["luffy", "gon"]
       });
       if (!parsed.walletResetDate) merged.walletResetDate = todayStr();
       if (typeof parsed.xp !== "number") {
@@ -16403,8 +16543,8 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
   /* ---- v15.8 EXPANDED STAR GACHA MACHINE ---- */
   const DAILY_PULL_CAP_158 = 30;
   const PITY_MAX_158 = 50;
-  const RARITY_LABEL_158 = { common: "普通", rare: "稀有", epic: "史詩", legend: "傳說", R: "普通", SR: "稀有", SSR: "傳說" };
-  const DUP_SHARDS_158 = { common: 2, rare: 5, epic: 12, legend: 30 };
+  const RARITY_LABEL_158 = { common: "普通", rare: "稀有", epic: "史詩", legend: "傳說", UR: "UR", R: "普通", SR: "稀有", SSR: "傳說" };
+  const DUP_SHARDS_158 = { common: 2, rare: 5, epic: 12, legend: 30, UR: 60 };
   const SHARD_COST_158 = { common: 8, rare: 15, epic: 28, legend: 48 };
   let activeGachaPool158 = "avatar";
   let codexFilter158 = "all";
@@ -16520,15 +16660,16 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
     return cand[Math.floor(Math.random() * cand.length)];
   }
   function showGachaFlash158(results) {
+    const hasUR = results.some((r) => r.rarity === "UR");
     const hasLeg = results.some((r) => r.rarity === "legend");
     const hasEpic = results.some((r) => r.rarity === "epic");
-    if (!hasLeg && !hasEpic) return;
+    if (!hasUR && !hasLeg && !hasEpic) return;
     document.getElementById("gacha-fx-overlay158")?.remove();
     const ov = document.createElement("div");
     ov.id = "gacha-fx-overlay158";
-    ov.className = `gacha-fx-overlay158${hasLeg ? " is-legend" : ""}`;
-    const starItem = results.find((r) => r.rarity === (hasLeg ? "legend" : "epic"));
-    ov.innerHTML = `<div class="gacha-fx-card158"><div style="font-size:2.8rem;">${starItem.icon}</div><h2>${hasLeg ? "★ LEGEND 傳說降臨！" : "✨ 史詩金光爆出！"}</h2><p style="margin:4px 0 8px;font-weight:800;color:#fef3c7;">${escapeHtml(starItem.name)}</p><small style="color:#cbd5e1;">點擊任意處關閉</small></div>`;
+    ov.className = `gacha-fx-overlay158${hasUR ? " is-ur" : hasLeg ? " is-legend" : ""}`;
+    const starItem = results.find((r) => r.rarity === (hasUR ? "UR" : hasLeg ? "legend" : "epic"));
+    ov.innerHTML = `<div class="gacha-fx-card158"><div style="font-size:2.8rem;">${starItem.icon}</div><h2>${hasUR ? "👑 UR 神話降臨！" : hasLeg ? "★ LEGEND 傳說降臨！" : "✨ 史詩金光爆出！"}</h2><p style="margin:4px 0 8px;font-weight:800;color:#fef3c7;">${escapeHtml(starItem.name)}</p><small style="color:#cbd5e1;">點擊任意處關閉</small></div>`;
     ov.onclick = () => ov.remove();
     document.body.appendChild(ov);
     setTimeout(() => ov.remove(), hasLeg ? 1900 : 1100);
@@ -16587,9 +16728,23 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
     const pTxt = document.getElementById("gacha-pity-text158");
     const pFill = document.getElementById("gacha-pity-fill158");
     const dCap = document.getElementById("gacha-daily-cap158");
-    if (pTxt) pTxt.textContent = isLimTab16 ? `🌟 限定池傳說保底：${pityVal} / ${pityMaxCur}（滿 20 抽必得傳說！限用特殊券）` : `保底進度：${pityVal} / ${pityMaxCur}（滿 50 抽必得史詩以上）`;
+    const urMax161 = window.DemonTower16?.UR_PITY_MAX || 50;
+    const urVal161 = Math.min(urMax161, state.urPity || 0);
+    if (pTxt) pTxt.textContent = isLimTab16 ? `🌟 傳說保底：${pityVal}/${pityMaxCur}｜👑 UR 保底：${urVal161}/${urMax161}（各約 0.5%）` : `保底進度：${pityVal} / ${pityMaxCur}（滿 50 抽必得史詩以上）`;
     if (pFill) pFill.style.width = `${Math.min(100, (pityVal / pityMaxCur) * 100)}%`;
+    let urWrap161 = document.getElementById("v161-ur-pity-wrap");
+    if (isLimTab16 && pTxt?.parentElement?.parentElement) {
+      if (!urWrap161) { urWrap161 = document.createElement("div"); urWrap161.id = "v161-ur-pity-wrap"; pTxt.parentElement.parentElement.appendChild(urWrap161); }
+      urWrap161.hidden = false;
+      urWrap161.innerHTML = `<div class="v16-ur-pity-row"><span>👑 UR 角色保底（白玫瑰／黑玫瑰／黑武士各 0.5%）</span><span>${urVal161} / ${urMax161}</span></div><div class="v16-ur-track"><div class="v16-ur-fill" style="width:${Math.min(100,(urVal161/urMax161)*100)}%"></div></div>`;
+    } else if (urWrap161) { urWrap161.hidden = true; }
     if (dCap) dCap.textContent = `今日抽卡：${pullsToday} / ${DAILY_PULL_CAP_158} 抽`;
+    const gRates161 = document.getElementById("gacha-rates158");
+    if (gRates161) {
+      gRates161.innerHTML = isLimTab16
+        ? `<span class="rarity-pill UR">UR 1.5%（各0.5%）</span><span class="rarity-pill legend">傳說 18%</span><span class="rarity-pill epic">史詩 40%</span><span class="rarity-pill rare">稀有 40.5%</span><span style="font-size:0.74rem;color:#fef08a;font-weight:700;">50 抽必出任一 UR・20 抽必傳說</span>`
+        : `<span class="rarity-pill legend">傳說 4%</span><span class="rarity-pill epic">史詩 14%</span><span class="rarity-pill rare">稀有 28%</span><span class="rarity-pill common">普通 54%</span><span style="font-size:0.74rem;color:#fde68a;font-weight:700;">重複轉碎片（+2/+5/+12/+30）</span>`;
+    }
     const rStrip = document.getElementById("gacha-reward-strip158");
     if (rStrip) {
       rStrip.innerHTML = `
@@ -16611,7 +16766,7 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
     if (p3) { p3.hidden = isLimTab16; p3.disabled = atCap || gachaBusy || (state.walletStars || 0) < 3; }
     if (p10) { p10.hidden = isLimTab16; p10.disabled = atCap || gachaBusy || (state.gachaTenTickets || 0) < 1; p10.onclick = () => pullGacha(10, "ten"); }
     if (pLim) { pLim.hidden = isLimTab16; pLim.disabled = atCap || gachaBusy || (state.gachaLimTickets || 0) < 1; pLim.onclick = () => pullGacha(1, "limited"); }
-    if (pSpec16) { pSpec16.hidden = !isLimTab16; pSpec16.textContent = `🎟 特殊券抽限定池（持有 ${state.gachaSpecTickets || 0}）`; pSpec16.disabled = atCap || gachaBusy || (state.gachaSpecTickets || 0) < 1; pSpec16.onclick = () => pullGacha(1, "spec"); }
+    if (pSpec16) { pSpec16.hidden = !isLimTab16; pSpec16.textContent = `🎟 特殊券抽限定池（持有 ${state.gachaSpecTickets || 0}｜50保UR）`; pSpec16.disabled = atCap || gachaBusy || (state.gachaSpecTickets || 0) < 1; pSpec16.onclick = () => pullGacha(1, "spec"); }
     if (goEarn) { goEarn.hidden = can1 && (state.walletStars || 0) >= 3; goEarn.onclick = () => { playSfx("click"); renderHub(); }; }
     const antiNote = document.getElementById("gacha-anti-note158");
     if (antiNote) {
@@ -16629,7 +16784,7 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
               <span class="rarity-pill ${res.rarity}">${RARITY_LABEL_158[res.rarity] || res.rarity}</span>
               <span style="font-size:0.7rem; font-weight:800; color:${res.isDup ? "#b45309" : "#15803d"};">${res.isDup ? "重複轉碎片" : "✨ NEW!"}</span>
             </div>
-            ${res.src ? `<img class="gacha-av-thumb158 ${res.frame === "legend" ? "frame-legend" : res.frame === "gold" ? "frame-gold" : ""}" src="${res.src}" alt="" />` : `<div style="font-size:2rem; line-height:1.1; margin:2px 0;">${res.icon}</div>`}
+            ${res.src ? `<img class="gacha-av-thumb158 ${res.frame === "ur" ? "frame-ur" : res.frame === "legend" ? "frame-legend" : res.frame === "gold" ? "frame-gold" : ""}" src="${res.src}" alt="" />` : `<div style="font-size:2rem; line-height:1.1; margin:2px 0;">${res.icon}</div>`}
             <strong style="color:var(--navy-950); font-size:0.9rem;">${escapeHtml(res.name)}</strong>
             <div style="font-size:0.72rem; color:#334155;">${escapeHtml(res.resultNote)}</div>
           </div>`).join("");
@@ -16650,6 +16805,7 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
       } else if (activeGachaPool158 === "limited") {
         const ownedLim = (pools.limited || []).filter(isItemOwned158);
         eqGrid.innerHTML = ownedLim.map((it) => {
+          if (it.type === "hero") return `<article class="shop-card equipped"><div class="shop-card-top">${it.src ? `<img class="gacha-av-thumb158 frame-ur" src="${it.src}" style="margin:0;width:44px;height:44px;" alt="" />` : `<span class="shop-icon">${it.icon}</span>`}<span class="rarity-pill UR">UR 角色</span></div><strong>${escapeHtml(it.name)}</strong><div style="font-size:.72rem;color:#475569;">已解鎖！可至「👥 角色」切換出戰</div></article>`;
           const eq = it.type === "avatar" ? state.equippedAvatar === it.id
             : it.type === "fx" ? state.equippedFx?.[it.fxSlot] === it.id
             : it.type === "pet" ? state.equippedPet === it.id
@@ -16703,8 +16859,8 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
       cGrid.innerHTML = shown.map((it) => {
         const owned = isItemOwned158(it);
         const cost = it.shardCost || SHARD_COST_158[it.rarity] || 28;
-        const canSwap = !owned && (state.gachaShards || 0) >= cost && it.type !== "charm";
-        return `<div class="codex-item ${owned ? "owned" : "locked"}"><div style="display:flex; align-items:center; justify-content:space-between; gap:4px;"><span class="rarity-pill ${it.rarity}">${RARITY_LABEL_158[it.rarity] || it.rarity}</span><span style="font-size:.68rem; font-weight:800; color:#475569;">${owned ? "✓ 已收集" : "缺件"}</span></div>${it.src ? `<img class="gacha-av-thumb158 ${it.frame === "legend" ? "frame-legend" : it.frame === "gold" ? "frame-gold" : ""}" src="${it.src}" style="width:42px;height:42px;" alt="" />` : ""}<strong>${it.color ? `<span class="fx-swatch158" style="background:${it.color};"></span>` : ""}${it.icon} ${escapeHtml(it.name)}</strong><span style="font-size:0.7rem; color:#475569;">${escapeHtml(it.desc)}</span>${!owned && it.type !== "charm" ? `<button type="button" class="shard-btn158" data-shard158="${it.id}" ${canSwap ? "" : "disabled"}>🧩 ${cost} 碎片兌換</button>` : ""}</div>`;
+        const canSwap = !owned && it.rarity !== "UR" && (state.gachaShards || 0) >= cost && it.type !== "charm";
+        return `<div class="codex-item ${owned ? "owned" : "locked"}"><div style="display:flex; align-items:center; justify-content:space-between; gap:4px;"><span class="rarity-pill ${it.rarity}">${RARITY_LABEL_158[it.rarity] || it.rarity}</span><span style="font-size:.68rem; font-weight:800; color:#475569;">${owned ? "✓ 已收集" : "缺件"}</span></div>${it.src ? `<img class="gacha-av-thumb158 ${it.frame === "legend" ? "frame-legend" : it.frame === "gold" ? "frame-gold" : ""}" src="${it.src}" style="width:42px;height:42px;" alt="" />` : ""}<strong>${it.color ? `<span class="fx-swatch158" style="background:${it.color};"></span>` : ""}${it.icon} ${escapeHtml(it.name)}</strong><span style="font-size:0.7rem; color:#475569;">${escapeHtml(it.desc)}</span>${!owned && it.rarity === "UR" ? `<span class="rarity-pill UR" style="font-size:.66rem;text-align:center;">特殊券限定 0.5%</span>` : !owned && it.type !== "charm" ? `<button type="button" class="shard-btn158" data-shard158="${it.id}" ${canSwap ? "" : "disabled"}>🧩 ${cost} 碎片兌換</button>` : ""}</div>`;
       }).join("") || `<div style="color:#64748b;font-size:.82rem;">目前篩選條件下沒有項目。</div>`;
       cGrid.querySelectorAll("[data-shard158]").forEach((b) => { b.onclick = () => exchangeShard158(b.dataset.shard158); });
     }
@@ -16754,16 +16910,32 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
         let isPityHit = false, item = null;
         if (isSpec16) {
           state.specPity = (state.specPity || 0) + 1;
+          state.urPity = (state.urPity || 0) + 1;
           const sMax = window.DemonTower16?.SPEC_PITY_MAX || 20;
-          isPityHit = state.specPity >= sMax;
+          const uMax = window.DemonTower16?.UR_PITY_MAX || 50;
           const lp = buildPools158().limited || [];
-          if (isPityHit) {
-            const legs = lp.filter((x) => x.rarity === "legend");
-            item = (legs.length ? legs : lp)[Math.floor(Math.random() * (legs.length || lp.length))];
+          const urItems = lp.filter((x) => x.rarity === "UR");
+          const nonUr = lp.filter((x) => x.rarity !== "UR");
+          const isUrPity = urItems.length > 0 && state.urPity >= uMax;
+          const rollPct = Math.random() * 100;
+          if (isUrPity || (urItems.length > 0 && rollPct < 1.5)) {
+            const unownedUr = urItems.filter((x) => !state.unlockedHeroes.includes(x.heroId));
+            const pickFrom = (isUrPity && unownedUr.length) ? unownedUr : urItems;
+            item = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+            isPityHit = isUrPity;
+            state.urPity = 0;
+            state.specPity = 0;
+          } else if (state.specPity >= sMax) {
+            const legs = nonUr.filter((x) => x.rarity === "legend");
+            item = (legs.length ? legs : nonUr)[Math.floor(Math.random() * (legs.length || nonUr.length))];
+            isPityHit = true;
+            state.specPity = 0;
           } else {
-            item = rollOneGachaItem158("limited", false, true);
+            const rar = rollPct < 19.5 ? "legend" : rollPct < 59.5 ? "epic" : "rare";
+            const cand = nonUr.filter((x) => x.rarity === rar);
+            item = (cand.length ? cand : nonUr)[Math.floor(Math.random() * (cand.length || nonUr.length))];
+            if (item && item.rarity === "legend") state.specPity = 0;
           }
-          if (item && item.rarity === "legend") state.specPity = 0;
         } else {
           state.gachaPity = (state.gachaPity || 0) + 1;
           isPityHit = state.gachaPity >= PITY_MAX_158;
@@ -16780,8 +16952,8 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
           if (state.ownedFx.includes(item.id)) { isDup = true; const sh = DUP_SHARDS_158[item.rarity] || 5; totalShards += sh; resultNote = `重複 → +${sh} 碎片`; }
           else { state.ownedFx.push(item.id); state.equippedFx = state.equippedFx || { superSkin: "", slashColor: "", koFx: "" }; if (!state.equippedFx[item.fxSlot]) state.equippedFx[item.fxSlot] = item.id; resultNote = isPityHit ? "🎯 保底特效！戰鬥立刻生效" : "解鎖特效！戰鬥立刻生效"; }
         } else if (item.type === "hero" && item.heroId) {
-          if (state.unlockedHeroes.includes(item.heroId)) { isDup = true; const sh = DUP_SHARDS_158[item.rarity] || 20; totalShards += sh; totalXp += 100; resultNote = `已擁有 → +${sh} 碎片 / +100 EXP`; }
-          else { state.unlockedHeroes.push(item.heroId); resultNote = "🎉 解鎖新角色！"; }
+          if (state.unlockedHeroes.includes(item.heroId)) { isDup = true; const sh = DUP_SHARDS_158[item.rarity] || 20; const bonusXp = item.rarity === "UR" ? 150 : 100; totalShards += sh; totalXp += bonusXp; resultNote = `重複 ${item.rarity === "UR" ? "UR " : ""}→ +${sh} 碎片 / +${bonusXp} EXP`; }
+          else { state.unlockedHeroes.push(item.heroId); resultNote = item.rarity === "UR" ? (isPityHit ? "👑 50抽保底解鎖 UR 角色！" : "👑 歐皇降臨！解鎖 UR 角色！") : "🎉 解鎖新角色！"; }
         } else if (item.type === "gear" && item.gearId) {
           if (state.ownedGear.includes(item.gearId)) { isDup = true; const sh = DUP_SHARDS_158[item.rarity] || 5; totalShards += sh; resultNote = `重複 → +${sh} 碎片`; }
           else { state.ownedGear.push(item.gearId); const g = getGear(item.gearId); if (g && !state.equipped[g.slot]) state.equipped[g.slot] = g.id; resultNote = `獲得裝備！${item.desc}`; }
@@ -16807,12 +16979,13 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
       }
       if (totalShards > 0) state.gachaShards = (state.gachaShards || 0) + totalShards;
       if (totalXp > 0) awardXp(totalXp);
+      const hasUR = results.some((r) => r.rarity === "UR");
       const hasLeg = results.some((r) => r.rarity === "legend");
       const hasEpic = results.some((r) => r.rarity === "epic");
-      playSfx(hasLeg ? "gacha_ssr" : hasEpic ? "super_ready" : "tier");
+      playSfx(hasUR || hasLeg ? "gacha_ssr" : hasEpic ? "super_ready" : "tier");
       saveState(); gachaBusy = false; renderGacha(results);
       if (state.settings.motion) showGachaFlash158(results);
-      showToast(hasLeg ? "🎊 傳說降臨！恭喜抽出傳說星燈收藏！" : hasEpic ? "✨ 史詩金光爆出！" : `完成 ${count} 抽！${totalShards > 0 ? `重複轉 +${totalShards} 碎片` : "已加入收集冊"}`);
+      showToast(hasUR ? "👑 UR 神話降臨！恭喜抽出限定 UR 角色！" : hasLeg ? "🎊 傳說降臨！恭喜抽出傳說星燈收藏！" : hasEpic ? "✨ 史詩金光爆出！" : `完成 ${count} 抽！${totalShards > 0 ? `重複轉 +${totalShards} 碎片` : "已加入收集冊"}`);
     }, waitMs);
   }
   /* ---- 3-YEAR MOCK EXAM CENTER (國七・國八・國九 完整 300 題模擬考) ---- */
@@ -17543,8 +17716,10 @@ previewMonth14();    const mount = document.getElementById("unit-toggles-mount")
       });
       grid.querySelectorAll("[data-modal-gacha]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          const hid = btn.dataset.modalGacha;
           playSfx("click");
           closeHeroesModal();
+          activeGachaPool158 = (DATA.heroes?.[hid]?.gachaPool === "limited") ? "limited" : "classic";
           renderGacha();
         });
       });
@@ -17856,7 +18031,9 @@ window.__v14=window.__v13=window.__v12;
       monday: () => learn.monday(),
       weakSubject: () => voyage.daily().weak,
       syncArena: () => ARENA.syncMyEntry(),
-      openLimitedGacha: () => { activeGachaPool158 = "limited"; renderGacha(); }
+      openLimitedGacha: () => { activeGachaPool158 = "limited"; renderGacha(); },
+      updateHeader: updateHeaderStats,
+      speakScript: (script, rate, onFail) => speak13(script, rate, onFail)
     });
     renderHub();
   }
