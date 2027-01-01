@@ -1,5 +1,5 @@
 /* =========================================================
-   嘟讀會考 v17 — 首屏「月考強化」獨立模組
+   讀嘟會考 v17 — 首屏「月考強化」獨立模組
    - 選年級（七/八/九）、學期（上/下）、月考（一/二/三次）
    - 自動勾選五科對應單元（皆可自由改勾）、題數即時顯示
    - 嚴格 80% 所選範圍出題＋20% 跨單元複習
@@ -61,7 +61,8 @@
   function getSelectedPools() {
     const book = calcBook(cfg.grade, cfg.sem);
     const bySubj = getBookUnits(book);
-    const activeSubjs = cfg.subject === "all" ? SUBJS : [cfg.subject];
+const enabled=SUBJS.filter(s=>H?.getState?.()?.midtermCfg?.subjects?.[s]!==false);
+const activeSubjs=cfg.subject==='all'?enabled:[cfg.subject];
     const inScope = [];
     const perSubj = {};
     for (const s of SUBJS) {
@@ -76,7 +77,7 @@
     const outScope = [];
     for (const s of activeSubjs) {
       const b = bank[s] || { core: [], alt: [] };
-      const all = [...(b.core || []), ...(b.alt || [])].filter((q) => !q.ai && !inIds.has(q.id));
+      const all = [...(b.core || []), ...(b.alt || [])].filter((q) => q.source?.book===book && !q.ai && !inIds.has(q.id));
       outScope.push(...all.map((q) => ({ q, subj: s, inScope: false })));
     }
     return { book, bySubj, activeSubjs, inScope, outScope, perSubj };
@@ -93,7 +94,7 @@
 
   function buildSessionQuestions() {
     const pools = getSelectedPools();
-    const total = cfg.count || 10;
+    const total = cfg.count || 10;const due=new Set((H?.getState?.()?.wrongBook||[]).filter(w=>!w.cleared).map(w=>w.id)),priority=(a,b)=>Number(due.has(b.q.id))-Number(due.has(a.q.id));
     const wantIn = Math.round(total * 0.8); // 80% 範圍出題
     const wantOut = total - wantIn;          // 20% 溫故跨單元
 
@@ -101,7 +102,7 @@
     let pickedIn = [];
     if (pools.activeSubjs.length > 1) {
       const buckets = {};
-      for (const s of pools.activeSubjs) buckets[s] = shuffle(pools.inScope.filter((x) => x.subj === s));
+      for (const s of pools.activeSubjs) buckets[s] = shuffle(pools.inScope.filter((x) => x.subj === s)).sort(priority).reverse();
       let progressed = true;
       while (pickedIn.length < wantIn && progressed) {
         progressed = false;
@@ -111,12 +112,12 @@
         }
       }
     } else {
-      pickedIn = shuffle(pools.inScope).slice(0, wantIn);
+      pickedIn = shuffle(pools.inScope).sort(priority).slice(0, wantIn);
     }
     const usedIds = new Set(pickedIn.map((x) => x.q.id));
-    const remOut = shuffle(pools.outScope.filter((x) => !usedIds.has(x.q.id)));
+    const remOut = shuffle(pools.outScope.filter((x) => !usedIds.has(x.q.id))).sort(priority);
     const needOut = total - pickedIn.length;
-    const pickedOut = remOut.slice(0, Math.max(wantOut, needOut));
+    const pickedOut = remOut.slice(0, Math.max(wantOut, needOut));if(pickedOut.length<needOut)pickedIn.push(...shuffle(pools.inScope.filter(x=>!usedIds.has(x.q.id))).slice(0,needOut-pickedOut.length));
     const finalList = shuffle([...pickedIn, ...pickedOut]).slice(0, total).map((item) => {
       const opts = item.q.options || [];
       const order = opts.map((_, i) => i);
@@ -141,14 +142,16 @@
     const st = H?.getState?.();
     if (!st) return;
     st.examBoostCfg = JSON.parse(JSON.stringify(cfg));
+const m=st.midtermCfg,n=calcBook(cfg.grade,cfg.sem);
+if(m&&m.anchor171!==n){m.anchor171=n;for(let i=1;i<=6;i++)m.books[i]=i===n}
     H.saveState?.();
   }
 
   function loadCfg() {
     const st = H?.getState?.();
-    if (st?.examBoostCfg && typeof st.examBoostCfg === "object") {
-      cfg = Object.assign({ grade: 9, sem: "up", round: 1, subject: "all", count: 10, unitsBySubj: {} }, st.examBoostCfg);
-    }
+{
+      cfg = Object.assign({ grade: 9, sem: "up", round: 1, subject: "all", count: 10, unitsBySubj: {} }, st?.examBoostCfg || {});
+    }if(st?.midtermCfg?.subjects?.[cfg.subject]===false)cfg.subject='all';
     const book = calcBook(cfg.grade, cfg.sem);
     const hasAny = SUBJS.some((s) => Array.isArray(cfg.unitsBySubj?.[s]) && cfg.unitsBySubj[s].length > 0);
     if (!hasAny) autoSelectForRound(book, cfg.round);
@@ -213,7 +216,7 @@
     session.awaitingNext = true;
     session.lastFb = { ok, isTimeout, chosen: origIdx, correct: item.q.answer, clue: item.q.clue || "", inScope: item.inScope };
     if (ok) {
-      H.playSfx?.("hit");
+      H.playSfx?.("hit");H.reviewHit?.(item.q);
     } else {
       H.playSfx?.("hurt");
       H.recordWrong?.("exam_boost", item.subj, item.q, origIdx);
@@ -261,7 +264,7 @@
     const wantIn = Math.round(cfg.count * 0.8);
     const wantOut = cfg.count - wantIn;
     const actualIn = Math.min(wantIn, pools.inScope.length);
-    const pctText = pools.inScope.length >= wantIn ? `80%（${wantIn} 題範圍＋${wantOut} 題溫故）` : `範圍僅 ${pools.inScope.length} 題，將全數優先納入並補跨冊 ${cfg.count - actualIn} 題`;
+const available=Math.min(cfg.count,pools.inScope.length+pools.outScope.length),outN=Math.min(available-actualIn,pools.outScope.length),pctText='範圍 '+(available-outN)+' 題＋同冊溫故 '+outN+' 題';
 
     body.innerHTML = `
       <div class="eb-step-card">
@@ -290,8 +293,8 @@
           <div>
             <div class="eb-label">④ 出題科目</div>
             <div class="eb-pills">
-              <button type="button" class="rpg-btn ${cfg.subject === "all" ? "jade" : "ghost"}" data-eb-subj="all">五科綜合</button>
-              ${SUBJS.map((s) => `<button type="button" class="rpg-btn ${cfg.subject === s ? "jade" : "ghost"}" data-eb-subj="${s}">${SUBJ_LABEL[s]}</button>`).join("")}
+              <button type="button" class="rpg-btn ${cfg.subject === "all" ? "jade" : "ghost"}" data-eb-subj="all">範圍內綜合</button>
+              ${SUBJS.filter(s=>H.getState().midtermCfg.subjects[s]!==false).map((s) => `<button type="button" class="rpg-btn ${cfg.subject === s ? "jade" : "ghost"}" data-eb-subj="${s}">${SUBJ_LABEL[s]}</button>`).join("")}
             </div>
           </div>
           <div>
@@ -305,25 +308,25 @@
 
       <div class="eb-live-summary" id="eb-live-summary">
         <div>
-          <strong>📌 目前設定：${bookName}・${ROUND_LABEL[cfg.round]}（${cfg.subject === "all" ? "五科綜合" : SUBJ_LABEL[cfg.subject]}）</strong>
+          <strong>📌 目前設定：${bookName}・${ROUND_LABEL[cfg.round]}（${cfg.subject === "all" ? "範圍內綜合" : SUBJ_LABEL[cfg.subject]}）</strong>
           <div style="font-size:.86rem;margin-top:3px;">
             已勾選範圍題數：<strong id="eb-total-q" style="color:#b45309;font-size:1.1rem;">${pools.inScope.length}</strong> 題｜
             出題比例：<strong>${pctText}</strong>
           </div>
           <div class="eb-subj-counts">
-            ${SUBJS.map((s) => `<span>${SUBJ_LABEL[s]} <b>${pools.perSubj[s]}</b> 題</span>`).join("")}
+            ${pools.activeSubjs.map((s) => `<span>${SUBJ_LABEL[s]} <b>${pools.perSubj[s]}</b> 題</span>`).join("")}
           </div>
         </div>
-        <button type="button" class="rpg-btn jade eb-start-btn" id="eb-btn-start" ${pools.inScope.length ? "" : "disabled"}>🚀 開始月考強化（${cfg.count} 題）</button>
+        <button type="button" class="rpg-btn jade eb-start-btn" id="eb-btn-start" ${pools.inScope.length ? "" : "disabled"}>🚀 開始月考強化（${available} 題）</button>
       </div>
 
       <div class="eb-units-wrap">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-          <strong style="color:var(--navy-950);">📚 ${bookName} 五科單元範圍（已依${ROUND_LABEL[cfg.round]}自動勾選，可自由調整）</strong>
+          <strong style="color:var(--navy-950);">📚 ${bookName} 單元範圍（初次依${ROUND_LABEL[cfg.round]}自動勾選，可自由調整）</strong>
           <button type="button" class="rpg-btn ghost" id="eb-btn-reauto" style="padding:4px 10px;font-size:.78rem;">↺ 依月考預設重勾</button>
         </div>
         <div class="eb-subj-grid">
-          ${SUBJS.map((s) => {
+          ${pools.activeSubjs.map((s) => {
             const units = pools.bySubj[s];
             const selSet = new Set(cfg.unitsBySubj[s] || []);
             const bookTot = units.reduce((a, u) => a + u.count, 0);
@@ -437,7 +440,7 @@
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <strong>第 ${session.idx + 1} / ${session.total} 題</strong>
           <span class="stage-tag">${SUBJ_LABEL[item.subj]}</span>
-          <span class="eb-scope-pill ${item.inScope ? "in" : "out"}">${item.inScope ? "📌 本次月考範圍（80%）" : "🔄 跨單元溫故（20%）"}</span>
+          <span class="eb-scope-pill ${item.inScope ? "in" : "out"}">${item.inScope ? "📌 本次月考範圍" : "🔄 同冊溫故"}</span>
           <span style="font-size:.76rem;color:#64748b;">範圍題 ${session.inScopeCount}/${session.total}</span>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
@@ -464,7 +467,7 @@
         }).join("")}
       </div>
       ${fb ? `<div class="v16-fb ${fb.ok ? "ok" : "bad"}">
-        <strong>${fb.ok ? "✓ 答對了！" : fb.isTimeout ? "⏱ 逾時未作答" : "✗ 答錯了（已收入錯題本）"}</strong>
+        <strong>${fb.ok ? "✓ 答對了！" : fb.isTimeout ? "⏱ 逾時未作答" : "✗ 答錯了（已排入重練）"}</strong>
         ${fb.clue ? `<div style="margin-top:4px;font-size:.84rem;">解析：${fb.clue}</div>` : ""}
         <button type="button" class="rpg-btn jade" id="eb-btn-next" style="margin-top:8px;">${session.idx >= session.questions.length - 1 ? "查看結算報告 →" : "下一題 →"}</button>
       </div>` : ""}
@@ -497,7 +500,7 @@
 
   function init(hooks) {
     H = hooks;
-    document.getElementById("btn-hub-exam-boost")?.addEventListener("click", open);
+
     document.getElementById("btn-eb-back")?.addEventListener("click", () => {
       stopTimer(); H.playSfx?.("click"); H.renderHub?.();
     });
