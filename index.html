@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script><script src="v16-art.js"></script><script src="v16-tower.js"></script><script src="v16-exam.js"></script>
+<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script><script src="v16-art.js"></script><script src="v16-tower.js"></script><script src="v16-exam.js"></script><script src="j-art.js"></script><script src="j17.js"></script><link rel="stylesheet" href="j17.css">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>星燈城堡遠征隊 v16.1｜UR 扭蛋・鎮妖塔修復與特效補齊</title>
+<title>嘟讀會考 v17｜西遊神兵</title>
   <meta name="description" content="家庭自學版，五科練習、錯題複測與星燈冒險。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Crect x='11' y='5' width='10' height='3' rx='1' fill='%23f9e29c'/%3E%3Crect x='8' y='8' width='16' height='15' rx='5' fill='%23f59e0b' stroke='%23f9e29c' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='7' rx='2' fill='%23fef3c7'/%3E%3Crect x='12' y='23' width='8' height='3' rx='1' fill='%23f9e29c'/%3E%3C/svg%3E" />
 
@@ -4626,7 +4626,7 @@ body:has(#view-battle.active) #topbar{display:none}
 }
 
 
-/* === v16.1 UR RARITY, ENEMY ATTACK FX, KO ASH/LAUNCH VANISH & TOWER AUDIO === */
+/* === v17 UR RARITY, ENEMY ATTACK FX, KO ASH/LAUNCH VANISH & TOWER AUDIO === */
 .rarity-pill.UR {
   background: linear-gradient(135deg, #b91c1c, #d97706 45%, #7e22ce);
   color: #fef9c3; border: 1px solid #fde047; font-weight: 900;
@@ -4759,7 +4759,7 @@ body:has(#view-battle.active) #topbar{display:none}
 }
 
 
-/* === v16.1 EXAM BOOST (月考強化) === */
+/* === v17 EXAM BOOST (月考強化) === */
 .eb-hub-cta {
   width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   padding: 14px 18px; border-radius: 16px; border: 2.5px solid #fde047; cursor: pointer; text-align: left;
@@ -4826,8 +4826,8 @@ body:has(#view-battle.active) #topbar{display:none}
           </svg>
         </span>
         <span>
-          <div class="brand-title">星燈城堡遠征隊</div>
-          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜無限鎮妖塔　v16.1</div>
+          <div class="brand-title">嘟讀會考</div>
+          <div class="brand-sub"><span class="qtotal"></span> 題會考 RPG｜嘟讀會考・無限鎮妖塔　v17</div>
         </span>
       </button>
 
@@ -4845,7 +4845,7 @@ body:has(#view-battle.active) #topbar{display:none}
           <strong id="hud-wallet-stars">0</strong>
         </div>
         <button type="button" class="nav-btn highlight-v12" id="btn-open-players" title="切換或新增玩家存檔">👤 <span id="hud-player-name">玩家1</span></button>
-        <button type="button" class="nav-btn tower-v16" id="btn-open-tower">🏯 無限鎮妖塔</button>
+        <button type="button" class="nav-btn tower-v16" id="btn-open-tower">🏯 嘟讀會考・無限鎮妖塔</button>
         <button type="button" class="nav-btn" id="btn-open-arena">🏆 排行榜／對戰</button>
         <button type="button" class="nav-btn" id="btn-open-heroes">👥 角色</button>
         <button type="button" class="nav-btn" id="btn-open-saga">☠ 18週BOSS</button>
@@ -4862,7 +4862,7 @@ body:has(#view-battle.active) #topbar{display:none}
     <!-- VIEW 1: WORLD HUB -->
     <main class="view active" id="view-hub" aria-label="王國城堡冒險地圖">
       <div class="hub-container">
-        <!-- Resume saved battle banner -->
+<div id="jnav"><div id="cast-track" role="group" aria-label="取經夥伴"></div><button onclick="J.open(true)">✦ 武器扭蛋</button><button onclick="J.open(false)">武器圖鑑・裝備</button></div><dialog id="forge"></dialog>
         <div class="resume-banner" id="resume-banner" hidden>
           <div class="resume-banner-text" id="resume-banner-text">
             偵測到未完成的戰鬥進度
@@ -4944,7 +4944,7 @@ body:has(#view-battle.active) #topbar{display:none}
                 </div>
                 <div class="hud-bars">
                   <div class="name-plate">
-                    <span id="battle-hero-name">魯夫</span>
+                    <span id="battle-hero-name">孫悟空</span>
                     <span class="lv" id="battle-hero-lv">Lv.1</span>
                     <span class="hp-combo-badge157" id="hp-combo-badge157" hidden>x2</span>
                   </div>
@@ -4978,7 +4978,7 @@ body:has(#view-battle.active) #topbar{display:none}
                 </div>
                 <div class="hud-bars">
                   <div class="name-plate">
-                    <span id="battle-boss-name">克利克提督</span>
+                    <span id="battle-boss-name">牛魔王</span>
                   </div>
                   <div class="hp-track">
                     <div class="hp-fill boss" id="boss-hp-fill" style="width:100%;"></div>
@@ -5002,7 +5002,7 @@ body:has(#view-battle.active) #topbar{display:none}
                 <div class="boss-wanted-plaque" id="boss-wanted-plaque" hidden>
                   <div class="wanted-head">WANTED</div>
                   <div class="wanted-emblem" id="wanted-emblem">金</div>
-                  <div class="wanted-name" id="wanted-name">克利克提督</div>
+                  <div class="wanted-name" id="wanted-name">牛魔王</div>
                   <div class="wanted-feat" id="wanted-feat">金色鎧甲・大戰槍</div>
                   <div class="wanted-pending-tag">待補齊</div>
                 </div>
@@ -5091,7 +5091,7 @@ body:has(#view-battle.active) #topbar{display:none}
     </main>
 
     <!-- VIEW 3.5: 18-WEEK / 18-BOSS ONE PIECE SAGA -->
-    <main class="view" id="view-saga" aria-label="18 週海賊王劇情 BOSS 遠征">
+    <main class="view" id="view-saga" aria-label="18 週取經人劇情 BOSS 遠征">
       <div class="panel-page">
         <section class="parchment-sheet">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
@@ -5317,12 +5317,12 @@ body:has(#view-battle.active) #topbar{display:none}
     </main>
 
     <!-- VIEW 8: INFINITE DEMON-SEALING TOWER (v16) -->
-    <main class="view" id="view-tower" aria-label="無限鎮妖塔與山海經圖鑑">
+    <main class="view" id="view-tower" aria-label="嘟讀會考・無限鎮妖塔與山海經圖鑑">
       <div class="panel-page">
         <section class="parchment-sheet v16-panel">
           <div class="v16-head-row">
             <div>
-              <h1 style="margin:0; font-size:1.38rem; color:var(--navy-950);">🏯 無限鎮妖塔・山海經試煉</h1>
+              <h1 style="margin:0; font-size:1.38rem; color:var(--navy-950);">🏯 嘟讀會考・無限鎮妖塔・山海經試煉</h1>
               <p style="margin:3px 0 0; font-size:0.83rem; color:var(--ink-muted);">每層 5 題五科輪替・答錯掉 3 層・連對跳層・氣條大招清層・每 10 層寶箱掉特殊扭蛋券（弱科層雙倍）！</p>
             </div>
             <button type="button" class="rpg-btn navy" id="btn-tower-back">← 返回地圖</button>
@@ -5337,7 +5337,7 @@ body:has(#view-battle.active) #topbar{display:none}
       </div>
     </main>
 
-    <!-- VIEW 9: EXAM BOOST (月考強化 v16.1) -->
+    <!-- VIEW 9: EXAM BOOST (月考強化 v17) -->
     <main class="view" id="view-exam-boost" aria-label="月考強化模式">
       <div class="panel-page">
         <section class="parchment-sheet v16-panel">
@@ -5370,7 +5370,7 @@ body:has(#view-battle.active) #topbar{display:none}
             </div>
             <div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <div style="font-weight:900; font-size:0.96rem; color:var(--gold-200);" id="hub-hero-title">魯夫｜已點亮 0 / 5 盞星燈</div>
+                <div style="font-weight:900; font-size:0.96rem; color:var(--gold-200);" id="hub-hero-title">孫悟空｜已點亮 0 / 5 盞星燈</div>
                 <span class="hub-lv-badge" id="hub-hero-lv-badge">Lv.1</span>
               </div>
               <div class="hub-xp-row">
@@ -5451,11 +5451,11 @@ body:has(#view-battle.active) #topbar{display:none}
   <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="settings-title">遊戲設定 ・ v16.1</h3>
+        <h3 id="settings-title">遊戲設定 ・ v17</h3><p>v17 西遊試煉・六位守關王、神兵閣與五階專武。原四池與特殊券保底獨立計算。</p>
         <button type="button" class="nav-btn ghost" id="btn-close-settings">關閉</button>
-      </div><div class="volume11"><div class="vol-row153"><label>🎼 配樂音量<input type="range" min="0" max="100" id="musicVol"><span class="vol-pct153" id="musicVolPct">52%</span></label><label>⚔️ 音效音量<input type="range" min="0" max="100" id="fxVol"><span class="vol-pct153" id="fxVolPct">65%</span></label><button id="mute11" type="button">全部靜音</button></div><div class="bgm-status153" id="bgmStatus153">目前曲目：大廳・星燈歸鄉（RO風）（點擊畫面後啟動）</div></div><details id="update161" open class="update11"><summary>v16.1　三角色改 UR 扭蛋（各 0.5%・50 抽保底）・鎮妖塔四項修復・怪物攻擊與灰飛煙滅特效</summary><p><strong>1. 三角色改 UR 扭蛋（已解鎖保留不回收）：</strong><strong>白玫瑰</strong>、<strong>黑玫瑰</strong>、<strong>黑武士</strong>移入「限定池・鎮妖塔（30 款）」，以<strong>特殊扭蛋券</strong>抽取，單角機率約 <strong>0.5%</strong>（合計 1.5%），獨立 <strong>50 抽保底必出任一 UR</strong>（並保留 20 抽傳說保底）；舊存檔已解鎖之角色完整保留絕不回收。</p><p><strong>2. 鎮妖塔四項修復：</strong>修復 F10 守塔寶箱按「收下寶箱」因未清除 <code>chestPending</code> 導致的卡死迴圈；連對跳層改為<strong>不跳過 5× 菁英層與 10× Boss 層</strong>；塔內英語聽力題補齊<strong>播放／慢速／顯示題稿</strong>按鈕（語音失敗自動展開題稿）；清層／答錯／開寶箱／開始與放棄皆<strong>即時同步標頭數值</strong>。</p><p><strong>3. 怪物專屬攻擊特效與擊破消散不留屍體：</strong>17 隻山海經小怪、菁英與 Boss 各具專屬攻擊特效與震屏；擊破後小怪與菁英播放<strong>灰飛煙滅</strong>（發光灰燼）或<strong>打飛走</strong>（星軌飛出），Boss 播放慢動作衝擊波加強版灰飛煙滅，演出結束徹底隱藏絕不留屍體。</p><p><strong>4. 首屏「月考強化」大按鈕：</strong>新增獨立入口選<strong>七／八／九年級、上／下學期、一／二／三次月考</strong>，自動勾選五科對應單元（可自由改勾）、題數即時顯示，<strong>80% 範圍出題＋20% 跨單元溫故</strong>；平日試題免選、模擬考維持原樣。</p><p><strong>5. 保留不變：</strong>無限鎮妖塔、扭蛋四池、<code>1,401</code> 題題庫、連擊姿勢、氣條完美大招、RO 音樂、月考不混冊、錯題本與 <code>v15.9</code> 三大修復全數保留；領地維持移除。</p></details><details id="update16" class="update11"><summary>v16　無限鎮妖塔・山海經圖鑑・特殊扭蛋券・限定池擴充・白玫瑰／黑玫瑰／黑武士</summary><p><strong>1. 無限鎮妖塔：</strong>層數無上限，每層 5 題五科輪替，越爬越難、計時越短（沿用 <code>v15.9</code> 時間戳截止制，切出網頁照倒數）；答錯掉 3 層、連對 5 題跳層（絕不跳過 10× Boss 層）、氣條滿格下題答對自動釋放大招清層！每週榜記錄本週最高層，<strong>歷史最高永久保留</strong>。</p><p><strong>2. 山海經妖怪圖鑑（17 隻）：</strong>小怪 5（畢方、九尾狐幼體、饕餮幼獸、燭龍影、相柳分身，全數專屬像素圖）、菁英 5（窮奇、混沌、檮杌、九嬰專屬圖；巴蛇待補圖以封印靈影標註）、每 10 層守塔 Boss 7（混沌獸專屬圖置於 F10 首戰；饕餮、窮奇王、燭龍、應龍、刑天、蚩尤待補圖以封印靈影標註，循環加強，絕不貼圖充數）。打贏立即解鎖圖鑑。</p><p><strong>3. 特殊扭蛋券與限定池（27 款）：</strong>每 10 層寶箱必掉特殊券（<strong>弱科層雙倍</strong>）；特殊券<strong>只能抽第 4 池「限定池（鎮妖塔）」</strong>，<strong>保底 20 抽必得傳說</strong>！限定池涵蓋 10 款真實妖怪頭像、4 款山海經大招特效、5 款登塔稱號、5 款真實妖怪隨行夥伴與 3 款新角色覺醒造型；普通券／星幣維持抽原本三池與 50 抽保底。</p><p><strong>4. 三位新角色（可選主角，不做額外自創角色）：</strong><strong>白玫瑰</strong>（治療連擊）、<strong>黑玫瑰</strong>（荊棘大招與反傷）、<strong>黑武士</strong>（居合斬暴擊）；專屬 4 姿勢像素圖與招式，限定池可抽覺醒造型光環。</p><p><strong>5. 保留與穩定修復：</strong>完整承襲 <code>v15.9</code> 三大修復（時間戳倒數、暫存回城／繼續戰鬥／放棄本場、移除殘留 <code>#modal-territories</code> 監聽防地圖空白），並保留三段戰鬥、連擊姿勢、氣條大招、擊破消散、扭蛋三池保底、月考不混冊、錯題本、<code>1,401</code> 題與 RO 配樂；佔領地維持移除。</p></details><details id="update159" class="update11"><summary>v15.9　三大問題修復：時間戳倒數防切頁暫停・暫存／繼續／放棄戰鬥・重載地圖穩健顯示</summary><p><strong>1. 切出網頁不暫停倒數：</strong>戰鬥計時改為<strong>時間戳截止制（<code>qDeadlineMs</code>）</strong>，不再於 <code>document.hidden</code> 時停表；切回分頁／視窗立即重算真實剩餘秒數，逾時判定為逾時、<strong>扣 10 HP 並進入觀念確認</strong>（同題鎖定只扣一次）。</p><p><strong>2. 暫存回城／繼續戰鬥與放棄本場：</strong>解除動畫旗標卡死（<code>isPlaying</code>／<code>BossPhase.busy</code>）造成的按鈕無反應，並於暫存列與戰鬥畫面皆提供<strong>「放棄這場戰鬥」</strong>（兩段式點擊確認、不卡訂正迴圈），可清除卡死暫存且保留等級、星幣、收集與錯題本。</p><p><strong>3. 重載地圖不空白（舊存檔完整相容）：</strong>啟動改判斷 <code>document.readyState</code> 確保必執行 <code>init()</code>，過濾舊存檔歷史列異常值、以 <code>safeTown13</code> 防護未知關卡 ID，並保護 <code>renderHub()</code> 絕不因單一異常紀錄阻斷地圖渲染；不刪除任何存檔。</p><div style="font-size:12px;font-weight:700;margin-top:6px;">試聽各場景配樂（點擊啟動音訊）：</div><div class="audition153" id="bgmAudition153"><button type="button" data-audition="map">大廳歸鄉 (98s)</button><button type="button" data-audition="shop">商店吉他口琴</button><button type="button" data-audition="mob">小怪跳弓木管</button><button type="button" data-audition="elite">菁英顫音銅管</button><button type="button" data-audition="boss">BOSS交響搖滾</button><button type="button" data-audition="boss_rage">半血升調狂暴</button><button type="button" data-audition="win">勝利凱旋弦樂</button><button type="button" data-audition="fail">失敗鋼琴低迴</button><button type="button" data-audition="mock">模擬考柔琴</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">試聽音效：</div><div class="sfx-row153" id="sfxAudition153"><button type="button" data-sfx="swing">揮擊</button><button type="button" data-sfx="hit">命中</button><button type="button" data-sfx="crit">暴擊</button><button type="button" data-sfx="break">破防</button><button type="button" data-sfx="ko">擊破</button><button type="button" data-sfx="level">升級</button><button type="button" data-sfx="capture">佔領</button><button type="button" data-sfx="gacha">扭蛋</button><button type="button" data-sfx="gacha_ssr">SSR大獎</button></div><div style="font-size:12px;font-weight:700;margin-top:6px;">預覽擊破演出：</div><div class="sfx-row153" id="koDemo154"><button type="button" data-ko-demo="ash">灰飛煙滅</button><button type="button" data-ko-demo="launch">打飛走</button><button type="button" data-ko-demo="boss">BOSS加強版</button></div><div class="ko-demo-box154" id="koDemoBox154"><div class="ko-demo-dummy154" id="koDemoDummy154">敵</div></div></details><details id="update158" class="update11"><summary>v15.8　扭蛋擴充（頭像＋技能特效）・50 抽保底碎片・移除佔領地</summary><p><strong>1. 移除佔領地（保留所有星幣／等級／存檔）：</strong>移除領地駐守入口、插旗、奪地戰、駐守領獎、佔領榜與首頁／結算佔地文字，地圖據點改為純淨城堡關卡；既有星幣、等級、角色與已領獎勵全部保留不追回。</p><p><strong>2. 頭像池（22 款）與技能特效池（12 款）：</strong>新增五科守護者、六 Boss Q 版、連擊姿勢與限定金框頭像（稀有度：<strong>普通／稀有／史詩／傳說</strong>），裝備後大廳、戰鬥與排行榜同步顯示！技能特效池含大招皮膚（<strong>火焰拳／雷電槍／星燈爆裂／冰霜斬</strong>）、連擊刀光顏色與擊破消散特效，裝備後下一題戰鬥立刻生效。</p><p><strong>3. 保底、碎片與收集冊：</strong><strong>50 抽必出史詩以上</strong>（抽出即重置保底）；重複轉扭蛋碎片（普通 +2／稀有 +5／史詩 +12／傳說 +30），可於碎片商店兌換限定金框頭像與特效；收集冊支援「全部／缺件／已擁有」篩選。</p><p><strong>4. 學習綁定與防沉迷：</strong>每日首抽免費、連續登入送抽獎券、五科全打送<strong>十連券</strong>、今日弱科答對機率掉券（日上限 3）、完美大招結算必掉<strong>限定券</strong>；抽卡附金光與<strong>傳說全屏特效</strong>。每日抽卡上限 <strong>30 抽</strong>（20 抽溫馨提醒），純學習獎勵、不賣真錢。</p></details><details id="update157" class="update11"><summary>v15.7　連擊姿勢進化・格鬥天王氣條・完美大招（一般連擊 ≤ 0.8s／大招 ≤ 1.5s）</summary><p><strong>1. 連擊姿勢逐段變化（不重複上一擊）：</strong>連 1 普通揮擊 → 連 2 二段連打（左揮接右揮）→ 連 3 三段連打加突進 → 連 4 以上騰空連打（螺旋／雙閃／流星三式輪替，絕不重複上一擊姿勢），一般連擊全程 <strong>≤ 0.8 秒</strong>。</p><p><strong>2. 連擊特效與常駐連擊數：</strong>畫面中央大字顯示「<strong>2連擊！</strong>」「<strong>3連擊！</strong>」逐級放大，搭配刀光殘影、命中火花與<strong>打擊音階梯上升</strong>；英雄血條旁常駐連擊徽章，<strong>答錯碎裂歸零</strong>。</p><p><strong>3. 格鬥天王式氣條與完美大招：</strong>答對累積氣條（連擊加倍：連 1 +22、連 2 +28、連 3 +34、連 4+ +40）、答錯扣氣 <strong>-25%</strong>；氣滿閃爍提示「<strong>大招就緒</strong>」。氣滿後下一題答對（場上有存活敵人）自動釋放大招（全屏切入特效、專屬 <code>tier4</code> 大招姿勢、傷害爆字、敵人加強版消散不留屍體，全程 <strong>≤ 1.5 秒可跳過</strong>）；若整場<strong>零失誤</strong>則升級為「<strong>完美大招</strong>」（加慢動作＋強震屏，結算標記完美達成）。</p><p style="font-size:12px;color:#475569;margin:4px 0;">完整保留：1,401 題庫、三段戰鬥、擊破完全消散（無屍體）、連對提早擊破、RO 風配樂、佔領排行榜與月考不混冊。</p></details><details id="update156" class="update11"><summary>v15.6　擊破完全消失不留屍體・連對提早擊破說明校正・王國城堡地名翻新</summary><p><strong>1. 擊破後完全消失（絕不留屍體／灰階圖）：</strong>小怪／菁英／BOSS 血量歸零後立刻播放擊破演出（<strong>灰飛煙滅</strong>或<strong>打飛走</strong>，BOSS 加強版含<strong>慢動作聚光＋三重衝擊波＋金色灰燼消散</strong>，全程 ≤ 1.2 秒可跳過）。演出結束即以 <code>.is-vanished</code> 徹底隱藏敵人本體、陰影與懸賞牌，不留倒地屍體、也不會因重繪或換題跳回屍體圖；下一段敵人登場時正常現身。</p><p><strong>2. 連對提早擊破規則校正（與實際程式一致）：</strong>小怪段連對 <strong>3 題</strong>、菁英段連對 <strong>3 題</strong>觸發「連對提早擊破」加獎（小怪 +20 經驗／+1 星幣、菁英 +30 經驗／+2 星幣；答錯歸零；<strong>BOSS 段不提早</strong>）。一般三題波次累計命中 2 題即血量歸零並立刻消散不留屍體，第 3 題連對發放提早擊破獎勵並銜接下一段；剩餘題目仍照常計分。</p><p><strong>3. 九大據點全面翻新為王國城堡風格：</strong>「彰化星燈遠征隊」更名「<strong>星燈城堡遠征隊</strong>」，九大據點與相關稱號改採奇幻城堡命名（潮汐海堡、燈塔守望堡、鐵輪鐘樓堡、砂影古城堡、黃金蒸汽堡、薔薇鬥技堡、翡翠高地堡、聖火神殿堡、星冕王座城；「彰化王」改為「<strong>王城霸主</strong>」）。<strong>保留全部既有存檔 ID、1,401 題庫（含地理題原題）、RO 風音樂、三段戰鬥、佔領、排行榜與月考不混冊設定。</strong></p></details><details id="update155" class="update11"><summary>v15.5　RO風溫暖懷舊配樂・交響搖滾 BOSS（學風格不抄曲）</summary><p><strong>1. 大廳「星燈歸鄉」（F 大調・98.2 秒循環）：</strong>以 100% 原創、可哼唱的 <code>HOME_A</code> 主題動機貫穿大廳、勝利凱旋弦樂與失敗黃昏鋼琴。採 A-B-A'-Bridge-Coda 結構，結合<strong>力度感＋延音踏板鋼琴（含非諧波泛音與擊鎚雜訊）、5.2Hz 延遲揉弦弦樂群、木管對答、豎琴琶音與輕柔撥弦</strong>。</p><p><strong>2. 全場景個性編曲：</strong>商店市集（<strong>原音吉他＋口琴感簧片主奏</strong>）、小怪戰（<strong>輕快弦樂跳弓 spiccato＋木管＋輕鼓不吵</strong>）、菁英戰（<strong>緊張弦樂顫音 tremolo＋銅管短句</strong>）、BOSS 戰（<strong>交響＋過載電吉他搖滾</strong>，半血升調 +3 半音、162 BPM 雙踏全齊奏）、勝利（<strong>溫暖凱旋弦樂變奏</strong>）、失敗（<strong>低迴鋼琴</strong>）、模擬考（<strong>專注柔琴</strong>）。零 8-bit 方波。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，盡力透過揉弦、擊鎚與泛音貼近真實樂器質感，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update154" class="update11"><summary>v15.4　熱血動漫搖滾配樂・專屬主題動機・擊破演出・連對提早擊破</summary><p><strong>1. 專屬「彰化星燈」熱血動漫搖滾配樂（StarScore v15.4）：</strong>全面告別復古遊戲感！以原創 8 音主題動機（<code>[0,4,3,2,4,7,6,4]</code>）貫穿大廳、小怪、菁英、BOSS、覺醒、勝利與失敗。編制改採<strong>真空管過載電吉他 riff／主奏、合成器貝斯與現代鼓組（大鼓／小鼓／hi-hat／筒鼓／銅鈸）</strong>，弦樂與銅管退居磅礡鋪底不主導；半血覺醒升調 +3 半音、加速至 <strong>168 BPM 並啟動雙踏大鼓</strong>＋合唱吶喊墊！7 首循環曲皆 ≥ 60 秒且具 A-B-A 段落變化，零復古 8-bit 方波。</p><p><strong>2. 敵人擊破演出（≤ 1.2 秒・可點畫面跳過）：</strong>小怪／菁英輪替<strong>「灰飛煙滅」（粒子灰燼消散）</strong>或<strong>「打飛走」（旋轉噴射＋彗星拖尾）</strong>；BOSS 擊破為加強版（<strong>慢動作聚光＋雙重衝擊波＋大量金色灰飛煙滅</strong>）。</p><p><strong>3. 連對提早擊破：</strong>小怪段連對 3 題提早擊破進菁英、菁英段連對 3 題提早擊破進 BOSS（剩餘題目照常計分，結算加發提早擊破獎勵；答錯歸零；BOSS 段不提早）。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，使用過載塑形與現代鼓組合成，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update153" class="update11"><summary>v15.3　原創交響配樂・動態混音・打擊音效重製</summary><p><strong>1. 全原創 Web Audio 交響合成引擎：</strong>導入立體聲合成音樂廳殘響（ConvolverNode IR ~2.2s）、動態壓縮限制器與左右聲像擺位，含弦樂分部（小提琴 I/II、中提琴、大提琴、低音提琴）、銅管（法國號／小號／低音銅管）、木管（長笛／雙簧管）、合唱墊（Aah/Ooh 雙共振峰）、豎琴、鋼琴與定音鼓／大鼓／小鼓／鈸。完全原創旋律，未使用任何有版權音樂。</p><p><strong>2. 九大獨立場景曲目（循環曲皆 ≥ 60 秒・A-B-A' 段落變化）：</strong>大廳（70.0s）、小怪撥弦（61.9s）、菁英銅管低音（65.5s）、首領全交響（70.6s）、半血覺醒升調 +3 半音加速至 152 BPM 齊奏（63.2s）、商店豎琴（65.5s）、模擬考專注鋼琴（63.2s），以及勝利銅管凱旋／失敗低弦下行單次樂章。</p><p><strong>3. 動態混音與音效重製：</strong>Combo 連對逐層疊加（+1 層）、答錯逐層抽掉（-1 層）；BOSS 殘血（≤25%／第三型態）與玩家危急（≤32%）觸發心跳鼓；重製揮擊、命中、暴擊、破防、擊破、升級、佔領與扭蛋等 18 種音效。英聽播放自動將配樂降至 12%，音量與靜音記憶於本機。保留全部 1,401 題庫與所有既有系統。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，層次與空間感大幅優於單音循環，但<strong>不等同真人錄製交響樂團音源取樣庫</strong>。</p></details><details id="quota17" class="update11"><summary>v15.2　逐題校訂與月考範圍</summary><p>複核新增 304 題。278 題留原冊，7 題改冊，19 題僅供跨冊複習。全庫 1,401 題，月考可抽 1287 題。</p><table style="width:100%;font-size:12px;text-align:center;border-collapse:collapse"><thead><tr><th>科目</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>月考</th><th>跨冊</th></tr></thead><tbody><tr><th>國文</th><td style="padding:3px 0;">32</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">32</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">27</td><td style="padding:3px 0;">170</td><td style="padding:3px 0;">57</td></tr><tr><th>英文</th><td style="padding:3px 0;">36</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">38</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">53</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">19</td><td style="padding:3px 0;">218</td><td style="padding:3px 0;">32</td></tr><tr><th>數學</th><td style="padding:3px 0;">96</td><td style="padding:3px 0;">106</td><td style="padding:3px 0;">97</td><td style="padding:3px 0;">99</td><td style="padding:3px 0;">107</td><td style="padding:3px 0;">95</td><td style="padding:3px 0;">600</td><td style="padding:3px 0;">6</td></tr><tr><th>社會</th><td style="padding:3px 0;">24</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">29</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">14</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">146</td><td style="padding:3px 0;">15</td></tr><tr><th>自然</th><td style="padding:3px 0;">25</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">153</td><td style="padding:3px 0;">4</td></tr></tbody></table><p>英文九下差 1 題。社會合計差 4 題，九下差 6 題。補充內容不列入配額。上冊比對 115 學年、下冊比對 114 學年公開對照表，實際範圍依老師公告。</p><details><summary>本次保留跨冊的 19 題</summary><p>p16-en-6-0-0｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-1｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-2｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-3｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-so-6-15-0｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-1｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-2｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-3｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-18-1｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-2｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-3｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-19-0｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-1｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-2｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-3｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-sc-2-5-0｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-1｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-2｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-3｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p></details></details><details class="update11" id="quota16"><summary>v15.1　舊版統計（歷史紀錄）</summary><p>月考池 980 → 1306 題。117 題中 22 題對應到單冊，剩下 95 題僅供跨冊複習。新增國文 144、社會 80、自然 76、英文 4 題，數學未新增。全庫 1401 題。</p><div style="overflow:auto"><table style="width:100%;min-width:290px;text-align:center;font-size:clamp(10px,2.7vw,12px);border-collapse:collapse;white-space:nowrap"><thead><tr><th>科目</th><th>階段</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>合計</th><th>未定</th></tr></thead><tbody><tr style="background:#f4f6fc;color:#152949"><td>國文</td><td>補前</td><td>4</td><td>1</td><td>2</td><td>6</td><td>2</td><td>3</td><td>18</td><td>65</td></tr><tr style="background:#d6f4e8;color:#152949"><td>國文</td><td>補後</td><td>32</td><td>25</td><td>28</td><td>32</td><td>26</td><td>27</td><td>170</td><td>57</td></tr><tr style="background:#f4f6fc;color:#152949"><td>英文</td><td>補前</td><td>36</td><td>36</td><td>33</td><td>29</td><td>52</td><td>19</td><td>205</td><td>41</td></tr><tr style="background:#d6f4e8;color:#152949"><td>英文</td><td>補後</td><td>36</td><td>36</td><td>38</td><td>36</td><td>53</td><td>23</td><td>222</td><td>28</td></tr><tr style="background:#f4f6fc;color:#152949"><td>數學</td><td>補前</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#d6f4e8;color:#152949"><td>數學</td><td>補後</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#f4f6fc;color:#152949"><td>社會</td><td>補前</td><td>16</td><td>9</td><td>14</td><td>5</td><td>28</td><td>4</td><td>76</td><td>5</td></tr><tr style="background:#d6f4e8;color:#152949"><td>社會</td><td>補後</td><td>28</td><td>25</td><td>26</td><td>25</td><td>28</td><td>25</td><td>157</td><td>4</td></tr><tr style="background:#f4f6fc;color:#152949"><td>自然</td><td>補前</td><td>13</td><td>7</td><td>18</td><td>11</td><td>19</td><td>13</td><td>81</td><td>0</td></tr><tr style="background:#d6f4e8;color:#152949"><td>自然</td><td>補後</td><td>25</td><td>27</td><td>26</td><td>27</td><td>27</td><td>25</td><td>157</td><td>0</td></tr></tbody></table></div><p>合計只計可抽取的月考題。每科至少 150 題、各冊至少 20 題。新題均為自編，解析附取材依據。國文及社會上冊依 115 學年、下冊參照 114 學年公開對照表，實際段考以校方公告為準。</p><details><summary>跨冊保留清單（95 題）</summary><p><b>英文 e-05</b>　公告時間判讀<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-06</b>　公告細節查證<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-07</b>　條件句與替代方案<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-08</b>　辨別事實與意見<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-09</b>　聽力位置與時態轉折<br>自編聽力兼考過去與現在方位，無對應課文</p><p><b>英文 e-10</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-19</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-31</b>　聽力計畫變更<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 port-12</b>　聽力・到達時間<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-16</b>　辨別事實與意見<br>判別事實與意見屬跨冊閱讀策略</p><p><b>英文 e-21</b>　海報與時刻表綜合判讀<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-22</b>　推論條件與限制<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-23</b>　主旨與對象判斷<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-24</b>　長篇書信事件排序<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-25</b>　時間推論<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-26</b>　代名詞指涉與態度<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-27</b>　聽力數字與價格<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 em-04</b>　英聽價格計算<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 e-30</b>　聽力偏好與轉折<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 e-32</b>　聽力建議與回應<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-16</b>　英聽條件推論<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-11</b>　公告資訊判讀<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 em-12</b>　閱讀推論<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 port-8</b>　閱讀因果<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-9</b>　條件與期限<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-10</b>　觀點比較<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-11</b>　聽力・會合地點<br>集合地點僅考大門位置，未涉及路線指引</p><p><b>英文 port-13</b>　聽力・購物目的<br>購物目的聽力，無特定課節錨點</p><p><b>數學 plus-215</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-323</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-431</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-539</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-647</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 port-31</b>　無條件進位與最低運費<br>整數除法、進位與運費的跨年級應用</p><p><b>國文 c-01</b>　轉折與文意主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-14</b>　轉折句判讀<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 cm-09</b>　句子主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 port-7</b>　文意轉折<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 wx-11</b>　同一事件的兩面性<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-02</b>　論證與對比手法<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-10</b>　比較兩段觀點差異<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-03</b>　譬喻的喻體與本體<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 cm-02</b>　修辭判讀<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 c-05</b>　成語語境誤用辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 cm-01</b>　成語用字辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 wx-13</b>　成語「言簡意賅」<br>成語字形或用法不限定特定一冊</p><p><b>國文 c-06</b>　短文推論與證據<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-07</b>　人物態度轉變<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-08</b>　寓意延伸<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-15</b>　文言實詞與文意理解<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-16</b>　文言對話與人物觀點<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-17</b>　文言時間詞與語境<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-18</b>　議論文論點判讀<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-19</b>　詞句深層含義<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-20</b>　寫作策略與結構<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-21</b>　感官摹寫與景物<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-22</b>　人物情懷推論<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-23</b>　修辭辨識：聽覺與嗅覺<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-24</b>　文言寓意比較<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-25</b>　多音字「鮮」與文意<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-26</b>　錯別字辨析<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-27</b>　語病與冗詞<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-29</b>　文言一詞多義「故」<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 cm-03</b>　一詞多義與語境<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 c-32</b>　多音字辨析<br>多音字組合來自多個語境，無指定篇目</p><p><b>國文 c-33</b>　論說文舉例效力<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 cm-14</b>　邏輯謬誤<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 wx-9</b>　引述異見與反駁<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 c-34</b>　新詩意象解讀<br>自編新詩，無法指定某冊詩選</p><p><b>國文 c-35</b>　古詩季節判讀<br>蘇軾贈劉景文，未找到南一六冊對應篇章</p><p><b>國文 c-38</b>　小說視角辨析<br>自編小說視角題，不能因文類就歸九下</p><p><b>國文 c-40</b>　邏輯推論：必要與充分<br>公告條件及例外的跨冊推論</p><p><b>國文 wx-7</b>　告示中的例外條件<br>公告條件及例外的跨冊推論</p><p><b>國文 c-42</b>　句子重組與脈絡<br>句序銜接屬跨冊寫作能力</p><p><b>國文 cm-05</b>　古今詞義「顏色」<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-06</b>　主旨寓意<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-11</b>　議論證據<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-12</b>　論點與情境應用<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-15</b>　跨文本比較<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-16</b>　寫作策略<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-18</b>　語氣判讀<br>反詰語氣在多冊出現</p><p><b>國文 wx-6</b>　先憂後樂的胸襟<br>岳陽樓記未見於本次對照的南一目次</p><p><b>國文 wx-8</b>　結構助詞「之」<br>醉翁亭記與赤壁賦跨篇語法辨析</p><p><b>國文 wx-10</b>　物件與人物情感<br>自編門牌故事，無課文錨點</p><p><b>國文 wx-12</b>　對偶與句式結構<br>句式對偶不等於九上對聯規則</p><p><b>國文 port-1</b>　敘事線索<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-2</b>　態度轉折<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-3</b>　跨段推論<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-4</b>　文言實詞「直」<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-5</b>　因果推論<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-6</b>　人物評價<br>渡橋自編文言題組，未對應指定篇章</p><p><b>社會 s-34</b>　外部效果（外部成本）<br>外部成本與九上資源分配相關，未核到該版明列此概念</p><p><b>社會 port-14</b>　長條圖的最大值<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-15</b>　往返人次的差額<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-16</b>　圖表推論的限制<br>交通人次圖表只考數據推讀，無特定社會科章節</p></details></details><details class="update11"><summary>v15　六王狂暴進化</summary><p>每位守關王都有全新的第三型態和專屬招式。首度降至 25% 時，答對會格擋狂暴必殺技，接下來答錯才會受傷。圖鑑可自由重播，保留原題庫及進度。</p><button type="button" class="rpg-btn navy" id="review15">觀看六王狂暴圖鑑</button></details><details class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
+      </div><div class="volume11"><div class="vol-row153"><label>🎼 配樂音量<input type="range" min="0" max="100" id="musicVol"><span class="vol-pct153" id="musicVolPct">52%</span></label><label>⚔️ 音效音量<input type="range" min="0" max="100" id="fxVol"><span class="vol-pct153" id="fxVolPct">65%</span></label><button id="mute11" type="button">全部靜音</button></div><div class="bgm-status153" id="bgmStatus153">目前曲目：大廳・星燈歸鄉（RO風）（點擊畫面後啟動）</div></div><details id="update161" open class="update11"><summary>v16.1　三角色改 UR 扭蛋（各 0.5%・50 抽保底）・鎮妖塔四項修復・怪物攻擊與灰飛煙滅特效</summary><p><strong>1. 三角色改 UR 扭蛋（已解鎖保留不回收）：</strong><strong>白玫瑰</strong>、<strong>黑玫瑰</strong>、<strong>黑武士</strong>移入「限定池・鎮妖塔（30 款）」，以<strong>特殊扭蛋券</strong>抽取，單角機率約 <strong>0.5%</strong>（合計 1.5%），獨立 <strong>50 抽保底必出任一 UR</strong>（並保留 20 抽傳說保底）；舊存檔已解鎖之角色完整保留絕不回收。</p><p><strong>2. 鎮妖塔四項修復：</strong>修復 F10 守塔寶箱按「收下寶箱」因未清除 <code>chestPending</code> 導致的卡死迴圈；連對跳層改為<strong>不跳過 5× 菁英層與 10× Boss 層</strong>；塔內英語聽力題補齊<strong>播放／慢速／顯示題稿</strong>按鈕（語音失敗自動展開題稿）；清層／答錯／開寶箱／開始與放棄皆<strong>即時同步標頭數值</strong>。</p><p><strong>3. 怪物專屬攻擊特效與擊破消散不留屍體：</strong>17 隻山海經小怪、菁英與 Boss 各具專屬攻擊特效與震屏；擊破後小怪與菁英播放<strong>灰飛煙滅</strong>（發光灰燼）或<strong>打飛走</strong>（星軌飛出），Boss 播放慢動作衝擊波加強版灰飛煙滅，演出結束徹底隱藏絕不留屍體。</p><p><strong>4. 首屏「月考強化」大按鈕：</strong>新增獨立入口選<strong>七／八／九年級、上／下學期、一／二／三次月考</strong>，自動勾選五科對應單元（可自由改勾）、題數即時顯示，<strong>80% 範圍出題＋20% 跨單元溫故</strong>；平日試題免選、模擬考維持原樣。</p><p><strong>5. 保留不變：</strong>無限鎮妖塔、扭蛋四池、<code>1,401</code> 題題庫、連擊姿勢、氣條完美大招、RO 音樂、月考不混冊、錯題本與 <code>v15.9</code> 三大修復全數保留；領地維持移除。</p></details><details id="update16" class="update11"><summary>v16　無限鎮妖塔・山海經圖鑑・特殊扭蛋券・限定池擴充・白玫瑰／黑玫瑰／黑武士</summary><p><strong>1. 無限鎮妖塔：</strong>層數無上限，每層 5 題五科輪替，越爬越難、計時越短（沿用 <code>v15.9</code> 時間戳截止制，切出網頁照倒數）；答錯掉 3 層、連對 5 題跳層（絕不跳過 10× Boss 層）、氣條滿格下題答對自動釋放大招清層！每週榜記錄本週最高層，<strong>歷史最高永久保留</strong>。</p><p><strong>2. 山海經妖怪圖鑑（17 隻）：</strong>小怪 5（畢方、九尾狐幼體、饕餮幼獸、燭龍影、相柳分身，全數專屬像素圖）、菁英 5（窮奇、混沌、檮杌、九嬰專屬圖；巴蛇待補圖以封印靈影標註）、每 10 層守塔 Boss 7（混沌獸專屬圖置於 F10 首戰；饕餮、窮奇王、燭龍、應龍、刑天、蚩尤待補圖以封印靈影標註，循環加強，絕不貼圖充數）。打贏立即解鎖圖鑑。</p><p><strong>3. 特殊扭蛋券與限定池（27 款）：</strong>每 10 層寶箱必掉特殊券（<strong>弱科層雙倍</strong>）；特殊券<strong>只能抽第 4 池「限定池（鎮妖塔）」</strong>，<strong>保底 20 抽必得傳說</strong>！限定池涵蓋 10 款真實妖怪頭像、4 款山海經大招特效、5 款登塔稱號、5 款真實妖怪隨行夥伴與 3 款新角色覺醒造型；普通券／星幣維持抽原本三池與 50 抽保底。</p><p><strong>4. 三位新角色（可選主角，不做額外自創角色）：</strong><strong>白玫瑰</strong>（治療連擊）、<strong>黑玫瑰</strong>（荊棘大招與反傷）、<strong>黑武士</strong>（居合斬暴擊）；專屬 4 姿勢像素圖與招式，限定池可抽覺醒造型光環。</p><p><strong>5. 保留與穩定修復：</strong>完整承襲 <code>v15.9</code> 三大修復（時間戳倒數、暫存回城／繼續戰鬥／放棄本場、移除殘留 <code>#modal-territories</code> 監聽防地圖空白），並保留三段戰鬥、連擊姿勢、氣條大招、擊破消散、扭蛋三池保底、月考不混冊、錯題本、<code>1,401</code> 題與 RO 配樂；佔領地維持移除。</p></details><details id="update159" class="update11"><summary>v15.9　三大問題修復：時間戳倒數防切頁暫停・暫存／繼續／放棄戰鬥・重載地圖穩健顯示</summary><p><strong>1. 切出網頁不暫停倒數：</strong>戰鬥計時改為<strong>時間戳截止制（<code>qDeadlineMs</code>）</strong>，不再於 <code>document.hidden</code> 時停表；切回分頁／視窗立即重算真實剩餘秒數，逾時判定為逾時、<strong>扣 10 HP 並進入觀念確認</strong>（同題鎖定只扣一次）。</p><p><strong>2. 暫存回城／繼續戰鬥與放棄本場：</strong>解除動畫旗標卡死（<code>isPlaying</code>／<code>BossPhase.busy</code>）造成的按鈕無反應，並於暫存列與戰鬥畫面皆提供<strong>「放棄這場戰鬥」</strong>（兩段式點擊確認、不卡訂正迴圈），可清除卡死暫存且保留等級、星幣、收集與錯題本。</p><p><strong>3. 重載地圖不空白（舊存檔完整相容）：</strong>啟動改判斷 <code>document.readyState</code> 確保必執行 <code>init()</code>，過濾舊存檔歷史列異常值、以 <code>safeTown13</code> 防護未知關卡 ID，並保護 <code>renderHub()</code> 絕不因單一異常紀錄阻斷地圖渲染；不刪除任何存檔。</p><div style="font-size:12px;font-weight:700;margin-top:6px;">試聽各場景配樂（點擊啟動音訊）：</div><div class="audition153" id="bgmAudition153"><button type="button" data-audition="map">大廳歸鄉 (98s)</button><button type="button" data-audition="shop">商店吉他口琴</button><button type="button" data-audition="mob">小怪跳弓木管</button><button type="button" data-audition="elite">菁英顫音銅管</button><button type="button" data-audition="boss">BOSS交響搖滾</button><button type="button" data-audition="boss_rage">半血升調狂暴</button><button type="button" data-audition="win">勝利凱旋弦樂</button><button type="button" data-audition="fail">失敗鋼琴低迴</button><button type="button" data-audition="mock">模擬考柔琴</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">試聽音效：</div><div class="sfx-row153" id="sfxAudition153"><button type="button" data-sfx="swing">揮擊</button><button type="button" data-sfx="hit">命中</button><button type="button" data-sfx="crit">暴擊</button><button type="button" data-sfx="break">破防</button><button type="button" data-sfx="ko">擊破</button><button type="button" data-sfx="level">升級</button><button type="button" data-sfx="capture">佔領</button><button type="button" data-sfx="gacha">扭蛋</button><button type="button" data-sfx="gacha_ssr">SSR大獎</button></div><div style="font-size:12px;font-weight:700;margin-top:6px;">預覽擊破演出：</div><div class="sfx-row153" id="koDemo154"><button type="button" data-ko-demo="ash">灰飛煙滅</button><button type="button" data-ko-demo="launch">打飛走</button><button type="button" data-ko-demo="boss">BOSS加強版</button></div><div class="ko-demo-box154" id="koDemoBox154"><div class="ko-demo-dummy154" id="koDemoDummy154">敵</div></div></details><details id="update158" class="update11"><summary>v15.8　扭蛋擴充（頭像＋技能特效）・50 抽保底碎片・移除佔領地</summary><p><strong>1. 移除佔領地（保留所有星幣／等級／存檔）：</strong>移除領地駐守入口、插旗、奪地戰、駐守領獎、佔領榜與首頁／結算佔地文字，地圖據點改為純淨城堡關卡；既有星幣、等級、角色與已領獎勵全部保留不追回。</p><p><strong>2. 頭像池（22 款）與技能特效池（12 款）：</strong>新增五科守護者、六 Boss Q 版、連擊姿勢與限定金框頭像（稀有度：<strong>普通／稀有／史詩／傳說</strong>），裝備後大廳、戰鬥與排行榜同步顯示！技能特效池含大招皮膚（<strong>火焰拳／雷電槍／星燈爆裂／冰霜斬</strong>）、連擊刀光顏色與擊破消散特效，裝備後下一題戰鬥立刻生效。</p><p><strong>3. 保底、碎片與收集冊：</strong><strong>50 抽必出史詩以上</strong>（抽出即重置保底）；重複轉扭蛋碎片（普通 +2／稀有 +5／史詩 +12／傳說 +30），可於碎片商店兌換限定金框頭像與特效；收集冊支援「全部／缺件／已擁有」篩選。</p><p><strong>4. 學習綁定與防沉迷：</strong>每日首抽免費、連續登入送抽獎券、五科全打送<strong>十連券</strong>、今日弱科答對機率掉券（日上限 3）、完美大招結算必掉<strong>限定券</strong>；抽卡附金光與<strong>傳說全屏特效</strong>。每日抽卡上限 <strong>30 抽</strong>（20 抽溫馨提醒），純學習獎勵、不賣真錢。</p></details><details id="update157" class="update11"><summary>v15.7　連擊姿勢進化・格鬥天王氣條・完美大招（一般連擊 ≤ 0.8s／大招 ≤ 1.5s）</summary><p><strong>1. 連擊姿勢逐段變化（不重複上一擊）：</strong>連 1 普通揮擊 → 連 2 二段連打（左揮接右揮）→ 連 3 三段連打加突進 → 連 4 以上騰空連打（螺旋／雙閃／流星三式輪替，絕不重複上一擊姿勢），一般連擊全程 <strong>≤ 0.8 秒</strong>。</p><p><strong>2. 連擊特效與常駐連擊數：</strong>畫面中央大字顯示「<strong>2連擊！</strong>」「<strong>3連擊！</strong>」逐級放大，搭配刀光殘影、命中火花與<strong>打擊音階梯上升</strong>；英雄血條旁常駐連擊徽章，<strong>答錯碎裂歸零</strong>。</p><p><strong>3. 格鬥天王式氣條與完美大招：</strong>答對累積氣條（連擊加倍：連 1 +22、連 2 +28、連 3 +34、連 4+ +40）、答錯扣氣 <strong>-25%</strong>；氣滿閃爍提示「<strong>大招就緒</strong>」。氣滿後下一題答對（場上有存活敵人）自動釋放大招（全屏切入特效、專屬 <code>tier4</code> 大招姿勢、傷害爆字、敵人加強版消散不留屍體，全程 <strong>≤ 1.5 秒可跳過</strong>）；若整場<strong>零失誤</strong>則升級為「<strong>完美大招</strong>」（加慢動作＋強震屏，結算標記完美達成）。</p><p style="font-size:12px;color:#475569;margin:4px 0;">完整保留：1,401 題庫、三段戰鬥、擊破完全消散（無屍體）、連對提早擊破、RO 風配樂、佔領排行榜與月考不混冊。</p></details><details id="update156" class="update11"><summary>v15.6　擊破完全消失不留屍體・連對提早擊破說明校正・王國城堡地名翻新</summary><p><strong>1. 擊破後完全消失（絕不留屍體／灰階圖）：</strong>小怪／菁英／BOSS 血量歸零後立刻播放擊破演出（<strong>灰飛煙滅</strong>或<strong>打飛走</strong>，BOSS 加強版含<strong>慢動作聚光＋三重衝擊波＋金色灰燼消散</strong>，全程 ≤ 1.2 秒可跳過）。演出結束即以 <code>.is-vanished</code> 徹底隱藏敵人本體、陰影與懸賞牌，不留倒地屍體、也不會因重繪或換題跳回屍體圖；下一段敵人登場時正常現身。</p><p><strong>2. 連對提早擊破規則校正（與實際程式一致）：</strong>小怪段連對 <strong>3 題</strong>、菁英段連對 <strong>3 題</strong>觸發「連對提早擊破」加獎（小怪 +20 經驗／+1 星幣、菁英 +30 經驗／+2 星幣；答錯歸零；<strong>BOSS 段不提早</strong>）。一般三題波次累計命中 2 題即血量歸零並立刻消散不留屍體，第 3 題連對發放提早擊破獎勵並銜接下一段；剩餘題目仍照常計分。</p><p><strong>3. 九大據點全面翻新為王國城堡風格：</strong>「彰化星燈遠征隊」更名「<strong>嘟讀會考</strong>」，九大據點與相關稱號改採奇幻城堡命名（火焰山、燈塔守望堡、枯松澗、盤絲洞、獅駝嶺、小雷音寺、翡翠高地堡、聖火神殿堡、靈山；「彰化王」改為「<strong>王城霸主</strong>」）。<strong>保留全部既有存檔 ID、1,401 題庫（含地理題原題）、RO 風音樂、三段戰鬥、佔領、排行榜與月考不混冊設定。</strong></p></details><details id="update155" class="update11"><summary>v15.5　RO風溫暖懷舊配樂・交響搖滾 BOSS（學風格不抄曲）</summary><p><strong>1. 大廳「星燈歸鄉」（F 大調・98.2 秒循環）：</strong>以 100% 原創、可哼唱的 <code>HOME_A</code> 主題動機貫穿大廳、勝利凱旋弦樂與失敗黃昏鋼琴。採 A-B-A'-Bridge-Coda 結構，結合<strong>力度感＋延音踏板鋼琴（含非諧波泛音與擊鎚雜訊）、5.2Hz 延遲揉弦弦樂群、木管對答、豎琴琶音與輕柔撥弦</strong>。</p><p><strong>2. 全場景個性編曲：</strong>商店市集（<strong>原音吉他＋口琴感簧片主奏</strong>）、小怪戰（<strong>輕快弦樂跳弓 spiccato＋木管＋輕鼓不吵</strong>）、菁英戰（<strong>緊張弦樂顫音 tremolo＋銅管短句</strong>）、BOSS 戰（<strong>交響＋過載電吉他搖滾</strong>，半血升調 +3 半音、162 BPM 雙踏全齊奏）、勝利（<strong>溫暖凱旋弦樂變奏</strong>）、失敗（<strong>低迴鋼琴</strong>）、模擬考（<strong>專注柔琴</strong>）。零 8-bit 方波。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，盡力透過揉弦、擊鎚與泛音貼近真實樂器質感，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update154" class="update11"><summary>v15.4　熱血動漫搖滾配樂・專屬主題動機・擊破演出・連對提早擊破</summary><p><strong>1. 專屬「彰化星燈」熱血動漫搖滾配樂（StarScore v15.4）：</strong>全面告別復古遊戲感！以原創 8 音主題動機（<code>[0,4,3,2,4,7,6,4]</code>）貫穿大廳、小怪、菁英、BOSS、覺醒、勝利與失敗。編制改採<strong>真空管過載電吉他 riff／主奏、合成器貝斯與現代鼓組（大鼓／小鼓／hi-hat／筒鼓／銅鈸）</strong>，弦樂與銅管退居磅礡鋪底不主導；半血覺醒升調 +3 半音、加速至 <strong>168 BPM 並啟動雙踏大鼓</strong>＋合唱吶喊墊！7 首循環曲皆 ≥ 60 秒且具 A-B-A 段落變化，零復古 8-bit 方波。</p><p><strong>2. 敵人擊破演出（≤ 1.2 秒・可點畫面跳過）：</strong>小怪／菁英輪替<strong>「灰飛煙滅」（粒子灰燼消散）</strong>或<strong>「打飛走」（旋轉噴射＋彗星拖尾）</strong>；BOSS 擊破為加強版（<strong>慢動作聚光＋雙重衝擊波＋大量金色灰飛煙滅</strong>）。</p><p><strong>3. 連對提早擊破：</strong>小怪段連對 3 題提早擊破進菁英、菁英段連對 3 題提早擊破進 BOSS（剩餘題目照常計分，結算加發提早擊破獎勵；答錯歸零；BOSS 段不提早）。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，使用過載塑形與現代鼓組合成，但<strong>不等同真人樂團錄音或取樣庫</strong>。</p></details><details id="update153" class="update11"><summary>v15.3　原創交響配樂・動態混音・打擊音效重製</summary><p><strong>1. 全原創 Web Audio 交響合成引擎：</strong>導入立體聲合成音樂廳殘響（ConvolverNode IR ~2.2s）、動態壓縮限制器與左右聲像擺位，含弦樂分部（小提琴 I/II、中提琴、大提琴、低音提琴）、銅管（法國號／小號／低音銅管）、木管（長笛／雙簧管）、合唱墊（Aah/Ooh 雙共振峰）、豎琴、鋼琴與定音鼓／大鼓／小鼓／鈸。完全原創旋律，未使用任何有版權音樂。</p><p><strong>2. 九大獨立場景曲目（循環曲皆 ≥ 60 秒・A-B-A' 段落變化）：</strong>大廳（70.0s）、小怪撥弦（61.9s）、菁英銅管低音（65.5s）、首領全交響（70.6s）、半血覺醒升調 +3 半音加速至 152 BPM 齊奏（63.2s）、商店豎琴（65.5s）、模擬考專注鋼琴（63.2s），以及勝利銅管凱旋／失敗低弦下行單次樂章。</p><p><strong>3. 動態混音與音效重製：</strong>Combo 連對逐層疊加（+1 層）、答錯逐層抽掉（-1 層）；BOSS 殘血（≤25%／第三型態）與玩家危急（≤32%）觸發心跳鼓；重製揮擊、命中、暴擊、破防、擊破、升級、佔領與扭蛋等 18 種音效。英聽播放自動將配樂降至 12%，音量與靜音記憶於本機。保留全部 1,401 題庫與所有既有系統。</p><p style="font-size:12px;color:#475569;margin:4px 0;"><strong>合成說明：</strong>此引擎為純瀏覽器 Web Audio API 即時合成，層次與空間感大幅優於單音循環，但<strong>不等同真人錄製交響樂團音源取樣庫</strong>。</p></details><details id="quota17" class="update11"><summary>v15.2　逐題校訂與月考範圍</summary><p>複核新增 304 題。278 題留原冊，7 題改冊，19 題僅供跨冊複習。全庫 1,401 題，月考可抽 1287 題。</p><table style="width:100%;font-size:12px;text-align:center;border-collapse:collapse"><thead><tr><th>科目</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>月考</th><th>跨冊</th></tr></thead><tbody><tr><th>國文</th><td style="padding:3px 0;">32</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">32</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">27</td><td style="padding:3px 0;">170</td><td style="padding:3px 0;">57</td></tr><tr><th>英文</th><td style="padding:3px 0;">36</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">38</td><td style="padding:3px 0;">36</td><td style="padding:3px 0;">53</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">19</td><td style="padding:3px 0;">218</td><td style="padding:3px 0;">32</td></tr><tr><th>數學</th><td style="padding:3px 0;">96</td><td style="padding:3px 0;">106</td><td style="padding:3px 0;">97</td><td style="padding:3px 0;">99</td><td style="padding:3px 0;">107</td><td style="padding:3px 0;">95</td><td style="padding:3px 0;">600</td><td style="padding:3px 0;">6</td></tr><tr><th>社會</th><td style="padding:3px 0;">24</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">29</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">14</td><td style="padding:3px 0;color:#a52a18;font-weight:bold;background:#ffe0cf">146</td><td style="padding:3px 0;">15</td></tr><tr><th>自然</th><td style="padding:3px 0;">25</td><td style="padding:3px 0;">23</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">28</td><td style="padding:3px 0;">26</td><td style="padding:3px 0;">25</td><td style="padding:3px 0;">153</td><td style="padding:3px 0;">4</td></tr></tbody></table><p>英文九下差 1 題。社會合計差 4 題，九下差 6 題。補充內容不列入配額。上冊比對 115 學年、下冊比對 114 學年公開對照表，實際範圍依老師公告。</p><details><summary>本次保留跨冊的 19 題</summary><p>p16-en-6-0-0｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-1｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-2｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-en-6-0-3｜enough 的位置與用法<br>南一九下公開進度列 too…to 和 so…that，無足夠依據認定 enough 也在本冊月考。</p><p>p16-so-6-15-0｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-1｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-2｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-15-3｜公民・國際社會的參與<br>九下有國際參與，但未確認須區分聯合國四機關的條文與職權。</p><p>p16-so-6-18-1｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-2｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-18-3｜歷史・現代國家的建立<br>九下有美國建國史，未確認須記憶美國憲法條次。</p><p>p16-so-6-19-0｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-1｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-2｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-so-6-19-3｜歷史・戰後國際秩序<br>二戰與戰後秩序的延伸史實，未確認該版要求辨識文件及確切年份。</p><p>p16-sc-2-5-0｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-1｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-2｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p><p>p16-sc-2-5-3｜生物・演化與選擇<br>七下對照表將演化學說列為補充；整組保留跨冊，避免把天擇與人擇當作指定範圍。</p></details></details><details class="update11" id="quota16"><summary>v15.1　舊版統計（歷史紀錄）</summary><p>月考池 980 → 1306 題。117 題中 22 題對應到單冊，剩下 95 題僅供跨冊複習。新增國文 144、社會 80、自然 76、英文 4 題，數學未新增。全庫 1401 題。</p><div style="overflow:auto"><table style="width:100%;min-width:290px;text-align:center;font-size:clamp(10px,2.7vw,12px);border-collapse:collapse;white-space:nowrap"><thead><tr><th>科目</th><th>階段</th><th>七上</th><th>七下</th><th>八上</th><th>八下</th><th>九上</th><th>九下</th><th>合計</th><th>未定</th></tr></thead><tbody><tr style="background:#f4f6fc;color:#152949"><td>國文</td><td>補前</td><td>4</td><td>1</td><td>2</td><td>6</td><td>2</td><td>3</td><td>18</td><td>65</td></tr><tr style="background:#d6f4e8;color:#152949"><td>國文</td><td>補後</td><td>32</td><td>25</td><td>28</td><td>32</td><td>26</td><td>27</td><td>170</td><td>57</td></tr><tr style="background:#f4f6fc;color:#152949"><td>英文</td><td>補前</td><td>36</td><td>36</td><td>33</td><td>29</td><td>52</td><td>19</td><td>205</td><td>41</td></tr><tr style="background:#d6f4e8;color:#152949"><td>英文</td><td>補後</td><td>36</td><td>36</td><td>38</td><td>36</td><td>53</td><td>23</td><td>222</td><td>28</td></tr><tr style="background:#f4f6fc;color:#152949"><td>數學</td><td>補前</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#d6f4e8;color:#152949"><td>數學</td><td>補後</td><td>96</td><td>106</td><td>97</td><td>99</td><td>107</td><td>95</td><td>600</td><td>6</td></tr><tr style="background:#f4f6fc;color:#152949"><td>社會</td><td>補前</td><td>16</td><td>9</td><td>14</td><td>5</td><td>28</td><td>4</td><td>76</td><td>5</td></tr><tr style="background:#d6f4e8;color:#152949"><td>社會</td><td>補後</td><td>28</td><td>25</td><td>26</td><td>25</td><td>28</td><td>25</td><td>157</td><td>4</td></tr><tr style="background:#f4f6fc;color:#152949"><td>自然</td><td>補前</td><td>13</td><td>7</td><td>18</td><td>11</td><td>19</td><td>13</td><td>81</td><td>0</td></tr><tr style="background:#d6f4e8;color:#152949"><td>自然</td><td>補後</td><td>25</td><td>27</td><td>26</td><td>27</td><td>27</td><td>25</td><td>157</td><td>0</td></tr></tbody></table></div><p>合計只計可抽取的月考題。每科至少 150 題、各冊至少 20 題。新題均為自編，解析附取材依據。國文及社會上冊依 115 學年、下冊參照 114 學年公開對照表，實際段考以校方公告為準。</p><details><summary>跨冊保留清單（95 題）</summary><p><b>英文 e-05</b>　公告時間判讀<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-06</b>　公告細節查證<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-07</b>　條件句與替代方案<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-08</b>　辨別事實與意見<br>自編公告題組，時間、攜帶物品及備案跨課，未指定課次</p><p><b>英文 e-09</b>　聽力位置與時態轉折<br>自編聽力兼考過去與現在方位，無對應課文</p><p><b>英文 e-10</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-19</b>　聽力時間與關鍵字 next<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-31</b>　聽力計畫變更<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 port-12</b>　聽力・到達時間<br>一般聽力時間題，須分辨轉折或延誤，跨冊重現</p><p><b>英文 e-16</b>　辨別事實與意見<br>判別事實與意見屬跨冊閱讀策略</p><p><b>英文 e-21</b>　海報與時刻表綜合判讀<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-22</b>　推論條件與限制<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-23</b>　主旨與對象判斷<br>活動海報整組需跨欄推理，無特定課次</p><p><b>英文 e-24</b>　長篇書信事件排序<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-25</b>　時間推論<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-26</b>　代名詞指涉與態度<br>書信題組兼有時序、計時和指涉，保留整組</p><p><b>英文 e-27</b>　聽力數字與價格<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 em-04</b>　英聽價格計算<br>聽力搭配價差計算，不能單憑數字定冊</p><p><b>英文 e-30</b>　聽力偏好與轉折<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 e-32</b>　聽力建議與回應<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-16</b>　英聽條件推論<br>自編對話依偏好或建議推論，無單一目標句型</p><p><b>英文 em-11</b>　公告資訊判讀<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 em-12</b>　閱讀推論<br>公告及優惠閱讀依情境推理，並非單考連接詞</p><p><b>英文 port-8</b>　閱讀因果<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-9</b>　條件與期限<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-10</b>　觀點比較<br>工具圖書館長文整組需跨段整合與比較</p><p><b>英文 port-11</b>　聽力・會合地點<br>集合地點僅考大門位置，未涉及路線指引</p><p><b>英文 port-13</b>　聽力・購物目的<br>購物目的聽力，無特定課節錨點</p><p><b>數學 plus-215</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-323</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-431</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-539</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 plus-647</b>　平面圖形面積<br>梯形面積為國小先備知識，未測康軒國中特定單元</p><p><b>數學 port-31</b>　無條件進位與最低運費<br>整數除法、進位與運費的跨年級應用</p><p><b>國文 c-01</b>　轉折與文意主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-14</b>　轉折句判讀<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 cm-09</b>　句子主旨<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 port-7</b>　文意轉折<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 wx-11</b>　同一事件的兩面性<br>現代短句的主旨與轉折，可出現於多冊</p><p><b>國文 c-02</b>　論證與對比手法<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-10</b>　比較兩段觀點差異<br>對比論證與課文主題相似，但無法證明對應指定單元</p><p><b>國文 c-03</b>　譬喻的喻體與本體<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 cm-02</b>　修辭判讀<br>通用譬喻或擬人，無指定教材篇目</p><p><b>國文 c-05</b>　成語語境誤用辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 cm-01</b>　成語用字辨析<br>成語字形或用法不限定特定一冊</p><p><b>國文 wx-13</b>　成語「言簡意賅」<br>成語字形或用法不限定特定一冊</p><p><b>國文 c-06</b>　短文推論與證據<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-07</b>　人物態度轉變<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-08</b>　寓意延伸<br>燈籠師徒自編題組，未對應課文</p><p><b>國文 c-15</b>　文言實詞與文意理解<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-16</b>　文言對話與人物觀點<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-17</b>　文言時間詞與語境<br>鑄鐘自編文言題組，考句意、人物及時間</p><p><b>國文 c-18</b>　議論文論點判讀<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-19</b>　詞句深層含義<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-20</b>　寫作策略與結構<br>慢讀自編論說題組，策略跨冊</p><p><b>國文 c-21</b>　感官摹寫與景物<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-22</b>　人物情懷推論<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-23</b>　修辭辨識：聽覺與嗅覺<br>蚵田自編散文，景物摹寫與情感跨篇</p><p><b>國文 c-24</b>　文言寓意比較<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-25</b>　多音字「鮮」與文意<br>雙井寓言自編，鮮字與主旨不足以定冊</p><p><b>國文 c-26</b>　錯別字辨析<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-27</b>　語病與冗詞<br>通用校對與語句修改，無特定單元</p><p><b>國文 c-29</b>　文言一詞多義「故」<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 cm-03</b>　一詞多義與語境<br>跨作品實詞辨析，無單一課文範圍</p><p><b>國文 c-32</b>　多音字辨析<br>多音字組合來自多個語境，無指定篇目</p><p><b>國文 c-33</b>　論說文舉例效力<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 cm-14</b>　邏輯謬誤<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 wx-9</b>　引述異見與反駁<br>判斷證據、論證或反駁屬跨冊策略</p><p><b>國文 c-34</b>　新詩意象解讀<br>自編新詩，無法指定某冊詩選</p><p><b>國文 c-35</b>　古詩季節判讀<br>蘇軾贈劉景文，未找到南一六冊對應篇章</p><p><b>國文 c-38</b>　小說視角辨析<br>自編小說視角題，不能因文類就歸九下</p><p><b>國文 c-40</b>　邏輯推論：必要與充分<br>公告條件及例外的跨冊推論</p><p><b>國文 wx-7</b>　告示中的例外條件<br>公告條件及例外的跨冊推論</p><p><b>國文 c-42</b>　句子重組與脈絡<br>句序銜接屬跨冊寫作能力</p><p><b>國文 cm-05</b>　古今詞義「顏色」<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-06</b>　主旨寓意<br>疑鄰竊斧並未對應本次核對到的選文</p><p><b>國文 cm-11</b>　議論證據<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-12</b>　論點與情境應用<br>多工與切換成本自編文章，非課內指定選文</p><p><b>國文 cm-15</b>　跨文本比較<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-16</b>　寫作策略<br>論語跨文比較，引用章節不在已核對的七上三章</p><p><b>國文 cm-18</b>　語氣判讀<br>反詰語氣在多冊出現</p><p><b>國文 wx-6</b>　先憂後樂的胸襟<br>岳陽樓記未見於本次對照的南一目次</p><p><b>國文 wx-8</b>　結構助詞「之」<br>醉翁亭記與赤壁賦跨篇語法辨析</p><p><b>國文 wx-10</b>　物件與人物情感<br>自編門牌故事，無課文錨點</p><p><b>國文 wx-12</b>　對偶與句式結構<br>句式對偶不等於九上對聯規則</p><p><b>國文 port-1</b>　敘事線索<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-2</b>　態度轉折<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-3</b>　跨段推論<br>市場地圖自編題組，敘事情節跨冊</p><p><b>國文 port-4</b>　文言實詞「直」<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-5</b>　因果推論<br>渡橋自編文言題組，未對應指定篇章</p><p><b>國文 port-6</b>　人物評價<br>渡橋自編文言題組，未對應指定篇章</p><p><b>社會 s-34</b>　外部效果（外部成本）<br>外部成本與九上資源分配相關，未核到該版明列此概念</p><p><b>社會 port-14</b>　長條圖的最大值<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-15</b>　往返人次的差額<br>交通人次圖表只考數據推讀，無特定社會科章節</p><p><b>社會 port-16</b>　圖表推論的限制<br>交通人次圖表只考數據推讀，無特定社會科章節</p></details></details><details class="update11"><summary>v15　六王狂暴進化</summary><p>每位守關王都有全新的第三型態和專屬招式。首度降至 25% 時，答對會格擋狂暴必殺技，接下來答錯才會受傷。圖鑑可自由重播，保留原題庫及進度。</p><button type="button" class="rpg-btn navy" id="review15">觀看六王狂暴圖鑑</button></details><details class="update11"><summary>v14 更新內容</summary><p>答案掃描 1,097 題，每題測 24 種排列。原題答案改動 0 題。修正續戰重排和首答計分顯示。</p><p>單元、概念或版本修訂 1057 題，其中冊次異動 244 題。自編・冊次未定 117 題僅供跨冊複習。外部原題核實 0 題，舊題改標自編 1087 題，保留可追溯自編 10 題。另標文學素材 14 題。</p><p>調整難度 696 題，補易錯解說 627 題。月考限定選冊，51 題英聽內建音檔。</p></details><details class="update11"><summary>v13 更新內容</summary><p>舊戰鬥補判據點，無法判定可重打。守關王依序在 50% 覺醒、25% 狂暴。結算顯示同科倍率與實領。英聽失敗自動展開題稿。新增 10 題、題源與單元統計。</p></details><details class="update11"><summary>v12 更新紀錄</summary><strong>1. 彰化九大佔領據點：</strong>新增王功漁港、員林百果山、北斗奠安宮與稀有據點（扇形車庫／八卦山），支援 24 小時保護、每日駐守答題領星幣（連守 3 天 ×2／7 天 ×3）、裝備碎片、領地星稱號商店、5 據點寶箱與佔滿「彰化王」。<br><strong>2. 排行榜與非同步對戰：</strong>新增五科分榜、總榜與弱科進步榜（每週重置並設週冠軍），可用「挑戰碼」分享進榜，或發起五科混題「非同步戰帖碼」比正確率與速度；預留輕帳號（暱稱＋PIN）雲端接口。<br><strong>3. 智慧題目調度防重複：</strong>14 天內同一題不重複、每場混題型、依概念正確率動態升降難度、依 18 週進度解鎖新題包，對戰與佔地使用獨立題池。<br><strong>4. 月考加強與多玩家存檔：</strong>可切換「會考總複習（跨冊）／月考加強」，指定考科、版本、冊別與月考日期（80% 範圍內＋20% 舊複習，考前 3 天自動錯題總複習）；支援多玩家獨立存檔切換。<br><strong>5. 校正項目：</strong>刷同科第 3 場起經驗減半進場即時提示且全場生效；多層連擊配樂、Boss 半血轉調加速、hit-stop 頓幀／震屏／粒子／傷害跳字全面強化。<br><small style="color:#64748b;">沿用 v11 三段戰鬥、四選一訂正、聽力文字備援與 1087 題庫相容機制。</small></details>
       <label class="toggle-row">
-        <span>🏴‍☠️ 海上餐廳使用上傳概念圖（魯夫與夥伴）</span>
+        <span>🏴‍☠️ 海上餐廳使用上傳概念圖（孫悟空與夥伴）</span>
         <input type="checkbox" id="opt-use-concept" checked />
       </label>
       <label class="toggle-row">
@@ -5593,15 +5593,15 @@ window.GAME_DATA = {
       subjectLabel: "英文挑戰",
       publisher: "南一",
       townName: "東海・巴拉蒂海上餐廳",
-      bossName: "克利克提督",
+      bossName: "牛魔王",
       chapterLabel: "東海篇｜南一・港口告示與基礎句型",
-      desc: "克利克海賊艦隊突襲巴拉蒂海上餐廳！魯夫、索隆、娜美、香吉士與喬巴並肩迎戰，用英文擊破大戰槍與黃金甲！",
-      victoryLine: "「巴拉蒂守住了！香吉士端出滿滿慶功肉宴，朝下一座島航行！」",
-      defeatLine: "「還沒輸！重整旗鼓，記住關鍵文法，下次再把克利克轟飛！」",
+      desc: "牛魔王海賊艦隊突襲巴拉蒂海上餐廳！孫悟空、沙悟淨、小白龍、豬八戒與唐三藏並肩迎戰，用英文擊破大戰槍與黃金甲！",
+      victoryLine: "「巴拉蒂守住了！豬八戒端出滿滿慶功肉宴，朝下一座島航行！」",
+      defeatLine: "「還沒輸！重整旗鼓，記住關鍵文法，下次再把牛魔王轟飛！」",
       bg: window.IMGS["assets/fangyuan_user_scene.jpg"],
       altBg: window.IMGS["assets/fangyuan_bg.jpg"],
       avatar: window.IMGS["assets/crab_user_avatar.jpg"],
-      heroName: "魯夫",
+      heroName: "孫悟空",
       heroAvatar: window.IMGS["assets/luffy_avatar.jpg"],
       mapPos: { x: 18, y: 74 },
       open: true,
@@ -5614,10 +5614,10 @@ window.GAME_DATA = {
       subjectLabel: "數學挑戰",
       publisher: "康軒",
       townName: "水之七島・海上列車",
-      bossName: "羅布・路基",
+      bossName: "紅孩兒",
       chapterLabel: "司法島篇｜康軒・列式、三心與幾何推理",
-      desc: "海上列車軌道前攔著 CP9 最強特工羅布・路基！計算票價、破解三心與幾何角度，以二檔速度衝破六式！",
-      victoryLine: "「路基倒下了！海上列車全速前進，大家繼續朝偉大航道邁進！」",
+      desc: "海上列車軌道前攔著 CP9 最強特工紅孩兒！計算票價、破解三心與幾何角度，以筋斗雲速度衝破六式！",
+      victoryLine: "「紅孩兒倒下了！海上列車全速前進，大家繼續朝偉大航道邁進！」",
       defeatLine: "「六式很強，但把式子列對就能看穿破綻，再試一次！」",
       bg: window.IMGS["assets/roundhouse_bg.jpg"],
       avatar: window.IMGS["assets/ox_avatar.jpg"],
@@ -5631,11 +5631,11 @@ window.GAME_DATA = {
       subjectLabel: "國文挑戰",
       publisher: "南一",
       townName: "阿拉巴斯坦・沙城古街",
-      bossName: "沙・克洛克達爾",
+      bossName: "蜘蛛精",
       chapterLabel: "阿拉巴斯坦篇｜南一・論證對比與文言線索",
-      desc: "砂之王國古街被巴洛克華克社長克洛克達爾的砂嵐籠罩！找出短文轉折與證據，破解沙沙果實的陰謀！",
+      desc: "砂之王國古街被巴洛克華克社長蜘蛛精的砂嵐籠罩！找出短文轉折與證據，破解沙沙果實的陰謀！",
       victoryLine: "「砂嵐散去，降下了久違的雨水！古街燈籠重新點亮！」",
-      defeatLine: "「別被沙塵迷惑，圈出轉折詞與原文證據就能反擊克洛克達爾！」",
+      defeatLine: "「別被沙塵迷惑，圈出轉折詞與原文證據就能反擊蜘蛛精！」",
       bg: window.IMGS["assets/lukang_bg.jpg"],
       avatar: window.IMGS["assets/lion_avatar.jpg"],
       mapPos: { x: 35, y: 52 },
@@ -5648,11 +5648,11 @@ window.GAME_DATA = {
       subjectLabel: "社會挑戰",
       publisher: "南一",
       townName: "空島・黃金蒸汽市集",
-      bossName: "神・艾涅爾",
+      bossName: "金翅大鵬",
       chapterLabel: "空島篇｜南一・地圖史料、革命與經濟支付",
-      desc: "自稱「神」的艾涅爾盤據空島蒸汽鐵道，威脅黃金市集！看懂地圖比例、歷史因果與支付機制，敲響黃金鐘！",
-      victoryLine: "「黃金鐘響徹藍海！艾涅爾的方舟箴言墜落，航路重新接通！」",
-      defeatLine: "「橡膠不怕雷電！冷靜比對年代、因果與選項證據再戰！」",
+      desc: "自稱「神」的金翅大鵬盤據空島蒸汽鐵道，威脅黃金市集！看懂地圖比例、歷史因果與支付機制，敲響黃金鐘！",
+      victoryLine: "「黃金鐘響徹藍海！金翅大鵬的方舟箴言墜落，航路重新接通！」",
+      defeatLine: "「金箍不怕雷電！冷靜比對年代、因果與選項證據再戰！」",
       bg: window.IMGS["assets/xihu_bg.jpg"],
       avatar: window.IMGS["assets/conductor_avatar.jpg"],
       mapPos: { x: 63, y: 46 },
@@ -5665,11 +5665,11 @@ window.GAME_DATA = {
       subjectLabel: "自然挑戰",
       publisher: "南一",
       townName: "德雷斯羅薩・花田鬥技場",
-      bossName: "多佛朗明哥",
+      bossName: "黃眉大王",
       chapterLabel: "德雷斯羅薩篇｜南一・板塊、天文與實驗變因",
-      desc: "七武海多佛朗明哥用線線果實封鎖了花田與溫室！掌握地軸四季、日月食與實驗變因，揮出四檔轟破鳥籠！",
-      victoryLine: "「鳥籠消散了！花田重新盛開，大家高舉草帽歡呼！」",
-      defeatLine: "「看清楚操縱變因與圖表單位，就能剪斷多佛朗明哥的操控線！」",
+      desc: "七武海黃眉大王用線線果實封鎖了花田與溫室！掌握地軸四季、日月食與實驗變因，揮出大鬧天宮轟破鳥籠！",
+      victoryLine: "「鳥籠消散了！花田重新盛開，大家高舉取經歡呼！」",
+      defeatLine: "「看清楚操縱變因與圖表單位，就能剪斷黃眉大王的操控線！」",
       bg: window.IMGS["assets/tianwei_bg.jpg"],
       avatar: window.IMGS["assets/bee_avatar.jpg"],
       mapPos: { x: 74, y: 73 },
@@ -5682,10 +5682,10 @@ window.GAME_DATA = {
       subjectLabel: "五科終章",
       publisher: "四皇決戰",
       townName: "和之國・鬼島決戰",
-      bossName: "百獸・凱多",
+      bossName: "如來考驗",
       chapterLabel: "終章｜集齊五盞星燈，每科各出 2 題",
-      desc: "擊敗前五關 BOSS 集齊五枚信標，登上鬼島決戰四皇「百獸・凱多」！用五科全實力揮出五檔猿神槍！",
-      victoryLine: "「凱多倒下了！鬼島黎明升起，星燈王城與新世界同時綻放光芒！」",
+      desc: "擊敗前五關 BOSS 集齊五枚信標，登上鬼島決戰四皇「如來考驗」！用五科全實力揮出齊天大聖猿神槍！",
+      victoryLine: "「如來考驗倒下了！鬼島黎明升起，星燈王城與新世界同時綻放光芒！」",
       defeatLine: "「四皇的雷鳴八卦威力驚人！回顧五科錯題本，下次必定奪勝！」",
       bg: window.IMGS["assets/baguashan_bg.jpg"],
       avatar: window.IMGS["assets/guardian_avatar.jpg"],
@@ -5696,49 +5696,49 @@ window.GAME_DATA = {
     }
   ],
 
-  /* 18 週完整海賊王劇情 BOSS 遠征路線（對齊 18 週會考計畫） */
+  /* 18 週完整取經人劇情 BOSS 遠征路線（對齊 18 週會考計畫） */
   bossSaga: [
     // 東海篇 (6 位，第 1–6 週)
     { id: "b01", week: 1, saga: "東海篇", name: "亞爾麗塔", arc: "出海首戰", subject: "english", townId: "fangyuan",
-      story: "在航行初期因欺壓克比，被魯夫以一記「橡膠槍」輕鬆擊飛。", luffyMove: "橡膠槍！", bossMove: "金棒重擊！" },
+      story: "在航行初期因欺壓克比，被孫悟空以一記「金箍槍」輕鬆擊飛。", luffyMove: "金箍槍！", bossMove: "金棒重擊！" },
     { id: "b02", week: 2, saga: "東海篇", name: "斧手蒙卡", arc: "謝爾茲鎮篇", subject: "math", townId: "roundhouse",
-      story: "利用海軍職權欺壓百姓的腐敗上校，被魯夫與索隆聯手擊敗。", luffyMove: "橡膠鞭！", bossMove: "巨斧劈擊！" },
+      story: "利用海軍職權欺壓百姓的腐敗上校，被孫悟空與沙悟淨聯手擊敗。", luffyMove: "金箍鞭！", bossMove: "巨斧劈擊！" },
     { id: "b03", week: 3, saga: "東海篇", name: "小丑巴奇", arc: "橘子鎮篇", subject: "chinese", townId: "lukang",
-      story: "四分五裂果實能力者，在城鎮大肆破壞後被魯夫用「橡膠火箭炮」轟飛。", luffyMove: "橡膠火箭炮！", bossMove: "巴奇砲！" },
+      story: "四分五裂果實能力者，在城鎮大肆破壞後被孫悟空用「金箍火箭炮」轟飛。", luffyMove: "金箍火箭炮！", bossMove: "巴奇砲！" },
     { id: "b04", week: 4, saga: "東海篇", name: "克洛船長", arc: "西羅布村篇", subject: "social", townId: "xihu",
-      story: "前黑貓海賊團船長，策劃奪取可雅財產的陰謀被魯夫識破並打倒。", luffyMove: "橡膠大槌！", bossMove: "杓死高速斬！" },
-    { id: "b05", week: 5, saga: "東海篇", name: "克利克提督", arc: "海上餐廳巴拉蒂篇", subject: "english", townId: "fangyuan",
-      story: "擁有龐大艦隊與重裝武器的海賊，最終在死鬥中被魯夫打碎鎧甲擊敗。", luffyMove: "橡膠火箭炮！", bossMove: "MH5 大戰槍！" },
+      story: "前黑貓海賊團船長，策劃奪取可雅財產的陰謀被孫悟空識破並打倒。", luffyMove: "金箍大槌！", bossMove: "杓死高速斬！" },
+    { id: "b05", week: 5, saga: "東海篇", name: "牛魔王", arc: "海上餐廳巴拉蒂篇", subject: "english", townId: "fangyuan",
+      story: "擁有龐大艦隊與重裝武器的海賊，最終在死鬥中被孫悟空打碎鎧甲擊敗。", luffyMove: "金箍火箭炮！", bossMove: "MH5 大戰槍！" },
     { id: "b06", week: 6, saga: "東海篇", name: "惡龍", arc: "可可亞西村篇", subject: "science", townId: "tianwei",
-      story: "長期統治娜美故鄉的魚人海賊團船長，被魯夫以「橡膠戰斧」連同惡龍領域一併摧毀。", luffyMove: "橡膠戰斧！", bossMove: "鯊魚齒斬擊！" },
+      story: "長期統治小白龍故鄉的魚人海賊團船長，被孫悟空以「金箍戰斧」連同惡龍領域一併摧毀。", luffyMove: "金箍戰斧！", bossMove: "鯊魚齒斬擊！" },
 
     // 偉大航路前半段「樂園」 (6 位，第 7–12 週)
     { id: "b07", week: 7, saga: "偉大航路「樂園」", name: "瓦爾波", arc: "磁鼓島篇", subject: "math", townId: "roundhouse",
-      story: "吞吞果實能力者兼磁鼓王國暴君，被魯夫打飛出王國。", luffyMove: "橡膠火箭炮！", bossMove: "吞吞工廠砲！" },
-    { id: "b08", week: 8, saga: "偉大航路「樂園」", name: "克洛克達爾", arc: "阿拉巴斯坦篇", subject: "chinese", townId: "lukang",
-      story: "王下七武海兼巴洛克華克社長，經歷兩次敗北後，魯夫在第三次地下神殿對決將其擊敗。", luffyMove: "橡膠暴風雨！", bossMove: "砂嵐・侵蝕！" },
-    { id: "b09", week: 9, saga: "偉大航路「樂園」", name: "艾涅爾", arc: "空島篇", subject: "social", townId: "xihu",
-      story: "自稱「神」的轟雷果實能力者，因橡膠絕緣特性被克制，最終被「橡膠黃金螺旋彈」敲響黃金鐘擊敗。", luffyMove: "橡膠黃金螺旋彈！", bossMove: "兩億伏特・雷神！" },
+      story: "吞吞果實能力者兼磁鼓王國暴君，被孫悟空打飛出王國。", luffyMove: "金箍火箭炮！", bossMove: "吞吞工廠砲！" },
+    { id: "b08", week: 8, saga: "偉大航路「樂園」", name: "蜘蛛精", arc: "阿拉巴斯坦篇", subject: "chinese", townId: "lukang",
+      story: "王下七武海兼巴洛克華克社長，經歷兩次敗北後，孫悟空在第三次地下神殿對決將其擊敗。", luffyMove: "金箍暴風雨！", bossMove: "砂嵐・侵蝕！" },
+    { id: "b09", week: 9, saga: "偉大航路「樂園」", name: "金翅大鵬", arc: "空島篇", subject: "social", townId: "xihu",
+      story: "自稱「神」的轟雷果實能力者，因金箍絕緣特性被克制，最終被「金箍黃金螺旋彈」敲響黃金鐘擊敗。", luffyMove: "金箍黃金螺旋彈！", bossMove: "兩億伏特・雷神！" },
     { id: "b10", week: 10, saga: "偉大航路「樂園」", name: "銀狐弗克西", arc: "長環長環島篇", subject: "english", townId: "fangyuan",
-      story: "遲緩果實能力者，在「Davy Back Fight」最終回合拳擊賽敗給爆炸頭魯夫。", luffyMove: "爆炸頭連擊！", bossMove: "遲緩光線！" },
-    { id: "b11", week: 11, saga: "偉大航路「樂園」", name: "羅布・路基", arc: "司法島篇", subject: "math", townId: "roundhouse",
-      story: "CP9 最強諜報人員，魯夫首次啟用「二檔」與「三檔」並使出「橡膠JET機關槍」將其險勝。", luffyMove: "二檔・JET機關槍！", bossMove: "最大輪・六王槍！" },
+      story: "遲緩果實能力者，在「Davy Back Fight」最終回合拳擊賽敗給爆炸頭孫悟空。", luffyMove: "爆炸頭連擊！", bossMove: "遲緩光線！" },
+    { id: "b11", week: 11, saga: "偉大航路「樂園」", name: "紅孩兒", arc: "司法島篇", subject: "math", townId: "roundhouse",
+      story: "CP9 最強諜報人員，孫悟空首次啟用「筋斗雲」與「法天象地」並使出「金箍JET機關槍」將其險勝。", luffyMove: "筋斗雲・JET機關槍！", bossMove: "最大輪・六王槍！" },
     { id: "b12", week: 12, saga: "偉大航路「樂園」", name: "月光・摩利亞", arc: "恐怖三桅帆船篇", subject: "science", townId: "tianwei",
-      story: "王下七武海之一，吸收千個影子後仍不敵夢魘魯夫及二、三檔攻勢而落敗。", luffyMove: "三檔・巨人噴射！", bossMove: "影子集合地！" },
+      story: "王下七武海之一，吸收千個影子後仍不敵夢魘孫悟空及二、法天象地攻勢而落敗。", luffyMove: "法天象地・巨人噴射！", bossMove: "影子集合地！" },
 
     // 新世界篇 (6 位，第 13–18 週)
     { id: "b13", week: 13, saga: "新世界篇", name: "荷帝・瓊斯", arc: "魚人島篇", subject: "english", townId: "fangyuan",
-      story: "新魚人海賊團船長，服下大量兇藥後仍被魯夫以「橡膠火拳銃」與「象槍亂打」擊敗。", luffyMove: "橡膠火拳銃！", bossMove: "擊水・矢武鮫！" },
+      story: "新魚人海賊團船長，服下大量兇藥後仍被孫悟空以「金箍火拳銃」與「象槍亂打」擊敗。", luffyMove: "金箍火拳銃！", bossMove: "擊水・矢武鮫！" },
     { id: "b14", week: 14, saga: "新世界篇", name: "凱薩・庫朗", arc: "龐克哈薩特篇", subject: "science", townId: "tianwei",
-      story: "瓦斯果實能力者兼瘋狂科學家，被魯夫以「橡膠灰熊銃」轟飛。", luffyMove: "橡膠灰熊銃！", bossMove: "無空世界瓦斯！" },
-    { id: "b15", week: 15, saga: "新世界篇", name: "多佛朗明哥", arc: "德雷斯羅薩篇", subject: "social", townId: "xihu",
-      story: "王下七武海兼地下世界仲介，魯夫首次開啟「四檔・彈跳人」，以「大猿王槍」將其打入地底。", luffyMove: "四檔・大猿王槍！", bossMove: "五色線・鳥籠！" },
+      story: "瓦斯果實能力者兼瘋狂科學家，被孫悟空以「金箍灰熊銃」轟飛。", luffyMove: "金箍灰熊銃！", bossMove: "無空世界瓦斯！" },
+    { id: "b15", week: 15, saga: "新世界篇", name: "黃眉大王", arc: "德雷斯羅薩篇", subject: "social", townId: "xihu",
+      story: "王下七武海兼地下世界仲介，孫悟空首次開啟「大鬧天宮・彈跳人」，以「大猿王槍」將其打入地底。", luffyMove: "大鬧天宮・大猿王槍！", bossMove: "五色線・鳥籠！" },
     { id: "b16", week: 16, saga: "新世界篇", name: "夏洛特・卡塔庫栗", arc: "蛋糕島篇", subject: "chinese", townId: "lukang",
-      story: "BIG MOM 海賊團甜點三將星之首，魯夫在鏡世界中領悟預見未來並開啟「四檔・蛇人」將其擊敗。", luffyMove: "四檔・蛇人！", bossMove: "角糯米重擊！" },
-    { id: "b17", week: 17, saga: "新世界篇", name: "百獸・凱多", arc: "和之國篇", subject: "final", townId: "baguashan",
-      story: "百獸海賊團總督兼四皇，魯夫歷經敗北後覺醒「五檔（尼卡形態）」，以「猿神槍」將其打入岩漿。", luffyMove: "五檔・猿神槍！", bossMove: "雷鳴八卦！" },
+      story: "BIG MOM 海賊團甜點三將星之首，孫悟空在鏡世界中領悟預見未來並開啟「大鬧天宮・蛇人」將其擊敗。", luffyMove: "大鬧天宮・蛇人！", bossMove: "角糯米重擊！" },
+    { id: "b17", week: 17, saga: "新世界篇", name: "如來考驗", arc: "和之國篇", subject: "final", townId: "baguashan",
+      story: "百獸海賊團總督兼四皇，孫悟空歷經敗北後覺醒「齊天大聖（尼卡形態）」，以「猿神槍」將其打入岩漿。", luffyMove: "齊天大聖・猿神槍！", bossMove: "雷鳴八卦！" },
     { id: "b18", week: 18, saga: "新世界篇", name: "五老星／黃猿", arc: "蛋頭島篇（近期進度）", subject: "final", townId: "baguashan",
-      story: "魯夫以五檔形態與大將黃猿及五老星展開混戰，成功掩護夥伴與貝卡帕庫的訊息撤離（計入特別遠征）。", luffyMove: "五檔・尼卡突圍！", bossMove: "八尺瓊勾玉！" }
+      story: "孫悟空以齊天大聖形態與大將黃猿及五老星展開混戰，成功掩護夥伴與貝卡帕庫的訊息撤離（計入特別遠征）。", luffyMove: "齊天大聖・尼卡突圍！", bossMove: "八尺瓊勾玉！" }
   ],
 
   svgs: {
@@ -5838,21 +5838,21 @@ window.GAME_DATA = {
   },
 
   territories: [
-    { id: "fangyuan",   baseTownId: "fangyuan",   subject: "english", name: "潮汐海堡",   unitHint: "英文・南一（基礎與港口閱讀）", mapPos: { x: 18, y: 74 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "克利克提督" },
-    { id: "wanggong",   baseTownId: "fangyuan",   subject: "english", name: "燈塔守望堡",   unitHint: "英文・聽力與生活應用",       mapPos: { x: 14, y: 42 }, rare: false, quota: 3, coins: 4, tStars: 1, bossName: "海潮守將・克利克" },
-    { id: "roundhouse", baseTownId: "roundhouse", subject: "math",    name: "鐵輪鐘樓堡",   unitHint: "數學・康軒（幾何與方程樞紐）", mapPos: { x: 35, y: 24 }, rare: true,  quota: 4, coins: 5, tStars: 2, bossName: "羅布・路基" },
-    { id: "lukang",     baseTownId: "lukang",     subject: "chinese", name: "砂影古城堡",   unitHint: "國文・南一（文言與論證）",     mapPos: { x: 35, y: 52 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "沙・克洛克達爾" },
-    { id: "xihu",       baseTownId: "xihu",       subject: "social",  name: "黃金蒸汽堡",   unitHint: "社會・南一（史地與經濟）",     mapPos: { x: 63, y: 46 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "神・艾涅爾" },
-    { id: "tianwei",    baseTownId: "tianwei",    subject: "science", name: "薔薇鬥技堡",   unitHint: "自然・南一（地科與實驗）",     mapPos: { x: 74, y: 73 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "多佛朗明哥" },
-    { id: "yuanlin",    baseTownId: "roundhouse", subject: "math",    name: "翡翠高地堡", unitHint: "數學・函數與機率進階",         mapPos: { x: 84, y: 47 }, rare: false, quota: 3, coins: 4, tStars: 1, bossName: "鐵道特工・路基" },
+    { id: "fangyuan",   baseTownId: "fangyuan",   subject: "english", name: "火焰山",   unitHint: "英文・南一（基礎與港口閱讀）", mapPos: { x: 18, y: 74 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "牛魔王" },
+    { id: "wanggong",   baseTownId: "fangyuan",   subject: "english", name: "燈塔守望堡",   unitHint: "英文・聽力與生活應用",       mapPos: { x: 14, y: 42 }, rare: false, quota: 3, coins: 4, tStars: 1, bossName: "海潮守將・牛魔王" },
+    { id: "roundhouse", baseTownId: "roundhouse", subject: "math",    name: "枯松澗",   unitHint: "數學・康軒（幾何與方程樞紐）", mapPos: { x: 35, y: 24 }, rare: true,  quota: 4, coins: 5, tStars: 2, bossName: "紅孩兒" },
+    { id: "lukang",     baseTownId: "lukang",     subject: "chinese", name: "盤絲洞",   unitHint: "國文・南一（文言與論證）",     mapPos: { x: 35, y: 52 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "蜘蛛精" },
+    { id: "xihu",       baseTownId: "xihu",       subject: "social",  name: "獅駝嶺",   unitHint: "社會・南一（史地與經濟）",     mapPos: { x: 63, y: 46 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "金翅大鵬" },
+    { id: "tianwei",    baseTownId: "tianwei",    subject: "science", name: "小雷音寺",   unitHint: "自然・南一（地科與實驗）",     mapPos: { x: 74, y: 73 }, rare: false, quota: 3, coins: 3, tStars: 1, bossName: "黃眉大王" },
+    { id: "yuanlin",    baseTownId: "roundhouse", subject: "math",    name: "翡翠高地堡", unitHint: "數學・函數與機率進階",         mapPos: { x: 84, y: 47 }, rare: false, quota: 3, coins: 4, tStars: 1, bossName: "鐵道特工・紅孩兒" },
     { id: "beidou",     baseTownId: "lukang",     subject: "chinese", name: "聖火神殿堡",   unitHint: "國文・閱讀理解與成語修辭",     mapPos: { x: 48, y: 80 }, rare: false, quota: 3, coins: 4, tStars: 1, bossName: "古街謀士・砂皇" },
-    { id: "baguashan",  baseTownId: "baguashan",  subject: "final",   name: "星冕王座城",   unitHint: "五科總壇・全科精熟聖地",       mapPos: { x: 80, y: 18 }, rare: true,  quota: 5, coins: 8, tStars: 3, bossName: "百獸・凱多", requiresAllFive: true }
+    { id: "baguashan",  baseTownId: "baguashan",  subject: "final",   name: "靈山",   unitHint: "五科總壇・全科精熟聖地",       mapPos: { x: 80, y: 18 }, rare: true,  quota: 5, coins: 8, tStars: 3, bossName: "如來考驗", requiresAllFive: true }
   ],
 
   territoryTitles: [
-    { id: "title_watcher", name: "🏮 星燈守望者", cost: 2, desc: "限定稱號：守護潮汐海堡的第一道光芒" },
-    { id: "title_engineer", name: "⚙ 鐘樓機關師", cost: 4, desc: "限定稱號：精通鐵輪鐘樓堡數理調度的高手" },
-    { id: "title_scholar", name: "📜 古城大賢", cost: 6, desc: "限定稱號：砂影古城堡與聖火神殿堡皆留名傳唱" },
+    { id: "title_watcher", name: "🏮 星燈守望者", cost: 2, desc: "限定稱號：守護火焰山的第一道光芒" },
+    { id: "title_engineer", name: "⚙ 鐘樓機關師", cost: 4, desc: "限定稱號：精通枯松澗數理調度的高手" },
+    { id: "title_scholar", name: "📜 古城大賢", cost: 6, desc: "限定稱號：盤絲洞與聖火神殿堡皆留名傳唱" },
     { id: "title_festival", name: "🎇 星燈祭典大師", cost: 8, desc: "限定稱號與祭典光環特效加持" },
     { id: "title_changhua_king", name: "👑 王城霸主", cost: 0, autoUnlockAllNine: true, desc: "佔滿王國全部 9 大城堡據點自動獲得的最高榮耀稱號！" }
   ],
@@ -8198,7 +8198,7 @@ window.BANK_MOCK_3YR = {
     { id: "haki_headband", name: "霸王色頭巾", cost: 0, slot: "cosmetic", slotLabel: "造型光環", bonusSec: 0, icon: "👑", desc: "扭蛋 SSR 限定造型！頭像閃耀紫金霸氣光環。" },
     { id: "lightning_sparks", name: "神速・藍電殘影", cost: 0, slot: "surround", slotLabel: "周遭裝飾", bonusSec: 0, icon: "⚡", desc: "SSR 周遭裝飾！角色與頭像周圍竄動電藍閃電光弧。" },
     { id: "yoyo_orbit", name: "合金溜溜球軌道", cost: 0, slot: "surround", slotLabel: "周遭裝飾", bonusSec: 0, icon: "🪀", desc: "SR 周遭裝飾！雙顆藍色合金溜溜球繞著主角旋轉。" },
-    { id: "nen_aura_gold", name: "強化系・金氣場", cost: 0, slot: "surround", slotLabel: "周遭裝飾", bonusSec: 0, icon: "✨", desc: "SR 周遭裝飾！小傑同款金色念氣在身周不斷升騰。" },
+    { id: "nen_aura_gold", name: "強化系・金氣場", cost: 0, slot: "surround", slotLabel: "周遭裝飾", bonusSec: 0, icon: "✨", desc: "SR 周遭裝飾！豬八戒同款金色念氣在身周不斷升騰。" },
     { id: "star_fireflies", name: "星燈螢火群", cost: 0, slot: "surround", slotLabel: "周遭裝飾", bonusSec: 0, icon: "🌟", desc: "R 周遭裝飾！暖金星燈光點在角色身旁漂浮閃爍。" },
     { id: "petals_drift", name: "薔薇花瓣雨", cost: 0, slot: "surround", slotLabel: "周遭裝飾", bonusSec: 0, icon: "🌸", desc: "R 周遭裝飾！粉白花瓣在角色周圍緩緩飄落。" },
     { id: "hunter_badge", name: "獵人執照微光", cost: 0, slot: "surround", slotLabel: "周遭裝飾", bonusSec: 0, icon: "🎴", desc: "R 周遭裝飾！金色星徽碎片於身側低調閃耀。" }
@@ -8210,12 +8210,12 @@ window.BANK_MOCK_3YR = {
   }
 
   // 15-item Transparent Star Gacha Pool (SSR 10% / SR 30% / R 60% = 100%)
-  // Low-probability SSR hero unlock: 奇犽 2% (+ 索隆 2%, 娜美 2%); all other drops are surrounding decorations, gear, or Hunter charm.
+  // Low-probability SSR hero unlock: 唐三藏 2% (+ 沙悟淨 2%, 小白龍 2%); all other drops are surrounding decorations, gear, or Hunter charm.
   D.gachaPool = [
     // SSR (total weight 10%)
-    { id: "hero_killua", rarity: "SSR", type: "hero", heroId: "killua", name: "奇犽・揍敵客", icon: "⚡", desc: "低機率限定角色解鎖！4 階【神速・疾風迅雷】", weight: 2, dupXp: 150 },
-    { id: "hero_zoro", rarity: "SSR", type: "hero", heroId: "zoro", name: "索隆", icon: "⚔️", desc: "限定夥伴角色解鎖！4 階【三刀流・三千世界】", weight: 2, dupXp: 150 },
-    { id: "hero_nami", rarity: "SSR", type: "hero", heroId: "nami", name: "娜美", icon: "🌦️", desc: "限定夥伴角色解鎖！4 階【宙斯・雷光天候】", weight: 2, dupXp: 150 },
+    { id: "hero_killua", rarity: "SSR", type: "hero", heroId: "killua", name: "唐三藏", icon: "⚡", desc: "低機率限定角色解鎖！4 階【神速・疾風迅雷】", weight: 2, dupXp: 150 },
+    { id: "hero_zoro", rarity: "SSR", type: "hero", heroId: "zoro", name: "沙悟淨", icon: "⚔️", desc: "限定夥伴角色解鎖！4 階【三刀流・三千世界】", weight: 2, dupXp: 150 },
+    { id: "hero_nami", rarity: "SSR", type: "hero", heroId: "nami", name: "小白龍", icon: "🌦️", desc: "限定夥伴角色解鎖！4 階【宙斯・雷光天候】", weight: 2, dupXp: 150 },
     { id: "lightning_sparks", rarity: "SSR", type: "gear", gearId: "lightning_sparks", name: "神速・藍電殘影", icon: "⚡", desc: "周遭裝飾：電藍閃電光弧環繞主角", weight: 2, dupXp: 100 },
     { id: "haki_headband", rarity: "SSR", type: "gear", gearId: "haki_headband", name: "霸王色頭巾", icon: "👑", desc: "造型光環：紫金霸氣頭像光環", weight: 1, dupXp: 100 },
     { id: "festival_suit", rarity: "SSR", type: "gear", gearId: "festival_suit", name: "星燈祭典套裝", icon: "🏮", desc: "造型光環：金燈祭典外觀與光環", weight: 1, dupXp: 100 },
@@ -8229,7 +8229,7 @@ window.BANK_MOCK_3YR = {
     { id: "petals_drift", rarity: "R", type: "gear", gearId: "petals_drift", name: "薔薇花瓣雨", icon: "🌸", desc: "周遭裝飾：粉白花瓣緩緩飄舞", weight: 14, dupXp: 35 },
     { id: "hunter_badge", rarity: "R", type: "gear", gearId: "hunter_badge", name: "獵人執照微光", icon: "🎴", desc: "周遭裝飾：金色星徽碎片浮現身側", weight: 12, dupXp: 35 },
     { id: "bamboo_sword", rarity: "R", type: "gear", gearId: "bamboo_sword", name: "竹節短劍", icon: "🗡", desc: "武器欄：每戰備用 +20 秒", weight: 10, dupXp: 35 },
-    { id: "fishing_rod_charm", rarity: "R", type: "charm", name: "小傑釣竿吊飾", icon: "🎣", desc: "鯨魚島紀念裝飾！收藏＋立即 +40 EXP", xpInstant: 40, weight: 10, dupXp: 40 }
+    { id: "fishing_rod_charm", rarity: "R", type: "charm", name: "豬八戒釣竿吊飾", icon: "🎣", desc: "鯨魚島紀念裝飾！收藏＋立即 +40 EXP", xpInstant: 40, weight: 10, dupXp: 40 }
   ];
 
   // 4. Playable Heroes — Starters: Luffy & Gon Freecss; Gacha SSR unlocks: Killua (2%), Zoro (2%), Nami (2%)
@@ -8249,10 +8249,10 @@ window.BANK_MOCK_3YR = {
     luffy: {
       id: "luffy",
       starter: true,
-      name: "魯夫",
-      title: "草帽船長",
-      styleTag: "橡膠・二檔／三檔",
-      desc: "初始角色！連擊達 x3 啟動【二檔・蒸氣JET】，達 x5 轟出【三檔・霸氣象槍】！",
+      name: "孫悟空",
+      title: "取經船長",
+      styleTag: "金箍・筋斗雲／法天象地",
+      desc: "初始角色！連擊達 x3 啟動【筋斗雲・蒸氣JET】，達 x5 轟出【法天象地・霸氣象槍】！",
       accent: "#ef4444",
       bonusSpareSec: 0,
       atkBonus: 0,
@@ -8264,16 +8264,16 @@ window.BANK_MOCK_3YR = {
       tier3: window.IMGS["assets/sprites/luffy/gear2.png"],
       tier4: window.IMGS["assets/sprites/luffy/gear3.png"],
       moves: [
-        { name: "橡膠槍！", badge: "", tier: 1, fx: "punch", pose: "attack", slashColor: "#fde047", burstColors: ["#fde047", "#fb923c", "#ffffff", "#f59e0b"], strikes: 1, dashTilt: "6deg" },
-        { name: "橡膠火箭炮！", badge: "連擊 x2", tier: 2, fx: "rocket", pose: "attack", slashColor: "#38bdf8", burstColors: ["#7dd3fc", "#fef08a", "#ffffff", "#0284c7"], strikes: 2, dashTilt: "10deg" },
-        { name: "二檔・橡膠JET機關槍！", badge: "二檔 GEAR 2", tier: 3, fx: "gear2", pose: "tier3", slashColor: "#fb7185", burstColors: ["#fda4af", "#fecdd3", "#ffffff", "#f43f5e"], strikes: 4, dashTilt: "4deg" },
-        { name: "三檔・橡膠象槍！", badge: "三檔 GEAR 3", tier: 4, fx: "gear3", pose: "tier4", slashColor: "#c084fc", burstColors: ["#fde047", "#a855f7", "#1e1b4b", "#f97316"], strikes: 3, dashTilt: "0deg" }
+        { name: "金箍槍！", badge: "", tier: 1, fx: "punch", pose: "attack", slashColor: "#fde047", burstColors: ["#fde047", "#fb923c", "#ffffff", "#f59e0b"], strikes: 1, dashTilt: "6deg" },
+        { name: "金箍火箭炮！", badge: "連擊 x2", tier: 2, fx: "rocket", pose: "attack", slashColor: "#38bdf8", burstColors: ["#7dd3fc", "#fef08a", "#ffffff", "#0284c7"], strikes: 2, dashTilt: "10deg" },
+        { name: "筋斗雲・金箍JET機關槍！", badge: "筋斗雲 GEAR 2", tier: 3, fx: "gear2", pose: "tier3", slashColor: "#fb7185", burstColors: ["#fda4af", "#fecdd3", "#ffffff", "#f43f5e"], strikes: 4, dashTilt: "4deg" },
+        { name: "法天象地・金箍象槍！", badge: "法天象地 GEAR 3", tier: 4, fx: "gear3", pose: "tier4", slashColor: "#c084fc", burstColors: ["#fde047", "#a855f7", "#1e1b4b", "#f97316"], strikes: 3, dashTilt: "0deg" }
       ]
     },
     gon: {
       id: "gon",
       starter: true,
-      name: "小傑・富力士",
+      name: "豬八戒",
       title: "鯨魚島少年",
       styleTag: "強化系・猜猜拳",
       desc: "初始角色！ATK +1；連擊達 x3【猜猜拳・石頭】，達 x5【猜猜拳・最大輸出】！",
@@ -8298,7 +8298,7 @@ window.BANK_MOCK_3YR = {
       id: "killua",
       starter: false,
       gachaRate: "SSR 2%",
-      name: "奇犽・揍敵客",
+      name: "唐三藏",
       title: "暗殺家族・神速",
       styleTag: "變化系・神速",
       desc: "扭蛋 SSR 2% 解鎖！ATK +1、備用 +5s；連擊 x3【落雷】，x5【神速・疾風迅雷】！",
@@ -8323,7 +8323,7 @@ window.BANK_MOCK_3YR = {
       id: "zoro",
       starter: false,
       gachaRate: "SSR 2%",
-      name: "索隆",
+      name: "沙悟淨",
       title: "海賊獵人",
       styleTag: "三刀流・奧義",
       desc: "扭蛋 SSR 2% 解鎖！ATK +1；達 x3【三刀流・鬼斬】，達 x5【三千世界】！",
@@ -8348,7 +8348,7 @@ window.BANK_MOCK_3YR = {
       id: "nami",
       starter: false,
       gachaRate: "SSR 2%",
-      name: "娜美",
+      name: "小白龍",
       title: "天才航海士",
       styleTag: "天候棒・雷電",
       desc: "扭蛋 SSR 2% 解鎖！備用 +5s；達 x3【落雷】，達 x5【宙斯雷光】！",
@@ -8453,7 +8453,7 @@ window.BANK_MOCK_3YR = {
   // 5. All 6 Original One Piece Bosses — ALL real transparent PNG sprites + balanced stats + clean empty stages!
   D.bossMeta = {
     fangyuan: {
-      key: "krieg", title: "東海提督", name: "克利克提督", bounty: "17,000,000",
+      key: "krieg", title: "東海提督", name: "牛魔王", bounty: "17,000,000",
       emblem: "金", color: "#ca8a04", features: "金色鎧甲・大戰槍",
       maxHp: 90, atk: 24, scale: 1.04,
       moveName: "MH5 大戰槍！", fxTheme: "spear",
@@ -8465,7 +8465,7 @@ window.BANK_MOCK_3YR = {
       ko: window.IMGS["assets/sprites/krieg/ko.png"]
     },
     roundhouse: {
-      key: "lucci", title: "CP9 最強", name: "羅布・路基", bounty: "秘密機關",
+      key: "lucci", title: "CP9 最強", name: "紅孩兒", bounty: "秘密機關",
       emblem: "豹", color: "#1e293b", features: "黑西裝・豹形態",
       maxHp: 100, atk: 26, scale: 1.06,
       moveName: "CP9・六王槍！", fxTheme: "rokuogan",
@@ -8477,7 +8477,7 @@ window.BANK_MOCK_3YR = {
       ko: window.IMGS["assets/sprites/lucci/ko.png"]
     },
     lukang: {
-      key: "crocodile", title: "王下七武海", name: "沙・克洛克達爾", bounty: "81,000,000",
+      key: "crocodile", title: "王下七武海", name: "蜘蛛精", bounty: "81,000,000",
       emblem: "沙", color: "#0f766e", features: "金鉤・雪茄・毛皮大衣",
       maxHp: 110, atk: 28, scale: 1.05,
       moveName: "砂嵐・侵蝕輪迴！", fxTheme: "sand",
@@ -8489,7 +8489,7 @@ window.BANK_MOCK_3YR = {
       ko: window.IMGS["assets/sprites/crocodile/ko.png"]
     },
     xihu: {
-      key: "enel", title: "空島之神", name: "神・艾涅爾", bounty: "500,000,000*",
+      key: "enel", title: "空島之神", name: "金翅大鵬", bounty: "500,000,000*",
       emblem: "雷", color: "#0284c7", features: "背後雷鼓・黃金棍",
       maxHp: 120, atk: 30, scale: 1.06,
       moveName: "兩億伏特・雷神！", fxTheme: "lightning",
@@ -8501,7 +8501,7 @@ window.BANK_MOCK_3YR = {
       ko: window.IMGS["assets/sprites/enel/ko.png"]
     },
     tianwei: {
-      key: "doflamingo", title: "王下七武海", name: "多佛朗明哥", bounty: "340,000,000",
+      key: "doflamingo", title: "王下七武海", name: "黃眉大王", bounty: "340,000,000",
       emblem: "線", color: "#be185d", features: "粉紅羽毛大衣・墨鏡",
       maxHp: 130, atk: 32, scale: 1.07,
       moveName: "五色線・鳥籠！", fxTheme: "string",
@@ -8513,7 +8513,7 @@ window.BANK_MOCK_3YR = {
       ko: window.IMGS["assets/sprites/doflamingo/ko.png"]
     },
     baguashan: {
-      key: "kaido", title: "四皇・百獸", name: "百獸・凱多", bounty: "4,611,100,000",
+      key: "kaido", title: "四皇・百獸", name: "如來考驗", bounty: "4,611,100,000",
       emblem: "龍", color: "#4c1d95", features: "龍角・狼牙棒",
       maxHp: 150, atk: 34, scale: 1.15,
       moveName: "雷鳴八卦！", fxTheme: "kanabo",
@@ -8527,8 +8527,8 @@ window.BANK_MOCK_3YR = {
   };
 
   // Update all 6 town entries to use the clean empty stages + matching official Boss portraits
-  D.towns.forEach((t) => {
-    const bm = D.bossMeta[t.id];
+J.init(D);  D.towns.forEach((t) => {
+const bm=D.bossMeta[t.id];
     if (!bm) return;
     t.spriteKey = bm.key;
     t.bossReady = bm.ready;
@@ -8541,18 +8541,20 @@ window.BANK_MOCK_3YR = {
       t.useConceptHudCover = false;
     }
   });
-})();
+for(const h of [...Object.values(D.heroes).slice(0,5),...Object.values(D.bossMeta)]){
+let id=h.key||h.id;for(let k of Object.keys(IMGS))if(k.startsWith("assets/sprites/"+id+"/")){let pose=k.split("/").pop().split(".")[0];IMGS[k]=h[pose]||h.attack}}
+D.bossSaga.forEach(b=>{let t=D.towns.find(t=>t.id===b.townId);if(t)Object.assign(b,{name:t.bossName,saga:"西遊試煉",arc:t.townName,story:t.desc,luffyMove:"金箍橫掃",bossMove:D.bossMeta[t.id].moveName})});})();
 </script>
   <script>window.EVO_FRAMES={"luffy":[[window.IMGS["assets/evolution/luffy-0-idle.png"],window.IMGS["assets/evolution/luffy-0-strike.png"]],[window.IMGS["assets/evolution/luffy-1-idle.png"],window.IMGS["assets/evolution/luffy-1-strike.png"]],[window.IMGS["assets/evolution/luffy-2-idle.png"],window.IMGS["assets/evolution/luffy-2-strike.png"]],[window.IMGS["assets/evolution/luffy-3-idle.png"],window.IMGS["assets/evolution/luffy-3-strike.png"]],[window.IMGS["assets/evolution/luffy-4-idle.png"],window.IMGS["assets/evolution/luffy-4-strike.png"]],[window.IMGS["assets/evolution/luffy-5-idle.png"],window.IMGS["assets/evolution/luffy-5-strike.png"]],[window.IMGS["assets/evolution/luffy-6-idle.png"],window.IMGS["assets/evolution/luffy-6-strike.png"]],[window.IMGS["assets/evolution/luffy-7-idle.png"],window.IMGS["assets/evolution/luffy-7-strike.png"]]],"gon":[[window.IMGS["assets/evolution/gon-0-idle.png"],window.IMGS["assets/evolution/gon-0-strike.png"]],[window.IMGS["assets/evolution/gon-1-idle.png"],window.IMGS["assets/evolution/gon-1-strike.png"]],[window.IMGS["assets/evolution/gon-2-idle.png"],window.IMGS["assets/evolution/gon-2-strike.png"]],[window.IMGS["assets/evolution/gon-3-idle.png"],window.IMGS["assets/evolution/gon-3-strike.png"]],[window.IMGS["assets/evolution/gon-4-idle.png"],window.IMGS["assets/evolution/gon-4-strike.png"]],[window.IMGS["assets/evolution/gon-5-idle.png"],window.IMGS["assets/evolution/gon-5-strike.png"]],[window.IMGS["assets/evolution/gon-6-idle.png"],window.IMGS["assets/evolution/gon-6-strike.png"]],[window.IMGS["assets/evolution/gon-7-idle.png"],window.IMGS["assets/evolution/gon-7-strike.png"]]],"killua":[[window.IMGS["assets/evolution/killua-0-idle.png"],window.IMGS["assets/evolution/killua-0-strike.png"]],[window.IMGS["assets/evolution/killua-1-idle.png"],window.IMGS["assets/evolution/killua-1-strike.png"]],[window.IMGS["assets/evolution/killua-2-idle.png"],window.IMGS["assets/evolution/killua-2-strike.png"]],[window.IMGS["assets/evolution/killua-3-idle.png"],window.IMGS["assets/evolution/killua-3-strike.png"]],[window.IMGS["assets/evolution/killua-4-idle.png"],window.IMGS["assets/evolution/killua-4-strike.png"]],[window.IMGS["assets/evolution/killua-5-idle.png"],window.IMGS["assets/evolution/killua-5-strike.png"]],[window.IMGS["assets/evolution/killua-6-idle.png"],window.IMGS["assets/evolution/killua-6-strike.png"]],[window.IMGS["assets/evolution/killua-7-idle.png"],window.IMGS["assets/evolution/killua-7-strike.png"]]],"zoro":[[window.IMGS["assets/evolution/zoro-0-idle.png"],window.IMGS["assets/evolution/zoro-0-strike.png"]],[window.IMGS["assets/evolution/zoro-1-idle.png"],window.IMGS["assets/evolution/zoro-1-strike.png"]],[window.IMGS["assets/evolution/zoro-2-idle.png"],window.IMGS["assets/evolution/zoro-2-strike.png"]],[window.IMGS["assets/evolution/zoro-3-idle.png"],window.IMGS["assets/evolution/zoro-3-strike.png"]],[window.IMGS["assets/evolution/zoro-4-idle.png"],window.IMGS["assets/evolution/zoro-4-strike.png"]],[window.IMGS["assets/evolution/zoro-5-idle.png"],window.IMGS["assets/evolution/zoro-5-strike.png"]],[window.IMGS["assets/evolution/zoro-6-idle.png"],window.IMGS["assets/evolution/zoro-6-strike.png"]],[window.IMGS["assets/evolution/zoro-7-idle.png"],window.IMGS["assets/evolution/zoro-7-strike.png"]]],"nami":[[window.IMGS["assets/evolution/nami-0-idle.png"],window.IMGS["assets/evolution/nami-0-strike.png"]],[window.IMGS["assets/evolution/nami-1-idle.png"],window.IMGS["assets/evolution/nami-1-strike.png"]],[window.IMGS["assets/evolution/nami-2-idle.png"],window.IMGS["assets/evolution/nami-2-strike.png"]],[window.IMGS["assets/evolution/nami-3-idle.png"],window.IMGS["assets/evolution/nami-3-strike.png"]],[window.IMGS["assets/evolution/nami-4-idle.png"],window.IMGS["assets/evolution/nami-4-strike.png"]],[window.IMGS["assets/evolution/nami-5-idle.png"],window.IMGS["assets/evolution/nami-5-strike.png"]],[window.IMGS["assets/evolution/nami-6-idle.png"],window.IMGS["assets/evolution/nami-6-strike.png"]],[window.IMGS["assets/evolution/nami-7-idle.png"],window.IMGS["assets/evolution/nami-7-strike.png"]]]};</script><script>/* 五人八階 • live canvas combat sequence, also used by the codex theatre */
 (() => {
 'use strict';
 const stages=['星燈新兵','初星劍士','雙翼騎士','流星領航員','極光船長','銀河守護者','五曜王者','星燈傳說'];
 const limits=['初始造型','解鎖 1 招','解鎖 3 招','解鎖 6 招','解鎖 10 招','解鎖 15 招','解鎖 24 招','同一次模考五科 A++'];
-const names={luffy:'魯夫',gon:'小傑',killua:'奇犽',zoro:'索隆',nami:'娜美'};
+const names={luffy:'孫悟空',gon:'豬八戒',killua:'唐三藏',zoro:'沙悟淨',nami:'小白龍'};
 const list={
 luffy:[
- ['橡膠手槍','pistol','ffb35c'],['二檔・蒸氣破浪','surge','21f4fc'],['三檔・巨人鐵拳','wing','75ff9d'],['火拳銃','comet','ff702a'],
- ['四檔・彈力人','bounce','e981ff'],['四檔・蛇人','snake','ff3c89'],['五檔・尼卡雷神','javelin','ffc543'],['五檔・太陽神霸拳','solar','ffcf43']],
+ ['金箍手槍','pistol','ffb35c'],['筋斗雲・蒸氣破浪','surge','21f4fc'],['法天象地・巨人鐵拳','wing','75ff9d'],['火拳銃','comet','ff702a'],
+ ['大鬧天宮・彈力人','bounce','e981ff'],['大鬧天宮・蛇人','snake','ff3c89'],['齊天大聖・尼卡雷神','javelin','ffc543'],['齊天大聖・太陽神霸拳','solar','ffcf43']],
 gon:[
  ['猜猜拳・石頭','rock','ffbd3d'],['疾風・剪刀','scissors','ff8748'],['森林・飛葉掌','leaf','5ff564'],['練氣・放出波','beam','ffe268'],
  ['獅王・雙牙','lion','ffa126'],['赤星・裂地拳','quake','ff3750'],['蒼龍・穿雲掌','dragon','60ffb7'],['森羅・萬象拳','forest','abff6a']],
@@ -8566,7 +8568,7 @@ nami:[
  ['天候棒・旋風','breeze','53f9df'],['海流・潮汐泡泡','bubble','37ceff'],['冰晶・雪花風暴','snow','93e6ff'],['航海士・星圖幻象','chart','e29aff'],
  ['紅蓮・焰花祭','blossom','ff603a'],['雷雲・宙斯落雷','cloud','c684ff'],['月潮・海神龍捲','tidal','59fdeb'],['天候女王・日月雷霆','eclipse','ffcd48']]
 };
-const get=id=>document.getElementById(id), TAU=2*Math.PI, clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>1-(1-clamp(t))**3;
+J.evo(list);const get=id=>document.getElementById(id), TAU=2*Math.PI, clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>1-(1-clamp(t))**3;
 const pool=new Map(), cache=src=>{if(!pool.has(src)){const im=new Image();im.src=src;pool.set(src,im)}return pool.get(src)};
 function skin(h,n){
  if(!h||!EVO_FRAMES[h.id])return h;
@@ -8799,14 +8801,14 @@ window.Signature={names,list,skin,ultimate,battle,theatre,sequence};
 </script><script src="fury-art15.js"></script><script>// Third form art, keyed by the original town ID. Poses are individually illustrated.
 window.Fury15=(()=>{
 const specs={
- fangyuan:['艦砲戰皇','鐵壁・烈陽齊射','#ffc657','#b44a19','鎖定砲擊'],
- roundhouse:['白鬃獵皇','月蝕・十字獵殺','#ffe4aa','#9340a8','殘影突襲'],
- lukang:['冥砂法老','冥河・砂刃葬潮','#fbd776','#0e867e','黃金沙暴'],
- xihu:['四臂天雷神','天鼓・六重雷獄','#77eeff','#2851f8','雷鼓連擊'],
- tianwei:['緋翼傀儡王','緋羽・千絲絞籠','#ff9dce','#d01e6a','絲線收束'],
- baguashan:['紫焰天龍','滅海・龍炎吐息','#d7b2ff','#7130d9','龍焰貫穿']
+ fangyuan:['牛魔王・真身','極・撼山斧','#ffc657','#b44a19','撼山斧'],
+ roundhouse:['紅孩兒・真身','極・三昧真火','#ffe4aa','#9340a8','三昧真火'],
+ lukang:['蜘蛛精・真身','極・天羅蛛網','#fbd776','#0e867e','天羅蛛網'],
+ xihu:['金翅大鵬・真身','極・金羽破空','#77eeff','#2851f8','金羽破空'],
+ tianwei:['黃眉大王・真身','極・紫金鐃','#ff9dce','#d01e6a','紫金鐃'],
+ baguashan:['如來考驗・真身','極・佛光普照','#d7b2ff','#7130d9','佛光普照']
 };
-const art=window.FURY_SPRITES,cache=new Map(),pi=Math.PI,tau=pi*2;
+window.FURY_SPRITES=J.fury;const art=window.FURY_SPRITES,cache=new Map(),pi=Math.PI,tau=pi*2;
 const clamp=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,part=(t,a,b)=>clamp((t-a)/(b-a)),ease=x=>x*x*(3-2*x),out=t=>1-(1-t)**3;
 function image(url){if(cache.has(url))return cache.get(url);const img=new Image();img.src=url;cache.set(url,img);return img}
 function form(k){
@@ -9008,14 +9010,14 @@ return {specs,form,sequence}
 })();
 
 </script><script>window.BOSS_FRAMES={"fangyuan":{"idle":window.IMGS["assets/phase/fangyuan-idle.png"],"attack":window.IMGS["assets/phase/fangyuan-attack.png"],"hurt":window.IMGS["assets/phase/fangyuan-hurt.png"]},"roundhouse":{"idle":window.IMGS["assets/phase/roundhouse-idle.png"],"attack":window.IMGS["assets/phase/roundhouse-attack.png"],"hurt":window.IMGS["assets/phase/roundhouse-hurt.png"]},"lukang":{"idle":window.IMGS["assets/phase/lukang-idle.png"],"attack":window.IMGS["assets/phase/lukang-attack.png"],"hurt":window.IMGS["assets/phase/lukang-hurt.png"]},"xihu":{"idle":window.IMGS["assets/phase/xihu-idle.png"],"attack":window.IMGS["assets/phase/xihu-attack.png"],"hurt":window.IMGS["assets/phase/xihu-hurt.png"]},"tianwei":{"idle":window.IMGS["assets/phase/tianwei-idle.png"],"attack":window.IMGS["assets/phase/tianwei-attack.png"],"hurt":window.IMGS["assets/phase/tianwei-hurt.png"]},"baguashan":{"idle":window.IMGS["assets/phase/baguashan-idle.png"],"attack":window.IMGS["assets/phase/baguashan-attack.png"],"hurt":window.IMGS["assets/phase/baguashan-hurt.png"]}};</script><script>window.BossPhase=(()=>{
-'use strict';
+'use strict';window.BOSS_FRAMES=J.frames;
 const profiles={
- fangyuan:['克利克','黃金要塞','雙砲轟天','#ffae40'],
- roundhouse:['路基','覺醒豹王','六王裂爪','#ff775e'],
- lukang:['克洛克達爾','流沙帝王','砂嵐葬送','#eec067'],
- xihu:['艾涅爾','雷神降臨','萬雷天罰','#60ddff'],
- tianwei:['多佛朗明哥','天夜叉','鳥籠絞殺','#ff79bf'],
- baguashan:['凱多','青龍人獸','雷鳴八卦','#aa91ff']
+ fangyuan:['牛魔王','火焰山・覺醒','撼山斧','#ffae40'],
+ roundhouse:['紅孩兒','枯松澗・覺醒','三昧真火','#ff775e'],
+ lukang:['蜘蛛精','盤絲洞・覺醒','天羅蛛網','#eec067'],
+ xihu:['金翅大鵬','獅駝嶺・覺醒','金羽破空','#60ddff'],
+ tianwei:['黃眉大王','小雷音寺・覺醒','紫金鐃','#ff79bf'],
+ baguashan:['如來考驗','靈山・覺醒','佛光普照','#aa91ff']
 };
 const $=id=>document.getElementById(id),key=b=>b.waveVersion?b.townId:b.sagaBossId==='b15'?'tianwei':b.townId;
 const active=b=>(!b.waveVersion||b.wave===2)&&(!!b.bossAwakened||(b.bossHp>0&&b.bossHp*2<=b.bossMaxHp));
@@ -9311,7 +9313,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
 </script><script>/* =========================================================
    彰化星燈遠征隊 — MRPG 動作戰鬥動畫與連擊奧義特效引擎
    支援：
-   - 魯夫 / 索隆 / 娜美 各 4 階連擊招式（含真實二檔・三檔・三刀流・宙斯雷光 sprite 切換）
+   - 孫悟空 / 沙悟淨 / 小白龍 各 4 階連擊招式（含真實筋斗雲・法天象地・三刀流・宙斯雷光 sprite 切換）
    - 6 位原版 Boss 各自專屬反擊招式特效（大戰槍／六王槍／砂嵐／雷神／鳥籠五色線／雷鳴八卦）
    - 完整 ~1.0 秒動作循環：蓄勢 → 衝刺殘影 → 頓幀震屏/閃電/斬弧/爆星/跳字 → 躍回原位
    ========================================================= */
@@ -9320,19 +9322,19 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
   "use strict";
 
   const SCENE_AMBIENT = {
-    fangyuan:   { color: "#fef9c3", kind: "sea",    heroMove: "橡膠槍！",       bossMove: "MH5 大戰槍！",     bossFx: "spear" },
-    roundhouse: { color: "#fbbf24", kind: "spark",  heroMove: "二檔・JET槍！",  bossMove: "CP9・六王槍！",     bossFx: "rokuogan" },
-    lukang:     { color: "#fb923c", kind: "ember",  heroMove: "橡膠暴風雨！",   bossMove: "砂嵐・侵蝕輪迴！", bossFx: "sand" },
+    fangyuan:   { color: "#fef9c3", kind: "sea",    heroMove: "金箍槍！",       bossMove: "MH5 大戰槍！",     bossFx: "spear" },
+    roundhouse: { color: "#fbbf24", kind: "spark",  heroMove: "筋斗雲・JET槍！",  bossMove: "CP9・六王槍！",     bossFx: "rokuogan" },
+    lukang:     { color: "#fb923c", kind: "ember",  heroMove: "金箍暴風雨！",   bossMove: "砂嵐・侵蝕輪迴！", bossFx: "sand" },
     xihu:       { color: "#fff7ed", kind: "steam",  heroMove: "黃金螺旋彈！",   bossMove: "兩億伏特・雷神！", bossFx: "lightning" },
-    tianwei:    { color: "#fef08a", kind: "pollen", heroMove: "四檔・猿王槍！", bossMove: "五色線・鳥籠！",   bossFx: "string" },
-    baguashan:  { color: "#fde047", kind: "star",   heroMove: "五檔・猿神槍！", bossMove: "雷鳴八卦！",       bossFx: "kanabo" }
+    tianwei:    { color: "#fef08a", kind: "pollen", heroMove: "大鬧天宮・猿王槍！", bossMove: "五色線・鳥籠！",   bossFx: "string" },
+    baguashan:  { color: "#fde047", kind: "star",   heroMove: "齊天大聖・猿神槍！", bossMove: "雷鳴八卦！",       bossFx: "kanabo" }
   };
 
   const DEFAULT_MOVES = [
-    { name: "橡膠槍！", tier: 1, fx: "punch", pose: "attack", slashColor: "#fde047", burstColors: ["#fde047", "#fb923c", "#ffffff", "#f59e0b"], strikes: 1, dashTilt: "6deg" },
-    { name: "橡膠火箭炮！", tier: 2, fx: "rocket", pose: "attack", slashColor: "#38bdf8", burstColors: ["#7dd3fc", "#fef08a", "#ffffff", "#0284c7"], strikes: 2, dashTilt: "10deg" },
-    { name: "二檔・橡膠JET機關槍！", tier: 3, fx: "gear2", pose: "tier3", slashColor: "#fb7185", burstColors: ["#fda4af", "#fecdd3", "#ffffff", "#f43f5e"], strikes: 4, dashTilt: "4deg" },
-    { name: "三檔・橡膠象槍！", tier: 4, fx: "gear3", pose: "tier4", slashColor: "#c084fc", burstColors: ["#fde047", "#a855f7", "#1e1b4b", "#f97316"], strikes: 3, dashTilt: "0deg" }
+    { name: "金箍槍！", tier: 1, fx: "punch", pose: "attack", slashColor: "#fde047", burstColors: ["#fde047", "#fb923c", "#ffffff", "#f59e0b"], strikes: 1, dashTilt: "6deg" },
+    { name: "金箍火箭炮！", tier: 2, fx: "rocket", pose: "attack", slashColor: "#38bdf8", burstColors: ["#7dd3fc", "#fef08a", "#ffffff", "#0284c7"], strikes: 2, dashTilt: "10deg" },
+    { name: "筋斗雲・金箍JET機關槍！", tier: 3, fx: "gear2", pose: "tier3", slashColor: "#fb7185", burstColors: ["#fda4af", "#fecdd3", "#ffffff", "#f43f5e"], strikes: 4, dashTilt: "4deg" },
+    { name: "法天象地・金箍象槍！", tier: 4, fx: "gear3", pose: "tier4", slashColor: "#c084fc", burstColors: ["#fde047", "#a855f7", "#1e1b4b", "#f97316"], strikes: 3, dashTilt: "0deg" }
   ];
 
   let canvas = null;
@@ -10104,7 +10106,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
       if (streak >= 2) showComboBanner157(streak);
       else showCallout(moveLabel, true, 1);
 
-      setActorPose("hero", "idle");
+      setActorPose("hero", "charge");
       if (hero) {
         hero.classList.add("is-windup");
         if (poseVariant.startsWith("air_")) hero.classList.add("is-air-combo");
@@ -12089,7 +12091,7 @@ I have a ticket and a hat, but forgot my water. What's missing?|Water|A hat
   ab.orderVersion=10
  }
 })();
-</script><script>window.CREW_IMAGES=[window.IMGS["assets/crew/guard00.png"],window.IMGS["assets/crew/guard01.png"],window.IMGS["assets/crew/guard02.png"],window.IMGS["assets/crew/guard03.png"],window.IMGS["assets/crew/guard10.png"],window.IMGS["assets/crew/guard11.png"],window.IMGS["assets/crew/guard12.png"],window.IMGS["assets/crew/guard13.png"],window.IMGS["assets/crew/guard20.png"],window.IMGS["assets/crew/guard21.png"],window.IMGS["assets/crew/guard22.png"],window.IMGS["assets/crew/guard23.png"],window.IMGS["assets/crew/guard30.png"],window.IMGS["assets/crew/guard31.png"],window.IMGS["assets/crew/guard32.png"],window.IMGS["assets/crew/guard33.png"],window.IMGS["assets/crew/guard40.png"],window.IMGS["assets/crew/guard41.png"],window.IMGS["assets/crew/guard42.png"],window.IMGS["assets/crew/guard43.png"],window.IMGS["assets/crew/guard50.png"],window.IMGS["assets/crew/guard51.png"],window.IMGS["assets/crew/guard52.png"],window.IMGS["assets/crew/guard53.png"]];
+</script><script>window.CREW_IMAGES=J.crew;
 </script><script>(()=>{
 const list=library.all().filter(x=>!x.ai),by=new Map(list.map(q=>[q.id,q]));
 for(const id of ['c-40','c-42','s-34','s-29','n-29','n-32','n-27','n-38'])by.get(id).difficulty=3;
@@ -12462,7 +12464,7 @@ for(const q of [{"prompt":"選出語意與語法都正確的片語｜The bridge 
   const PROFILES_META_KEY = "changhua_starlantern_v12_profiles";
   const TERRITORY_STORE_KEY = "changhua_starlantern_v12_territories";
   const LEADERBOARD_STORE_KEY = "changhua_starlantern_v12_leaderboard";
-  const APP_VERSION = "v16.1";
+  const APP_VERSION = "v17";
   const FOURTEEN_DAYS_MS = 14 * 86400000;
   const ONE_DAY_MS = 24 * 3600000;
   const HERO_MAX_HP = 100;
@@ -13028,14 +13030,14 @@ return {draw,mix,log,enforce,passed,reward,home,debt,remediate,scopeFor,chapter,
 
 const voyage=(()=>{
 const $=id=>document.getElementById(id),subjects=['english','math','chinese','social','science'],names=s=>SUBJECT_LABEL[s],towns=DATA.towns;
-const rows=[
- ['克利克海賊團','甲板兵・浪牙','封住餐廳的跳板！先把廚房搶下來！','彎刀斜斬','盾長・銅錨','我的船板盾能撞破船舷，你可別掉進海裡！','雙盾衝撞','五千人的艦隊都聽我號令！這艘餐廳也得歸我！','吃了人家的飯，還要搶人家的船？','我身上每一寸都是武器，你拿什麼擋？','就用這雙手，把你趕下船！','才打穿一層甲就得意了？接我這門砲！','我的黃金鎧甲……居然裂開了！'],
- ['CP9','密探・夜哨','海列車即將離站，無關人員後退。','警棍突刺','教官・霜羽','聽見汽笛時，我的嵐腳已經封住月台。','嵐腳・裂軌','月台已封鎖。交出你的同伴。','我就是來接她的。','感情只會讓你的動作慢上半拍。','要是慢了，我就再往前一步！','剛才只是測試你的反應。','任務……失敗。'],
- ['巴洛克華克','百萬長者・沙蠍','雨地的路可不好認。把情報留下！','砂刃','億萬長者・金棘','今晚的賞金，我這雙金拳先收下了。','黃金重擊','這座城連一滴雨都要向我討。你想拿什麼來換？','雨是大家的，輪不到你開價。','沙子會埋掉所有承諾，連你也一樣。','那就先打碎你設的局！','腳下的沙還在動。你站得穩嗎？','這場雨……竟然真的來了。'],
- ['神之軍團','神兵・雲矛','神社前方是禁地，交出入境費！','雲槍','神官・金隼','踏進雲道，就得接受我的日輪試煉。','日輪裁決','你的腳步、呼吸，神全都聽得見。','那你一定也聽見島民在害怕。','雷聲之下，誰敢向神討個說法？','我敢。讓黃金鐘的聲音傳下去！','你以為躲過一道雷，就能躲過整片天空？','怎麼可能……神的預言錯了？'],
- ['唐吉訶德家族','港哨・紅帆','港口已經封了，別想去花田報信！','紅帆斬','幹部・心鎚','少主不愛聽秘密外流的聲音。我來敲碎它！','紅心巨鎚','咈咈咈……花田底下藏著多少秘密，你猜得到嗎？','我知道有人被迫忘了家人。','剪斷我的線，整個王國都會倒下喔。','讓他們自己決定怎麼活！','咈咈，鳥籠還在收緊。你剩幾步路？','我的線……一根也接不上了。'],
- ['百獸海賊團','給賦者・角棍','鬼島今晚開宴，這條石階不准外人上來！','鐵棍橫掃','真打・虎轟','虎爪一落，連鬼島的岩盤都得趴下！','虎爪碎岩','唔囉囉囉！爬到鬼島屋頂，還有力氣揮拳嗎？','下面還有人等我回去。','那就扛下這一棒，讓我看看你的決心！','我會站著走下這座島。','好！現在才值得我使出全力！','這一擊……我記住了。']
-];
+const rows=J.rows;
+
+
+
+
+
+
+
 const levels=['小怪','菁英','BOSS'],starts=[0,3,6],ends=[2,5,9],stage=b=>b.index<3?0:b.index<6?1:2;
 const num=b=>towns.findIndex(t=>t.id===b.townId),row=b=>rows[num(b)],active=b=>(b?.waveVersion||0)>=11;
 const date=(d=new Date())=>[d.getFullYear(),('0'+(d.getMonth()+1)).slice(-2),('0'+d.getDate()).slice(-2)].join('-');
@@ -13101,7 +13103,7 @@ function dashboard(){
  const a=data(),d=daily(),now=new Date();now.setDate(now.getDate()-(now.getDay()+6)%7);
  const since=date(now),counted=s=>d.hit[s]?.length||0;
  const box=$('daily11');
- box.innerHTML='<div class="d11top"><b>五科航海日誌</b><em>今日弱科加倍　'+names(d.weak)+' ×2</em></div>'+
+ box.innerHTML='<div class="d11top"><b>五科取經日誌</b><em>今日弱科加倍　'+names(d.weak)+' ×2</em></div>'+
  '<p>今日各答對 5 道不同題　'+(d.chest?'✓ 寶箱已領 12 星幣':'寶箱 '+subjects.filter(s=>counted(s)>=5).length+'/5　獎勵 12 星幣')+'　｜　五科連續 '+a.streak+' 天 ・ 今日足跡 '+Object.keys(d.played).length+'/5</p>'+
  '<div class="d11grid">'+subjects.map((s,i)=>{
  const wk=new Set(learn.db().log.filter(r=>r[0]>=since&&r[1]===s&&r[3]&&r[5]!=='repair').map(r=>r[2])).size;
@@ -14336,7 +14338,7 @@ const score = (() => {
   function getGear(id) {
     return DATA.gear.find((g) => g.id === id);
   }
-  function getHeroOrder() {
+J.bind(()=>state,()=>saveState(),()=>renderHub());  function getHeroOrder() {
     return Array.isArray(DATA.heroOrder) ? DATA.heroOrder : ["luffy", "gon", "killua", "zoro", "nami", "whiterose", "blackrose", "blacksamurai"];
   }
   function isHeroUnlocked(hid) {
@@ -15196,7 +15198,7 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
       if (cBanner) {
         const ch = curTab === "weak" ? null : champs[curTab];
         cBanner.textContent = curTab === "tower"
-          ? (ch ? `🏯 鎮妖塔週榜第一：【${ch.name}】（本週一重置週層數；歷史最高層永久保留！）` : "🏯 尚未有人登塔，快去無限鎮妖塔衝出第一筆紀錄！")
+          ? (ch ? `🏯 鎮妖塔週榜第一：【${ch.name}】（本週一重置週層數；歷史最高層永久保留！）` : "🏯 尚未有人登塔，快去嘟讀會考・無限鎮妖塔衝出第一筆紀錄！")
           : curTab === "weak"
             ? "📈 弱科進步榜：比較本週前後半段答題正確率提升幅度與錯題訂正積極度"
             : ch
@@ -15266,8 +15268,8 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
 
   /* ---- HUB VIEW ---- */
   function renderHub() {
-    try { ensureDailyGachaState158(); } catch (e) { console.error("gachaState init:", e); }
-    try { document.querySelectorAll('.qtotal').forEach(x=>x.textContent=library.all().length); } catch (e) {}
+J.bind(()=>state,()=>saveState(),()=>renderHub());    try { ensureDailyGachaState158(); } catch (e) { console.error("gachaState init:", e); }
+J.party(DATA,getActiveHeroObj().id);    try { document.querySelectorAll('.qtotal').forEach(x=>x.textContent=library.all().length); } catch (e) {}
     try { learn.home(); } catch (e) { console.error("learn.home:", e); }
     try { window.DemonTower16?.ensureTowerState?.(state); } catch (e) {}
     try { ARENA.syncMyEntry(); } catch (e) { console.error("arena sync:", e); }
@@ -15468,7 +15470,7 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
   }
   function startBattle(townId, preferAlt = false, sagaBoss = null, extraOpts = {}) {
 
-    if(townId==='baguashan'&&!extraOpts.duelMeta&&litTownCount()<5){showToast('需五科各通關 2 場，最近兩次通關平均達 80% 才能挑戰凱多。');return}
+    if(townId==='baguashan'&&!extraOpts.duelMeta&&litTownCount()<5){showToast('需五科各通關 2 場，最近兩次通關平均達 80% 才能挑戰如來考驗。');return}
     if(state.activeBattle?.awaitingNext&&!state.activeBattle.completed&&!learn.passed(state.activeBattle)){
       showToast("請先完成上一題的觀念確認。");return resumeBattle()
     }
@@ -15691,14 +15693,14 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
     const heroImg = document.getElementById("actor-hero-img");
     if (heroImg && hs) {
       heroImg.dataset.idle = hs.idle;
-      heroImg.dataset.attack = hs.attack;
+      heroImg.dataset.attack = hs.attack; heroImg.dataset.charge = hs.charge || hs.idle;
       heroImg.dataset.hurt = hs.hurt;
       heroImg.dataset.ko = hs.ko;
       heroImg.dataset.tier3 = hs.tier3 || hs.attack;
       heroImg.dataset.tier4 = hs.tier4 || hs.tier3 || hs.attack;
       const hPose = ab.heroHp <= 0 ? "ko" : "idle";
-      heroImg.src = hs[hPose];
-      heroImg.alt = hs.name;
+      heroImg.src = hs[hPose];J.wear(heroImg,hs.id);
+      heroImg.alt = hs.name; heroActor.dataset.cast=hs.id;
       heroActor.dataset.pose = hPose;
       heroActor.classList.toggle("is-ko", ab.heroHp <= 0);
     }
@@ -16040,7 +16042,7 @@ const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
     if (kind === "boss") {
       if (window.BattleFX) {
         const useSagaMove = !moveObj?.evolved && !moveObj?.signature && tierIdx === 0 && hero.id === "luffy" && ab?.customLuffyMove;
-        window.BattleFX.playHeroAttack({
+J.strike(hero.id,streak);        window.BattleFX.playHeroAttack({
           dmgText,
           streak,
           isSuper: !!extra.isSuper,
@@ -16213,7 +16215,7 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
       const v16Pas = window.DemonTower16?.applyHeroPassiveCorrect?.(hero.id, streak, isSuper157) || { heal: 0, dmgMult: 1, note: "" };
       if (v16Pas.heal > 0) { ab.heroHp = Math.min(ab.heroMaxHp, (ab.heroHp || 0) + v16Pas.heal); showToast(`🌹 ${v16Pas.note}`); }
       else if (v16Pas.note) showToast(`✦ ${v16Pas.note}`);
-      const rawBase=calcHeroAttackDmg(streak,lv,hero)+(moveObj?.bonus||0);
+      const rawBase=calcHeroAttackDmg(streak,lv,hero)+(moveObj?.bonus||0)+(J.equip(hero.id)?.bonus||0);
       const mult157=(isPerfectSuper157?1.85:isSuper157?1.55:1)*(v16Pas.dmgMult||1);
       const hitPower=Math.round((rawBase+3*((q.difficulty||2)-1))*mult157);
       const dmg=voyage.active(ab)?voyage.damage(ab,hitPower):numCorrect===8?Math.max(ab.bossHp,hitPower):hitPower;
@@ -16547,16 +16549,16 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
     document.getElementById("saga-progress-fill").style.width = `${Math.round((cleared / Math.max(1, bosses.length)) * 100)}%`;
     // Match the 6 bosses that already have exclusive 4-pose sprites & pixel portraits
     const officialPortraitByName = {
-      "克利克提督": DATA.bossMeta?.fangyuan?.avatar,
-      "羅布・路基": DATA.bossMeta?.roundhouse?.avatar,
-      "克洛克達爾": DATA.bossMeta?.lukang?.avatar,
-      "沙・克洛克達爾": DATA.bossMeta?.lukang?.avatar,
-      "艾涅爾": DATA.bossMeta?.xihu?.avatar,
-      "神・艾涅爾": DATA.bossMeta?.xihu?.avatar,
-      "唐吉訶德·多佛朗明哥": DATA.bossMeta?.tianwei?.avatar,
-      "多佛朗明哥": DATA.bossMeta?.tianwei?.avatar,
-      "凱多": DATA.bossMeta?.baguashan?.avatar,
-      "百獸・凱多": DATA.bossMeta?.baguashan?.avatar
+      "牛魔王": DATA.bossMeta?.fangyuan?.avatar,
+      "紅孩兒": DATA.bossMeta?.roundhouse?.avatar,
+      "蜘蛛精": DATA.bossMeta?.lukang?.avatar,
+      "蜘蛛精": DATA.bossMeta?.lukang?.avatar,
+      "金翅大鵬": DATA.bossMeta?.xihu?.avatar,
+      "金翅大鵬": DATA.bossMeta?.xihu?.avatar,
+      "唐吉訶德·黃眉大王": DATA.bossMeta?.tianwei?.avatar,
+      "黃眉大王": DATA.bossMeta?.tianwei?.avatar,
+      "如來考驗": DATA.bossMeta?.baguashan?.avatar,
+      "如來考驗": DATA.bossMeta?.baguashan?.avatar
     };
     const emblemColors = ["#b91c1c", "#1e3a8a", "#9333ea", "#0f766e", "#b45309", "#374151"];
     const groups = ["東海篇", "偉大航路「樂園」", "新世界篇"];
@@ -16623,27 +16625,27 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
   function buildPools158() {
     const I = window.IMGS || {};
     const avatars = [
-      { id: "av_guard_eng", pool: "avatar", type: "avatar", rarity: "common", cat: "五科守護者", name: "潮汐守護者", icon: "🦀", src: I["assets/crab_user_avatar.jpg"], frame: "", desc: "英文・潮汐海堡守護者頭像", shardCost: 8 },
-      { id: "av_guard_math", pool: "avatar", type: "avatar", rarity: "common", cat: "五科守護者", name: "鐘樓機關長", icon: "🚂", src: I["assets/conductor_avatar.jpg"], frame: "", desc: "數學・鐵輪鐘樓堡守護者頭像", shardCost: 8 },
-      { id: "av_guard_chi", pool: "avatar", type: "avatar", rarity: "common", cat: "五科守護者", name: "砂城守印官", icon: "🦁", src: I["assets/lion_avatar.jpg"], frame: "", desc: "國文・砂影古城堡守護者頭像", shardCost: 8 },
-      { id: "av_guard_soc", pool: "avatar", type: "avatar", rarity: "common", cat: "五科守護者", name: "蒸汽領航員", icon: "🐂", src: I["assets/ox_avatar.jpg"], frame: "", desc: "社會・黃金蒸汽堡守護者頭像", shardCost: 8 },
-      { id: "av_guard_sci", pool: "avatar", type: "avatar", rarity: "rare", cat: "五科守護者", name: "薔薇巡林官", icon: "🐝", src: I["assets/bee_avatar.jpg"], frame: "", desc: "自然・薔薇鬥技堡守護者頭像", shardCost: 15 },
-      { id: "av_guard_all", pool: "avatar", type: "avatar", rarity: "epic", cat: "五科守護者", name: "星冕守護神", icon: "🏮", src: I["assets/guardian_avatar.jpg"], frame: "", desc: "五科總壇・星冕王座城守護神", shardCost: 28 },
-      { id: "av_boss_krieg", pool: "avatar", type: "avatar", rarity: "rare", cat: "六 Boss Q版", name: "克利克提督 Q版", icon: "🛡", src: I["assets/sprites/krieg/avatar.png"], frame: "", desc: "東海提督 Q版頭像", shardCost: 15 },
-      { id: "av_boss_lucci", pool: "avatar", type: "avatar", rarity: "rare", cat: "六 Boss Q版", name: "羅布・路基 Q版", icon: "🐆", src: I["assets/sprites/lucci/avatar.png"], frame: "", desc: "CP9 王牌特工 Q版頭像", shardCost: 15 },
-      { id: "av_boss_croc", pool: "avatar", type: "avatar", rarity: "epic", cat: "六 Boss Q版", name: "克洛克達爾 Q版", icon: "🏜", src: I["assets/sprites/crocodile/avatar.png"], frame: "", desc: "沙之社長 Q版頭像", shardCost: 28 },
-      { id: "av_boss_enel", pool: "avatar", type: "avatar", rarity: "epic", cat: "六 Boss Q版", name: "神・艾涅爾 Q版", icon: "⚡", src: I["assets/sprites/enel/avatar.png"], frame: "", desc: "轟雷果實 Q版頭像", shardCost: 28 },
-      { id: "av_boss_doffy", pool: "avatar", type: "avatar", rarity: "epic", cat: "六 Boss Q版", name: "多佛朗明哥 Q版", icon: "🦩", src: I["assets/sprites/doflamingo/avatar.png"], frame: "", desc: "線線果實 Q版頭像", shardCost: 28 },
-      { id: "av_boss_kaido", pool: "avatar", type: "avatar", rarity: "legend", cat: "六 Boss Q版", name: "百獸・凱多 Q版", icon: "🐉", src: I["assets/sprites/kaido/avatar.png"], frame: "gold", desc: "傳說四皇 Q版金邊頭像", shardCost: 48 },
-      { id: "av_pose_luffy_g2", pool: "avatar", type: "avatar", rarity: "rare", cat: "連擊姿勢", name: "魯夫・二檔連擊", icon: "💨", src: I["assets/sprites/luffy/gear2.png"], frame: "", desc: "蒸氣 JET 連擊姿勢頭像", shardCost: 15 },
-      { id: "av_pose_luffy_g3", pool: "avatar", type: "avatar", rarity: "epic", cat: "連擊姿勢", name: "魯夫・三檔重拳", icon: "✊", src: I["assets/sprites/luffy/gear3.png"], frame: "", desc: "霸氣象槍姿勢頭像", shardCost: 28 },
-      { id: "av_pose_zoro_u1", pool: "avatar", type: "avatar", rarity: "rare", cat: "連擊姿勢", name: "索隆・鬼斬姿勢", icon: "⚔", src: I["assets/sprites/zoro/ult1.png"], frame: "", desc: "三刀流連擊姿勢頭像", shardCost: 15 },
-      { id: "av_pose_zoro_u2", pool: "avatar", type: "avatar", rarity: "epic", cat: "連擊姿勢", name: "索隆・三千世界", icon: "🌪", src: I["assets/sprites/zoro/ult2.png"], frame: "", desc: "奧義斬擊姿勢頭像", shardCost: 28 },
-      { id: "av_pose_nami_u2", pool: "avatar", type: "avatar", rarity: "epic", cat: "連擊姿勢", name: "娜美・宙斯雷光", icon: "🌩", src: I["assets/sprites/nami/ult2.png"], frame: "", desc: "雷雲天候姿勢頭像", shardCost: 28 },
-      { id: "av_pose_killua_gs", pool: "avatar", type: "avatar", rarity: "epic", cat: "連擊姿勢", name: "奇犽・神速疾影", icon: "⚡", src: I["assets/sprites/killua/attack.png"], frame: "", desc: "疾風迅雷連擊姿勢頭像", shardCost: 28 },
-      { id: "av_gold_luffy", pool: "avatar", type: "avatar", rarity: "legend", cat: "限定金框", name: "限定金框・王座魯夫", icon: "👑", src: I["assets/sprites/luffy/avatar.png"], frame: "gold", desc: "限定金框：大廳與排行榜綻放金光", shardCost: 45 },
-      { id: "av_gold_gon", pool: "avatar", type: "avatar", rarity: "legend", cat: "限定金框", name: "限定金框・覺醒小傑", icon: "🌟", src: I["assets/sprites/gon/avatar.png"], frame: "gold", desc: "限定金框：強化系金色念氣邊框", shardCost: 45 },
-      { id: "av_gold_killua", pool: "avatar", type: "avatar", rarity: "legend", cat: "限定金框", name: "限定金框・雷神奇犽", icon: "💎", src: I["assets/sprites/killua/avatar.png"], frame: "gold", desc: "限定金框：雷電光環閃耀邊框", shardCost: 50 },
+      { id: "av_guard_eng", pool: "avatar", type: "avatar", rarity: "common", cat: "五科守護者", name: "潮汐守護者", icon: "🦀", src: I["assets/crab_user_avatar.jpg"], frame: "", desc: "英文・火焰山守護者頭像", shardCost: 8 },
+      { id: "av_guard_math", pool: "avatar", type: "avatar", rarity: "common", cat: "五科守護者", name: "鐘樓機關長", icon: "🚂", src: I["assets/conductor_avatar.jpg"], frame: "", desc: "數學・枯松澗守護者頭像", shardCost: 8 },
+      { id: "av_guard_chi", pool: "avatar", type: "avatar", rarity: "common", cat: "五科守護者", name: "砂城守印官", icon: "🦁", src: I["assets/lion_avatar.jpg"], frame: "", desc: "國文・盤絲洞守護者頭像", shardCost: 8 },
+      { id: "av_guard_soc", pool: "avatar", type: "avatar", rarity: "common", cat: "五科守護者", name: "蒸汽領航員", icon: "🐂", src: I["assets/ox_avatar.jpg"], frame: "", desc: "社會・獅駝嶺守護者頭像", shardCost: 8 },
+      { id: "av_guard_sci", pool: "avatar", type: "avatar", rarity: "rare", cat: "五科守護者", name: "薔薇巡林官", icon: "🐝", src: I["assets/bee_avatar.jpg"], frame: "", desc: "自然・小雷音寺守護者頭像", shardCost: 15 },
+      { id: "av_guard_all", pool: "avatar", type: "avatar", rarity: "epic", cat: "五科守護者", name: "星冕守護神", icon: "🏮", src: I["assets/guardian_avatar.jpg"], frame: "", desc: "五科總壇・靈山守護神", shardCost: 28 },
+      { id: "av_boss_krieg", pool: "avatar", type: "avatar", rarity: "rare", cat: "六 Boss Q版", name: "牛魔王 Q版", icon: "🛡", src: I["assets/sprites/krieg/avatar.png"], frame: "", desc: "東海提督 Q版頭像", shardCost: 15 },
+      { id: "av_boss_lucci", pool: "avatar", type: "avatar", rarity: "rare", cat: "六 Boss Q版", name: "紅孩兒 Q版", icon: "🐆", src: I["assets/sprites/lucci/avatar.png"], frame: "", desc: "CP9 王牌特工 Q版頭像", shardCost: 15 },
+      { id: "av_boss_croc", pool: "avatar", type: "avatar", rarity: "epic", cat: "六 Boss Q版", name: "蜘蛛精 Q版", icon: "🏜", src: I["assets/sprites/crocodile/avatar.png"], frame: "", desc: "沙之社長 Q版頭像", shardCost: 28 },
+      { id: "av_boss_enel", pool: "avatar", type: "avatar", rarity: "epic", cat: "六 Boss Q版", name: "金翅大鵬 Q版", icon: "⚡", src: I["assets/sprites/enel/avatar.png"], frame: "", desc: "轟雷果實 Q版頭像", shardCost: 28 },
+      { id: "av_boss_doffy", pool: "avatar", type: "avatar", rarity: "epic", cat: "六 Boss Q版", name: "黃眉大王 Q版", icon: "🦩", src: I["assets/sprites/doflamingo/avatar.png"], frame: "", desc: "線線果實 Q版頭像", shardCost: 28 },
+      { id: "av_boss_kaido", pool: "avatar", type: "avatar", rarity: "legend", cat: "六 Boss Q版", name: "如來考驗 Q版", icon: "🐉", src: I["assets/sprites/kaido/avatar.png"], frame: "gold", desc: "傳說四皇 Q版金邊頭像", shardCost: 48 },
+      { id: "av_pose_luffy_g2", pool: "avatar", type: "avatar", rarity: "rare", cat: "連擊姿勢", name: "孫悟空・筋斗雲連擊", icon: "💨", src: I["assets/sprites/luffy/gear2.png"], frame: "", desc: "蒸氣 JET 連擊姿勢頭像", shardCost: 15 },
+      { id: "av_pose_luffy_g3", pool: "avatar", type: "avatar", rarity: "epic", cat: "連擊姿勢", name: "孫悟空・法天象地重拳", icon: "✊", src: I["assets/sprites/luffy/gear3.png"], frame: "", desc: "霸氣象槍姿勢頭像", shardCost: 28 },
+      { id: "av_pose_zoro_u1", pool: "avatar", type: "avatar", rarity: "rare", cat: "連擊姿勢", name: "沙悟淨・鬼斬姿勢", icon: "⚔", src: I["assets/sprites/zoro/ult1.png"], frame: "", desc: "三刀流連擊姿勢頭像", shardCost: 15 },
+      { id: "av_pose_zoro_u2", pool: "avatar", type: "avatar", rarity: "epic", cat: "連擊姿勢", name: "沙悟淨・三千世界", icon: "🌪", src: I["assets/sprites/zoro/ult2.png"], frame: "", desc: "奧義斬擊姿勢頭像", shardCost: 28 },
+      { id: "av_pose_nami_u2", pool: "avatar", type: "avatar", rarity: "epic", cat: "連擊姿勢", name: "小白龍・宙斯雷光", icon: "🌩", src: I["assets/sprites/nami/ult2.png"], frame: "", desc: "雷雲天候姿勢頭像", shardCost: 28 },
+      { id: "av_pose_killua_gs", pool: "avatar", type: "avatar", rarity: "epic", cat: "連擊姿勢", name: "唐三藏・神速疾影", icon: "⚡", src: I["assets/sprites/killua/attack.png"], frame: "", desc: "疾風迅雷連擊姿勢頭像", shardCost: 28 },
+      { id: "av_gold_luffy", pool: "avatar", type: "avatar", rarity: "legend", cat: "限定金框", name: "限定金框・王座孫悟空", icon: "👑", src: I["assets/sprites/luffy/avatar.png"], frame: "gold", desc: "限定金框：大廳與排行榜綻放金光", shardCost: 45 },
+      { id: "av_gold_gon", pool: "avatar", type: "avatar", rarity: "legend", cat: "限定金框", name: "限定金框・覺醒豬八戒", icon: "🌟", src: I["assets/sprites/gon/avatar.png"], frame: "gold", desc: "限定金框：強化系金色念氣邊框", shardCost: 45 },
+      { id: "av_gold_killua", pool: "avatar", type: "avatar", rarity: "legend", cat: "限定金框", name: "限定金框・雷神唐三藏", icon: "💎", src: I["assets/sprites/killua/avatar.png"], frame: "gold", desc: "限定金框：雷電光環閃耀邊框", shardCost: 50 },
       { id: "av_gold_star", pool: "avatar", type: "avatar", rarity: "legend", cat: "限定金框", name: "限定金框・星燈之王", icon: "🏆", src: I["assets/guardian_avatar.jpg"], frame: "legend", desc: "最高榮耀：虹金星燈雙環傳說框", shardCost: 60 }
     ];
     const fx = [
@@ -16944,7 +16946,7 @@ document.getElementById('retry13')?.addEventListener('click',()=>{if(isTownUnloc
     let isLimited = false;
     let isSpec16 = false;
     if (payMode === "spec") {
-      if ((state.gachaSpecTickets || 0) < 1) { showToast("沒有特殊扭蛋券！挑戰無限鎮妖塔每 10 層 Boss 寶箱掉落（弱科層雙倍）！"); return; }
+      if ((state.gachaSpecTickets || 0) < 1) { showToast("沒有特殊扭蛋券！挑戰嘟讀會考・無限鎮妖塔每 10 層 Boss 寶箱掉落（弱科層雙倍）！"); return; }
       state.gachaSpecTickets -= 1; count = 1; isSpec16 = true; activeGachaPool158 = "limited";
     } else if (activeGachaPool158 === "limited") {
       showToast("限定池限用「特殊扭蛋券」（鎮妖塔每 10 層寶箱掉落）！普通券／星幣請切換前三池。");
@@ -17739,13 +17741,13 @@ previewMonth14();    const mount = document.getElementById("unit-toggles-mount")
     const active = getActiveHeroObj();
     const grid = document.getElementById("hero-modal-grid");
     if (grid && DATA.heroes) {
-      grid.innerHTML = getHeroOrder().map((hid) => {
+      grid.innerHTML = [...J.order,...getHeroOrder().filter(x=>!J.order.includes(x))].map((hid) => {
         const h = Signature.skin(DATA.heroes[hid],evo.stage());
         if (!h) return "";
         const unlocked = isHeroUnlocked(h.id);
         const isSel = unlocked && active.id === h.id;
         return `
-          <div class="hero-modal-card ${isSel ? "active" : ""} ${unlocked ? "" : "locked"}">
+          <div data-cast="${h.id}" class="hero-modal-card ${isSel ? "active" : ""} ${unlocked ? "" : "locked"}">
             <div class="hero-modal-poses">
               <img src="${h.idle}" alt="${escapeHtml(h.name)}待機" />
               <img src="${h.attack}" alt="${escapeHtml(h.name)}必殺技" />
