@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script><script src="v16-art.js"></script><script src="v16-tower.js"></script><script src="v16-exam.js"></script><script src="j-art.js"></script><script src="j17.js"></script><link rel="stylesheet" href="j17.css">
+<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none';"><meta charset="utf-8"><script>window.IMGS={}</script><script src=v11-art0.js></script><script src=v11-art1.js></script><script src=v11-art2.js></script><script src=v11-art3.js></script><script src=v11-art4.js></script><script src=v11-art5.js></script><script src="v16-art.js"></script><script src="v16-tower.js"></script><script src="v16-exam.js"></script><script src="j-art.js?rev=17b"></script><script src="j17.js?rev=17b"></script><link rel="stylesheet" href="j17.css?rev=17b">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>嘟讀會考 v17｜西遊神兵</title>
@@ -4862,7 +4862,7 @@ body:has(#view-battle.active) #topbar{display:none}
     <!-- VIEW 1: WORLD HUB -->
     <main class="view active" id="view-hub" aria-label="王國城堡冒險地圖">
       <div class="hub-container">
-<div id="jnav"><div id="cast-track" role="group" aria-label="取經夥伴"></div><button onclick="J.open(true)">✦ 武器扭蛋</button><button onclick="J.open(false)">武器圖鑑・裝備</button></div><dialog id="forge"></dialog>
+<div id="jnav"><button onclick="J.open(true)">✦ 武器扭蛋</button><button onclick="J.open(false)">武器圖鑑・裝備</button></div><dialog id="forge"></dialog>
         <div class="resume-banner" id="resume-banner" hidden>
           <div class="resume-banner-text" id="resume-banner-text">
             偵測到未完成的戰鬥進度
@@ -9955,7 +9955,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
       const streak = Math.max(1, opts.streak || 1);
       const isSuper = !!opts.isSuper;
       const isPerfectSuper = !!opts.isPerfectSuper;
-      const poseVariant = isSuper ? (isPerfectSuper ? "super_perfect" : "super_normal") : pickComboPose157(streak, opts.lastPoseId || "");
+      const poseVariant = isSuper ? (isPerfectSuper ? "super_perfect" : "super_normal") : document.getElementById("actor-hero").classList.contains("j-range") ? "single_slash" : pickComboPose157(streak, opts.lastPoseId || "");
       window.BattleFX._lastPoseId = poseVariant;
       if (opts.onPosePicked) opts.onPosePicked(poseVariant);
 
@@ -9974,7 +9974,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
       const boss = document.getElementById("actor-boss");
       const stageEl = document.getElementById("battle-stage");
       const isCaster = fxKind === "thunder" || fxKind === "zeus";
-      const dashPx = calcDashDist(isCaster);
+      const dashPx=J.distance(hero,boss);
       const triggerHeavyShake = () => {
         if (!stageEl) return;
         stageEl.classList.remove("shake-heavy");
@@ -10138,7 +10138,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
           spawnSpeedLines("#7dd3fc", 10, 0.28);
           if (hero) {
             hero.style.transition = "transform 120ms cubic-bezier(0.12, 0.9, 0.28, 1)";
-            hero.style.transform = `translateX(${Math.round(dashPx * 0.92)}px) translateY(-8px) scaleX(-1) rotate(-10deg)`;
+            hero.style.transform = `translateX(${Math.round(dashPx * 0.92)}px) translateY(-8px) scaleX(1) rotate(-10deg)`;
           }
         } else if (poseVariant === "rush_triple") {
           // Explosive forward dash
@@ -10156,7 +10156,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
           spawnSpeedLines("#38bdf8", 20, 0.38);
           if (hero) {
             hero.style.transition = "transform 135ms cubic-bezier(0.1, 0.92, 0.25, 1)";
-            hero.style.transform = `translateX(${Math.round(dashPx * 0.95)}px) translateY(-62px) rotate(-14deg) scale(1.1)`;
+            hero.style.transform = `translateX(${Math.round(dashPx * 0.95)}px) translateY(-24px) rotate(-14deg) scale(1.1)`;
           }
         } else if (poseVariant === "air_cross") {
           setActorPose("hero", "attack");
@@ -10164,7 +10164,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
           spawnSpeedLines("#ec4899", 20, 0.38);
           if (hero) {
             hero.style.transition = "transform 130ms cubic-bezier(0.1, 0.92, 0.25, 1)";
-            hero.style.transform = `translateX(${Math.round(dashPx * 1.04)}px) translateY(-54px) scaleX(-1) rotate(12deg) scale(1.08)`;
+            hero.style.transform = `translateX(${Math.round(dashPx * 1.04)}px) translateY(-24px) scaleX(1) rotate(12deg) scale(1.08)`;
           }
         } else {
           // air_meteor
@@ -10173,7 +10173,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
           spawnSpeedLines("#fde047", 22, 0.4);
           if (hero) {
             hero.style.transition = "transform 135ms cubic-bezier(0.1, 0.92, 0.25, 1)";
-            hero.style.transform = `translateX(${Math.round(dashPx * 1.0)}px) translateY(-74px) rotate(8deg) scale(1.16)`;
+            hero.style.transform = `translateX(${Math.round(dashPx * 1.0)}px) translateY(-24px) rotate(8deg) scale(1.16)`;
           }
         }
       }, 115);
@@ -10209,7 +10209,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
             setActorPose("hero", "tier3");
             if (hero) {
               hero.style.transition = "transform 95ms ease-in";
-              hero.style.transform = `translateX(${Math.round(dashPx * 1.12)}px) translateY(-68px) scaleX(1) rotate(-8deg) scale(1.12)`;
+              hero.style.transform = `translateX(${Math.round(dashPx * 1.12)}px) translateY(-24px) scaleX(1) rotate(-8deg) scale(1.12)`;
             }
           } else {
             // air_meteor plunge
@@ -10319,7 +10319,7 @@ return {thresholds,init,form,key,active,paint,strike,transform,attack,sequence,p
       isPlaying = true;
       const hero = document.getElementById("actor-hero");
       const boss = document.getElementById("actor-boss");
-      const dashPx = calcDashDist(fxTheme === "lightning" || fxTheme === "string");
+      const dashPx = Math.min(calcDashDist(fxTheme === "lightning" || fxTheme === "string"), Math.max(5,(boss.getBoundingClientRect().left-hero.getBoundingClientRect().left)*.59));
 
       // WINDUP
       showCallout(moveLabel, false, 2);
@@ -15269,7 +15269,7 @@ ab.xpEarned=(ab.xpEarned||0)+bonusXp;
   /* ---- HUB VIEW ---- */
   function renderHub() {
 J.bind(()=>state,()=>saveState(),()=>renderHub());    try { ensureDailyGachaState158(); } catch (e) { console.error("gachaState init:", e); }
-J.party(DATA,getActiveHeroObj().id);    try { document.querySelectorAll('.qtotal').forEach(x=>x.textContent=library.all().length); } catch (e) {}
+    try { document.querySelectorAll('.qtotal').forEach(x=>x.textContent=library.all().length); } catch (e) {}
     try { learn.home(); } catch (e) { console.error("learn.home:", e); }
     try { window.DemonTower16?.ensureTowerState?.(state); } catch (e) {}
     try { ARENA.syncMyEntry(); } catch (e) { console.error("arena sync:", e); }
@@ -15711,7 +15711,7 @@ J.party(DATA,getActiveHeroObj().id);    try { document.querySelectorAll('.qtotal
     const bossActor = document.getElementById("actor-boss");
     const bossSpriteEl = document.getElementById("actor-boss-img");
     const wantedPlaque = document.getElementById("boss-wanted-plaque");
-    document.getElementById("battle-boss-name").textContent = ab.bossDisplayName || town.bossName;
+    J.syncEnemy(ab,town);    document.getElementById("battle-boss-name").textContent = ab.bossDisplayName || town.bossName;
     const bossDead = ab.bossHp <= 0;
     if (bm && bm.ready) {
       bossImgEl.hidden = false;
@@ -16042,7 +16042,7 @@ const canSpeech = !!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
     if (kind === "boss") {
       if (window.BattleFX) {
         const useSagaMove = !moveObj?.evolved && !moveObj?.signature && tierIdx === 0 && hero.id === "luffy" && ab?.customLuffyMove;
-J.strike(hero.id,streak);        window.BattleFX.playHeroAttack({
+if(state.settings.motion!==false) J.strike(hero.id,streak);        window.BattleFX.playHeroAttack({
           dmgText,
           streak,
           isSuper: !!extra.isSuper,
@@ -16183,9 +16183,11 @@ if(ab.pending13)playTransitions13(ab);else renderBattle();
       const streak = getStreakFromAnswers(ab.answers);
       ab.maxCombo = Math.max(ab.maxCombo || 0, streak);
       const tierIdx = getComboTierIndex(streak);
-      const original=hero?.moves?.[tierIdx] || hero?.moves?.[0];
+      const moveBase=hero?.moves?.[tierIdx]||hero?.moves?.[0], weapon=J.equip(hero.id);
+      const original=weapon&&weapon.tier!==1?{...moveBase,name:weapon.n+(weapon.cat==='槍械'?'・連射':'・破陣')}:moveBase;
       const numCorrect=ab.answers.filter(a=>a?.isCorrect).length;
-      const moveObj=ab.mode==="exam"?original:Signature.ultimate(evo.move(qSubj,numCorrect,original),hero,evo.stage(),numCorrect,streak);
+      let moveObj=ab.mode==="exam"?original:Signature.ultimate(evo.move(qSubj,numCorrect,original),hero,evo.stage(),numCorrect,streak);
+ if(weapon&&weapon.tier!==1)moveObj={...moveObj,name:original.name};
       let isSuper157 = false, isPerfectSuper157 = false;
       if (!ab.afterKO && (ab.superGauge || 0) >= 100) {
         isSuper157 = true;
