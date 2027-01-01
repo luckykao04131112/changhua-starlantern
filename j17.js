@@ -30,73 +30,202 @@ let card=document.createElement('article'),owned=d.own.includes(t.i),on=d.eq[h]=
 if(on)card.classList.add('activeWeapon');card.style.color=colors[t.r];card.innerHTML='<img style="filter:'+(owned?'none':'brightness(.16)')+'" src="'+t.img+'"><b>'+t.n+'</b><small>'+labels[t.r]+(t.tier?'・'+t.tier+'階':'')+'｜'+t.cat+'｜'+t.who+'<br>攻擊 +'+t.bonus+'</small><button>'+(owned?on?'裝備中':ok?'已取得・裝備':'已取得・切換夥伴':lock?'通關 '+need(t)+' 場':'扭蛋／兌換 '+t.cost+' 碎片')+'</button>'
 let b=card.querySelector('button');b.disabled=!ok;b.onclick=()=>{if(owned)d.eq[h]=t.i;else{d.f-=t.cost;d.own.push(t.i)}save();draw(false)};grid.append(card)}}
 
+const NATIVE_MAP = { 0: 'whiterose', 1: 'blackrose', 2: 'blacksamurai', 8: 'gon' }
+const SPIRIT_DIMS = {
+ gon: [[242, 232], [348, 197]],
+ whiterose: [[215, 310], [320, 221]],
+ blackrose: [[275, 310], [320, 285]],
+ blacksamurai: [[253, 310], [320, 255]]
+}
+function isNative(h, t) {
+ return !!t && ((t.tier === 1 && t.owner === h) || NATIVE_MAP[t.i] === h)
+}
+function moveName(t, baseMove, isSuper) {
+ if (!t) return baseMove?.name || ''
+ const custom = {
+  0: ['聖光斬', '聖光終焉斬'],
+  1: ['棘鞭橫掃', '夜棘絕殺'],
+  2: ['居合閃', '無明一閃'],
+  3: ['定海神針', '齊天撼世棍'],
+  4: ['筋斗騰雲', '萬里雲破'],
+  5: ['金光護體', '齊天金霞'],
+  6: ['佛門連射', '禪心火網'],
+  7: ['梵光守護', '錦襴金鐘'],
+  8: ['九齒突擊', '天河傾落'],
+  9: ['降妖重擊', '流沙鎮岳'],
+  10: ['龍珠靈光', '四海龍吟'],
+  11: ['雷霆貫穿', '萬雷齊射'],
+  12: ['巨浪穿刺', '海神狂濤'],
+  40: ['寒月破陣', '寒月冰潮斬'],
+  45: ['銀紋連射', '雙星銀彈雨'],
+  49: ['火神掃射', '火神終焉砲'],
+  50: ['紫晶飛星', '紫晶星落'],
+  54: ['紫龍斬', '紫龍天劍極'],
+  55: ['赤金破陣', '赤金擎天棍'],
+  59: ['凌霄橫掃', '凌霄破天棍']
+ }
+ if (custom[t.i]) return t.n + '・' + custom[t.i][isSuper ? 1 : 0]
+ if (t.cat === '槍械') return t.n + (isSuper ? '・暴雨彈幕' : '・連射')
+ if (t.cat === '劍刀') return t.n + (isSuper ? '・極刃絕斬' : '・斬')
+ if (t.cat === '法寶') return t.n + (isSuper ? '・法寶覺醒' : '・秘術')
+ if (t.cat === '防具') return t.n + (isSuper ? '・神鎧鎮壓' : '・反震')
+ return t.n + (isSuper ? '・奧義天崩' : '・破陣')
+}
+function weaponBounds(x, y, angleDeg, ix, iy, iw, ih) {
+ const rad = angleDeg * Math.PI / 180
+ const cos = Math.cos(rad), sin = Math.sin(rad)
+ const pts = [[ix, iy], [ix + iw, iy], [ix, iy + ih], [ix + iw, iy + ih]].map(([px, py]) => [
+  x + px * cos - py * sin,
+  y + px * sin + py * cos
+ ])
+ return {
+  minX: Math.min(...pts.map(p => p[0])),
+  maxX: Math.max(...pts.map(p => p[0])),
+  minY: Math.min(...pts.map(p => p[1])),
+  maxY: Math.max(...pts.map(p => p[1]))
+ }
+}
 const dressed = new Map()
-function composite(h,t,attack){
- const key=[h,t.i,attack].join('-')
- if(dressed.has(key))return dressed.get(key)
- const [w,height,x,y,base]=window.JGrip[h][attack?1:0]
- const gun=t.cat==='槍械',heavy=[6,48,49].includes(t.i)
- const blade=t.cat==='劍刀'||/斧|棍|鏟|棒|杖|錘|三叉戟|釘耙|冰輪|雙月|雪魄/.test(t.n)
- const size=height*(heavy?.61:gun?.45:blade?(attack?.54:.44):.36)
- const angle=gun?(heavy?0:30):blade?(attack?36:-26):0
- const anchor=heavy?[.31,.58]:gun?[.22,.73]:blade?[.19,.81]:[.42,.52]
- const extra=gun?.64:blade?(attack?.69:.34):.21
- const ext=Math.round(height*extra),width=w+ext
- let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'">'
- svg+='<image width="'+w+'" height="'+height+'" href="'+base+'"/>'
- svg+='<g transform="translate('+x+' '+y+') rotate('+angle+')"><image x="'+(-size*anchor[0])+'" y="'+(-size*anchor[1])+'" width="'+size+'" height="'+size+'" href="'+t.img+'"/></g>'
- if(blade||gun)svg+='<clipPath id="grip"><ellipse cx="'+(x-4)+'" cy="'+y+'" rx="15" ry="15"/></clipPath><image width="'+w+'" height="'+height+'" clip-path="url(#grip)" href="'+base+'"/>'
- const url='data:image/svg+xml;base64,'+btoa(svg+'</svg>')
- dressed.set(key,url);return url
+function composite(h, t, attack) {
+ const key = [h, t.i, attack ? 1 : 0].join('-')
+ if (dressed.has(key)) return dressed.get(key)
+ const [w, height, x, y, base] = window.JGrip[h][attack ? 1 : 0]
+ const gun = t.cat === '槍械', heavy = [6, 48, 49].includes(t.i)
+ const blade = t.cat === '劍刀' || /斧|棍|鏟|棒|杖|錘|三叉戟|釘耙|冰輪|雙月|雪魄/.test(t.n)
+ const size = height * (heavy ? .61 : gun ? .45 : blade ? (attack ? .54 : .44) : .36)
+ const angle = gun ? (heavy ? 0 : 30) : blade ? (attack ? 36 : -26) : 0
+ const anchor = heavy ? [.31, .58] : gun ? [.22, .73] : blade ? [.19, .81] : [.42, .52]
+ const ix = -size * anchor[0], iy = -size * anchor[1]
+ const b = weaponBounds(x, y, angle, ix, iy, size, size)
+ const leftPad = Math.max(0, Math.ceil(4 - b.minX))
+ const topPad = Math.max(0, Math.ceil(6 - b.minY))
+ const rightPad = Math.max(Math.round(height * (gun ? .64 : blade ? (attack ? .69 : .34) : .21)), Math.ceil(b.maxX + 6 - w))
+ const bottomPad = Math.max(0, Math.ceil(b.maxY + 4 - height))
+ const width = w + leftPad + rightPad
+ const totalH = height + topPad + bottomPad
+ const clipId = 'grip-' + key
+ let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + totalH + '" viewBox="0 0 ' + width + ' ' + totalH + '">'
+ svg += '<image x="' + leftPad + '" y="' + topPad + '" width="' + w + '" height="' + height + '" href="' + base + '"/>'
+ svg += '<g transform="translate(' + (x + leftPad) + ' ' + (y + topPad) + ') rotate(' + angle + ')"><image x="' + ix + '" y="' + iy + '" width="' + size + '" height="' + size + '" href="' + t.img + '"/></g>'
+ if (blade || gun) svg += '<clipPath id="' + clipId + '"><ellipse cx="' + (x + leftPad - 4) + '" cy="' + (y + topPad) + '" rx="15" ry="15"/></clipPath><image x="' + leftPad + '" y="' + topPad + '" width="' + w + '" height="' + height + '" clip-path="url(#' + clipId + ')" href="' + base + '"/>'
+ const url = 'data:image/svg+xml;base64,' + btoa(svg + '</svg>')
+ dressed.set(key, url)
+ return url
 }
-function wear(img,h){
- const t=equip(h),modern=t&&t.tier!==1&&window.JGrip[h],actor=img.parentNode
- actor.classList.toggle('j-armed',!!modern)
- actor.classList.toggle('j-range',t?.cat==='槍械'||(h==='killua'&&!modern))
- let tag=document.getElementById('j-loadout')
- if(!tag){tag=document.createElement('span');tag.id='j-loadout';document.querySelector('#battle-backdrop').append(tag)}
- tag.hidden=!t
- if(!t)return
- tag.textContent='⚔ '+t.n
- if(modern){
-  const idle=composite(h,t,false),strike=composite(h,t,true)
-  Object.assign(img.dataset,{idle,charge:idle,attack:strike,tier3:strike,tier4:strike,hurt:idle,ko:idle})
-  img.src=idle
- }else if(t.tier!==1){
-  const w=document.createElement('img');w.src=t.img;w.alt=t.n;w.className='j-universal';tag.prepend(w)
+function compositeSpirit(h, t, baseSrc, attack) {
+ const dims = (SPIRIT_DIMS[h] || [[250, 300], [320, 260]])[attack ? 1 : 0]
+ const [bw, bh] = dims
+ const key = ['sp', h, t.i, attack ? 1 : 0, (baseSrc || '').length].join('-')
+ if (dressed.has(key)) return dressed.get(key)
+ const col = colors[t.r] || '#ffd776'
+ const wSize = Math.round(Math.min(112, Math.max(82, bh * (attack ? .42 : .34))))
+ const cx = bw + Math.round(wSize * (attack ? .58 : .44))
+ const cy = Math.round(bh * (attack ? .34 : .28))
+ const rot = t.cat === '槍械' ? 0 : (attack ? 32 : -14)
+ const rad = Math.round(wSize * .56)
+ const boxPad = Math.ceil(wSize * .74)
+ const width = cx + boxPad + 6
+ const topPad = Math.max(0, Math.ceil(boxPad + 6 - cy))
+ const height = bh + topPad
+ const gCy = cy + topPad
+ const halo = '<circle cx="' + cx + '" cy="' + gCy + '" r="' + rad + '" fill="' + col + '" fill-opacity="' + (attack ? '.28' : '.16') + '" stroke="' + col + '" stroke-width="' + (attack ? '3' : '2') + '" stroke-dasharray="' + (attack ? 'none' : '8 5') + '"/>'
+ const wp = '<g transform="translate(' + cx + ' ' + gCy + ') rotate(' + rot + ')"><image x="' + (-wSize / 2) + '" y="' + (-wSize / 2) + '" width="' + wSize + '" height="' + wSize + '" href="' + t.img + '"/></g>'
+ const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '"><image x="0" y="' + topPad + '" width="' + bw + '" height="' + bh + '" href="' + baseSrc + '"/>' + halo + wp + '</svg>'
+ const url = 'data:image/svg+xml;base64,' + btoa(svg)
+ dressed.set(key, url)
+ return url
+}
+function dress(h, baseSrc, attack) {
+ const t = equip(h)
+ if (!t || isNative(h, t)) return baseSrc
+ if (window.JGrip[h]) return composite(h, t, attack)
+ return compositeSpirit(h, t, baseSrc, attack)
+}
+function wear(img, h) {
+ const t = equip(h), actor = img.parentNode
+ const hasGrip = !!window.JGrip[h]
+ const native = isNative(h, t)
+ const modern = !!(t && !native && hasGrip)
+ const spirit = !!(t && !native && !hasGrip)
+ actor.classList.toggle('j-armed', modern)
+ actor.classList.toggle('j-spirit', spirit)
+ actor.classList.toggle('j-range', !!t && (t.cat === '槍械' || (h === 'killua' && native)))
+ let tag = document.getElementById('j-loadout')
+ if (!tag) { tag = document.createElement('span'); tag.id = 'j-loadout'; document.querySelector('#battle-backdrop').append(tag) }
+ tag.hidden = !t
+ if (!t) { tag.textContent = ''; tag.title = ''; return }
+ tag.textContent = '⚔ ' + t.n
+ tag.title = t.n + '（' + labels[t.r] + '｜攻擊 +' + t.bonus + '）'
+ const bonusTag = document.createElement('em')
+ bonusTag.className = 'j-bonus'
+ bonusTag.textContent = ' +' + t.bonus
+ tag.append(bonusTag)
+ if (modern) {
+  const idle = composite(h, t, false), strike = composite(h, t, true)
+  Object.assign(img.dataset, { idle, charge: idle, attack: strike, tier3: strike, tier4: strike, hurt: idle, ko: idle })
+  img.src = idle
+ } else if (spirit) {
+  const baseIdle = img.dataset.idle || img.src
+  const baseAtk = img.dataset.attack || baseIdle
+  const idle = compositeSpirit(h, t, baseIdle, false)
+  const strike = compositeSpirit(h, t, baseAtk, true)
+  const charge = compositeSpirit(h, t, img.dataset.charge || baseIdle, false)
+  const hurt = compositeSpirit(h, t, img.dataset.hurt || baseIdle, false)
+  Object.assign(img.dataset, { idle, charge, attack: strike, tier3: strike, tier4: strike, hurt })
+  img.src = idle
+ } else {
+  const w = document.createElement('img'); w.src = t.img; w.alt = t.n; w.className = 'j-universal'; tag.prepend(w)
  }
 }
-function distance(hero,boss){
- const a=hero.getBoundingClientRect(),b=boss.getBoundingClientRect()
- const centers=b.left+b.width*.5-a.left-a.width*.5
- if(hero.classList.contains('j-range'))return Math.max(6,Math.min(16,centers*.06))
- const reach=hero.classList.contains('j-armed')?1:({zoro:.93,luffy:.78,nami:.8})[hero.dataset.cast]||.54
- return Math.max(6,Math.round(centers-a.height*reach-b.width*.27))
+function distance(hero, boss) {
+ const a = hero.getBoundingClientRect(), b = boss.getBoundingClientRect()
+ const centers = b.left + b.width * .5 - a.left - a.width * .5
+ if (hero.classList.contains('j-range')) return Math.max(6, Math.min(16, centers * .06))
+ const reach = hero.classList.contains('j-armed') ? 1 : ({ zoro: .93, luffy: .78, nami: .8 })[hero.dataset.cast] || .54
+ return Math.max(6, Math.round(centers - a.height * reach - b.width * .27))
 }
-function strike(h,c){
- const hero=document.getElementById('actor-hero'),stage=document.getElementById('battle-backdrop'),t=equip(h)
- const gun=hero.classList.contains('j-range'),big=c>=3
- const R=stage.getBoundingClientRect(),r=hero.getBoundingClientRect(),b=document.getElementById('actor-boss').getBoundingClientRect()
- function fx(src,x,y,style,frames,delay,time){
-  const e=document.createElement(src?'img':'div');if(src)e.src=src
-  e.className='j-combat-fx'
-  e.style.cssText='position:absolute;pointer-events:none;z-index:9;left:'+x+'px;top:'+y+'px;'+style
-  stage.append(e);const a=e.animate(frames,{delay,duration:time,fill:'both'});a.onfinish=()=>e.remove()
+function strike(h, c, isSuper) {
+ const hero = document.getElementById('actor-hero'), stage = document.getElementById('battle-backdrop'), t = equip(h)
+ if (!hero || !stage) return
+ const gun = hero.classList.contains('j-range'), big = c >= 3 || !!isSuper
+ const R = stage.getBoundingClientRect(), r = hero.getBoundingClientRect(), b = document.getElementById('actor-boss').getBoundingClientRect()
+ function fx(src, x, y, style, frames, delay, time) {
+  const e = document.createElement(src ? 'img' : 'div'); if (src) e.src = src
+  e.className = 'j-combat-fx'
+  e.style.cssText = 'position:absolute;pointer-events:none;z-index:9;left:' + x + 'px;top:' + y + 'px;' + style
+  stage.append(e); const a = e.animate(frames, { delay, duration: time, fill: 'both' }); a.onfinish = () => e.remove()
  }
- const cx=r.left+r.width*.5-R.left,base=r.bottom-R.top,bx=b.left+b.width*.42-R.left
- if(gun){
-  const x=cx+Math.min(r.width*.67,r.height*.61),y=base-r.height*.56
-  for(let i=0;i<(big?9:5);i++){
-   fx(null,x,y,'width:24px;height:3px;background:#fff5b7;border-radius:90%;box-shadow:0 0 5px 2px #ff8400',
-    [{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.8},{opacity:0,transform:'translate('+(bx-x-16)+'px,'+((i%3-1)*12)+'px)'}],183+i*45,156)
+ const cx = r.left + r.width * .5 - R.left, base = r.bottom - R.top, bx = b.left + b.width * .42 - R.left
+ const by = base - b.height * .47
+ const col = t ? colors[t.r] : '#ffd776'
+ if (gun) {
+  const x = cx + Math.min(r.width * .67, r.height * .61), y = base - r.height * .56
+  const thunder = t && t.i === 11
+  const count = isSuper ? 12 : (big ? 9 : 5)
+  for (let i = 0; i < count; i++) {
+   const bg = thunder ? '#e0f2fe' : '#fff5b7'
+   const glow = thunder ? '#38bdf8' : '#ff8400'
+   const wPx = thunder ? 42 : (isSuper ? 32 : 24)
+   fx(null, x, y, 'width:' + wPx + 'px;height:' + (thunder ? 4 : 3) + 'px;background:' + bg + ';border-radius:90%;box-shadow:0 0 6px 2px ' + glow,
+    [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .82 }, { opacity: 0, transform: 'translate(' + (bx - x - 16) + 'px,' + ((i % 3 - 1) * (thunder ? 18 : 12)) + 'px)' }], (isSuper ? 120 : 183) + i * (isSuper ? 32 : 45), 156)
   }
+  if (thunder) fx(null, bx - 6, by - 88, 'width:8px;height:140px;background:linear-gradient(#fff,#38bdf8,#fef08a);box-shadow:0 0 14px #38bdf8;clip-path:polygon(40% 0,100% 0,58% 45%,96% 45%,20% 100%,45% 55%,0 55%)', [{ opacity: 0, transform: 'scaleY(.2)' }, { opacity: 1, transform: 'scaleY(1)' }, { opacity: 0, transform: 'scaleY(1.05)' }], 210, 260)
  }
- if(h==='luffy'){
-  const dx=distance(hero,document.getElementById('actor-boss'))
-  fx(I[4],cx-40,base-48,'width:78px;object-fit:contain;z-index:4',[{opacity:0},{opacity:.88,transform:'translateX('+dx+'px)'},{opacity:0,transform:'translateX('+(dx+12)+'px)'}],0,650)
-  if(big)fx(H[2],cx-40,base-r.height*.72,'height:'+r.height*.72+'px;transform-origin:bottom;filter:drop-shadow(0 0 8px gold);z-index:4',[{opacity:0},{opacity:.53,transform:'translateX('+dx*.45+'px) scale(1.45)'},{opacity:0,transform:'translateX('+dx+'px) scale(1.55)'}],0,620)
+ if (h === 'luffy' && (t?.i === 4 || big)) {
+  const dx = distance(hero, document.getElementById('actor-boss'))
+  fx(I[4], cx - 40, base - 48, 'width:78px;object-fit:contain;z-index:4', [{ opacity: 0 }, { opacity: .88, transform: 'translateX(' + dx + 'px)' }, { opacity: 0, transform: 'translateX(' + (dx + 12) + 'px)' }], 0, 650)
+  if (big) fx(H[2], cx - 40, base - r.height * .72, 'height:' + r.height * .72 + 'px;transform-origin:bottom;filter:drop-shadow(0 0 8px gold);z-index:4', [{ opacity: 0 }, { opacity: .53, transform: 'translateX(' + dx * .45 + 'px) scale(1.45)' }, { opacity: 0, transform: 'translateX(' + dx + 'px) scale(1.55)' }], 0, 620)
  }
- if(t&&t.tier!==1&&!gun)fx(null,bx,base-b.height*.47,'width:20px;height:20px;border:3px solid '+colors[t.r]+';border-radius:50%;box-shadow:0 0 7px #fff',[{opacity:0},{opacity:1},{opacity:0,transform:'scale(3)'}],225,240)
+ if (t) {
+  if (t.cat === '法寶' || (!window.JGrip[h] && !isNative(h, t) && !gun)) {
+   fx(t.img, cx, base - r.height * .58, 'width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 0 8px ' + col + ')', [{ opacity: 0, transform: 'scale(.7) rotate(-25deg)' }, { opacity: 1, offset: .2, transform: 'scale(1.1) rotate(90deg)' }, { opacity: 0, transform: 'translate(' + (bx - cx) + 'px,' + (by - (base - r.height * .58)) + 'px) scale(1.3) rotate(360deg)' }], 110, 360)
+  } else if (t.cat === '劍刀') {
+   fx(null, bx - 44, by - 44, 'width:92px;height:92px;border:5px solid transparent;border-top-color:' + col + ';border-right-color:#fff;border-radius:50%;filter:drop-shadow(0 0 8px ' + col + ')', [{ opacity: 0, transform: 'rotate(-80deg) scale(.6)' }, { opacity: 1, transform: 'rotate(20deg) scale(1.15)' }, { opacity: 0, transform: 'rotate(115deg) scale(1.55)' }], 210, 260)
+  } else if (t.cat === '防具') {
+   fx(null, cx - 38, base - r.height * .66, 'width:76px;height:76px;border:4px solid ' + col + ';border-radius:50%;box-shadow:0 0 14px ' + col, [{ opacity: .9, transform: 'scale(.6)' }, { opacity: .6, transform: 'scale(1.4)' }, { opacity: 0, transform: 'scale(1.75)' }], 80, 320)
+  }
+  fx(null, bx - 10, by - 10, 'width:' + (isSuper ? 30 : 20) + 'px;height:' + (isSuper ? 30 : 20) + 'px;border:3px solid ' + col + ';border-radius:50%;box-shadow:0 0 ' + (isSuper ? 14 : 7) + 'px #fff', [{ opacity: 0 }, { opacity: 1 }, { opacity: 0, transform: 'scale(' + (isSuper ? 4.2 : 3) + ')' }], 225, 250)
+ }
 }
 
 
@@ -108,5 +237,5 @@ function syncEnemy(b,t){
  b.bossDisplayName=b.wave===2?boss[n]:rows[n][b.wave*3+1]
  b.customBossMove=b.wave===2?skills[n]:rows[n][b.wave*3+3]
 }
-return {order,distance,syncEnemy,init,rows,frames,fury,crew,evo,open,equip,wear,strike,bind:(a,b,c)=>{get=a;save=b;hub=c}}
+return {items,order,distance,syncEnemy,init,rows,frames,fury,crew,evo,open,equip,wear,dress,strike,moveName,isNative,bind:(a,b,c)=>{get=a;save=b;hub=c}}
 })()

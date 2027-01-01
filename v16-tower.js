@@ -663,14 +663,19 @@
       }
       const pas = applyHeroPassiveCorrect(hero.id, run.streak, isSuper);
       if (pas.heal > 0) run.heroHp = Math.min(run.heroMaxHp, run.heroHp + pas.heal);
-      const baseDmg = Math.round((14 + (run.streak >= 5 ? 8 : run.streak >= 3 ? 5 : 2)) * pas.dmgMult);
+      const eqW = window.J?.equip?.(hero.id) || null;
+      const wBonus = eqW?.bonus || 0;
+      const wMove = eqW && window.J?.moveName ? window.J.moveName(eqW, null, isSuper) : "";
+      const baseDmg = Math.round((14 + (run.streak >= 5 ? 8 : run.streak >= 3 ? 5 : 2)) * pas.dmgMult) + wBonus;
       const dmg = isSuper ? run.enemyHp : baseDmg; // 氣條大招直接清層！
       run.enemyHp = Math.max(0, run.enemyHp - dmg);
       run.heroPose = isSuper ? "ult" : "attack";
       run.enemyHit = true;
       H.playSfx?.(isSuper ? "ko" : run.streak >= 3 ? "crit" : "hit");
       pendingBanner = {
-        text: isSuper ? `★ ${hero.name} 大招清層！-${dmg}` : `${run.streak >= 2 ? `${run.streak} 連擊！` : "命中！"}-${dmg}`,
+        text: isSuper
+          ? `★ ${wMove || (hero.name + " 大招")} 清層！-${dmg}`
+          : `${wMove ? `${wMove} ` : (run.streak >= 2 ? `${run.streak} 連擊！` : "命中！")}-${dmg}`,
         cls: isSuper ? "is-super" : "is-hit",
       };
 
@@ -678,7 +683,10 @@
       run.lastFeedback = {
         ok: true, isTimeout: false, isSuper, subj: slot.subj,
         chosen: origIdx, correct: q.answer, clue: q.clue || "",
-        note: pas.note || (isSuper ? "氣條滿格釋放大招，直接斬破本層妖怪！" : (run.superGauge >= 100 ? "🔥 大招就緒！下一題答對立刻清層！" : ""))
+        note: [
+          wMove ? `⚔ ${wMove}（武器 +${wBonus}）` : "",
+          pas.note || (isSuper ? "氣條滿格釋放大招，直接斬破本層妖怪！" : (run.superGauge >= 100 ? "🔥 大招就緒！下一題答對立刻清層！" : ""))
+        ].filter(Boolean).join("｜")
       };
       if (run.streak >= 5 && !st.unlockedTitles.includes("title_tower_novice")) {
         st.unlockedTitles.push("title_tower_novice");
@@ -742,7 +750,8 @@
       const hImg = document.getElementById("v16-hero-sprite");
       if (hImg && !run.dead) {
         const ha = art().heroes?.[hero.id] || {};
-        hImg.src = ha.idle || hero.idle || "";
+        const baseIdle = ha.idle || hero.idle || "";
+        hImg.src = window.J?.dress ? window.J.dress(hero.id, baseIdle, false) : baseIdle;
         hImg.classList.remove("is-dash", "is-hurt", "is-ult");
       }
       const ew = document.getElementById("v16-enemy-wrap");
@@ -909,10 +918,13 @@
     const c = BY_ID[run.creatureId] || MOBS[0];
     const slot = run.qList[run.qIdx];
     const q = slot ? getQuestionById(slot.subj, slot.id) : null;
-    const heroImgSrc = run.heroPose === "ult" ? (ha.ult || hero.tier4 || hero.attack)
+    const rawHeroImgSrc = run.heroPose === "ult" ? (ha.ult || hero.tier4 || hero.attack)
       : run.heroPose === "attack" ? (ha.attack || hero.attack)
       : run.heroPose === "hurt" ? (ha.hurt || hero.hurt)
       : (ha.idle || hero.idle);
+    const eqW = window.J?.equip?.(hero.id) || null;
+    const isAtkPose = run.heroPose === "attack" || run.heroPose === "ult";
+    const heroImgSrc = window.J?.dress ? window.J.dress(hero.id, rawHeroImgSrc, isAtkPose) : rawHeroImgSrc;
     const enemyPct = Math.max(0, Math.min(100, (run.enemyHp / Math.max(1, run.enemyMaxHp)) * 100));
     const heroPct = Math.max(0, Math.min(100, (run.heroHp / Math.max(1, run.heroMaxHp)) * 100));
     const superPct = Math.max(0, Math.min(100, run.superGauge || 0));
@@ -942,6 +954,7 @@
               <span class="v16-streak-pill">連對 x${run.streak || 0}</span>
             </div>
             <div class="v16-super-track"><div class="v16-super-fill ${superPct >= 100 ? "is-ready" : ""}" style="width:${superPct}%"></div></div>
+            ${eqW ? `<div class="v16-weapon-tag">⚔ ${eqW.n} <em>+${eqW.bonus}</em></div>` : ""}
           </div>
           <div class="v16-timer-pill">
             <span>⏱</span><strong id="v16-timer-val" class="${run.timeLeft <= 7 ? "is-low" : ""}">${run.timeLeft}s</strong>
