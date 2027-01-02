@@ -649,6 +649,7 @@
     run.skipPending = 0;
 
     let pendingBanner = null;
+    let pendingTowerFx = null;
     if (isCorrect) {
       run.totalCorrect = (run.totalCorrect || 0) + 1;H.reviewHit?.(q);
       run.streak = (run.streak || 0) + 1;
@@ -671,6 +672,8 @@
       run.enemyHp = Math.max(0, run.enemyHp - dmg);
       run.heroPose = isSuper ? "ult" : "attack";
       run.enemyHit = true;
+      const wColors173 = ["#cbd5e1", "#67dfff", "#d0a2ff", "#ffd776", "#ff949d"];
+      pendingTowerFx = { color: eqW ? wColors173[eqW.r] : null, dmg, isSuper, isCrit: run.streak >= 3, tag: isSuper ? "★ SUPER!" : run.streak >= 3 ? `${run.streak}連擊!` : run.streak === 2 ? "二連!" : "" };
       H.playSfx?.(isSuper ? "ko" : run.streak >= 3 ? "crit" : "hit");
       pendingBanner = {
         text: isSuper
@@ -729,6 +732,9 @@
     busy = true;
     render();
     if (pendingBanner) flashFx(pendingBanner.text, pendingBanner.cls);
+    if (pendingTowerFx && window.FX173?.towerStrikeFX) {
+      window.FX173.towerStrikeFX(document.getElementById("v16-stage"), pendingTowerFx.color, pendingTowerFx.dmg, pendingTowerFx.isSuper, pendingTowerFx.isCrit, pendingTowerFx.tag);
+    }
     if (run.enemyAttacking) {
       spawnEnemyAtkFx(run.creatureId);
     }
