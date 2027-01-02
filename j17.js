@@ -1,9 +1,13 @@
 window.J=(()=>{
-const [B,H,M,I,S,[bg]]=JA,ids=['luffy','zoro','gon','nami','killua'],names='孫悟空 沙悟淨 豬八戒 小白龍 唐三藏'.split(' '),boss='牛魔王 紅孩兒 蜘蛛精 金翅大鵬 黃眉大王 如來考驗'.split(' '),place='火焰山 枯松澗 盤絲洞 獅駝嶺 小雷音寺 靈山'.split(' '),mobs='焰狼 鐵甲犀 三昧火童 赤焰車蛇 絲蛛 百眼蜈蚣 玄鴉 青牙神象 黃鼬 雷鼓力士 蓮花使者 護法金剛'.split(' '),skills='撼山斧 三昧真火 天羅蛛網 金羽破空 紫金鐃 佛光普照'.split(' '),taunts='老牛一斧，山也得讓路！ 我的火，連雲也能燒！ 每走一步，蛛絲便緊一分。 誰能快過我這雙金翅？ 聽見金鐃聲了嗎？ 何為取經的終點？'.split(' '),moves=['金箍橫掃 筋斗雲 大鬧天宮 法天象地','流沙斬 月牙迴旋 九曲奔流 流沙破界','天蓬擊 釘耙突進 九齒碎岩 天河傾落','龍珠閃 白龍飛渡 碧波劍 雲海龍吟','破魔速射 雙槍連射 經文彈幕 六管掃射'].map(s=>s.split(' ')),frames={},fury={},crew=[],rows=[]
+const [B,H,M,I,S,[bg],awakened,raging]=JA,ids=['luffy','zoro','gon','nami','killua'],names='孫悟空 沙悟淨 豬八戒 小白龍 唐三藏'.split(' '),boss='牛魔王 紅孩兒 蜘蛛精 金翅大鵬 黃眉大王 如來考驗'.split(' '),place='火焰山 枯松澗 盤絲洞 獅駝嶺 小雷音寺 靈山'.split(' '),mobs='焰狼 鐵甲犀 三昧火童 赤焰車蛇 絲蛛 百眼蜈蚣 玄鴉 青牙神象 黃鼬 雷鼓力士 蓮花使者 護法金剛'.split(' '),skills='撼山斧 三昧真火 天羅蛛網 金羽破空 紫金鐃 佛光普照'.split(' '),taunts='老牛一斧，山也得讓路！ 我的火，連雲也能燒！ 每走一步，蛛絲便緊一分。 誰能快過我這雙金翅？ 聽見金鐃聲了嗎？ 何為取經的終點？'.split(' '),moves=['金箍橫掃 筋斗雲 大鬧天宮 法天象地','流沙斬 月牙迴旋 九曲奔流 流沙破界','天蓬擊 釘耙突進 九齒碎岩 天河傾落','龍珠閃 白龍飛渡 碧波劍 雲海龍吟','破魔速射 雙槍連射 經文彈幕 六管掃射'].map(s=>s.split(' ')),frames={},fury={},crew=[],rows=[]
 function init(d){
-ids.forEach((id,i)=>{let h=d.heroes[id],[idle,charge,attack,hurt]=H.slice(i*4),title='齊天大聖 捲簾大將 天蓬元帥 西海龍子 金蟬長老'.split(' ')[i];Object.assign(h,{name:names[i],title,desc:moves[i].join(' → '),styleTag:moves[i][3],avatar:idle,idle,charge,attack,hurt,ko:hurt,tier3:charge,tier4:attack});h.moves.forEach((m,k)=>Object.assign(m,{name:moves[i][Math.min(k,3)],badge:k>=2?moves[i][Math.min(k,3)]:m.badge}))})
-d.towns.slice(0,6).forEach((t,i)=>{let k=t.id,[idle,attack,hurt]=B.slice(i*3),name=boss[i],s=skills[i],title=place[i];frames[k]={idle,attack,hurt};fury[k]=[idle,idle,attack,hurt];Object.assign(d.bossMeta[k],{idle,attack,hurt,ko:hurt,avatar:idle,name,title,features:s,moveName:s,cleanBg:bg});Object.assign(t,{townName:title,bossName:name,desc:taunts[i]+'　破解「'+s+'」，闖過'+title+'！',bg,avatar:idle,victoryLine:title+'試煉通過！',defeatLine:'訂正錯題，再戰'+name+'！'})
-let [a,b]=M.slice(i*2);crew.push(a,a,b,b);rows.push([title,mobs[i*2],'','突襲',mobs[i*2+1],title+'由我鎮守！','破陣',taunts[i],'我來闖關，請賜教！','且接這招，'+s+'！','我已看出其中的規律！','再試一次，這回可要看仔細！','這一關，你過了。'])})
+ids.forEach((id,i)=>{let h=d.heroes[id],[idle,charge,attack,hurt]=H.slice(i*4),title='齊天大聖 捲簾大將 天蓬元帥 西海龍子 金蟬長老'.split(' ')[i];Object.assign(h,{name:names[i],title,desc:moves[i].join(' → '),styleTag:moves[i][3],avatar:idle,idle,charge,attack,hurt,ko:hurt,tier3:attack,tier4:attack});h.moves.forEach((m,k)=>Object.assign(m,{name:moves[i][Math.min(k,3)],badge:k>=2?moves[i][Math.min(k,3)]:m.badge}))})
+for(const [i,id] of ['whiterose','blackrose','blacksamurai'].entries()){
+ const [idle,charge,attack,hurt]=H.slice(20+i*4,24+i*4);
+ Object.assign(d.heroes[id],{avatar:idle,idle,charge,attack,hurt,ko:hurt,tier3:attack,tier4:attack})
+}
+d.towns.slice(0,6).forEach((t,i)=>{let k=t.id,[idle,charge,attack,hurt]=B.slice(i*4,i*4+4),name=boss[i],s=skills[i],title=place[i];frames[k]=Object.fromEntries(["idle","charge","attack","hurt"].map((p,n)=>[p,awakened[4*i+n]]));fury[k]=raging.slice(i*4,i*4+4);Object.assign(d.bossMeta[k],{idle,charge,attack,hurt,ko:hurt,avatar:idle,name,title,features:s,moveName:s,cleanBg:bg});Object.assign(t,{townName:title,bossName:name,desc:taunts[i]+'　破解「'+s+'」，闖過'+title+'！',bg,avatar:idle,victoryLine:title+'試煉通過！',defeatLine:'訂正錯題，再戰'+name+'！'})
+crew.push(...M.slice(i*8,i*8+8));rows.push([title,mobs[i*2],'','突襲',mobs[i*2+1],title+'由我鎮守！','破陣',taunts[i],'我來闖關，請賜教！','且接這招，'+s+'！','我已看出其中的規律！','再試一次，這回可要看仔細！','這一關，你過了。'])})
 document.documentElement.style.setProperty('--palace','url('+bg+')')
 }
 function evo(list){ids.forEach((id,i)=>{EVO_FRAMES[id]=list[id].map((m,k)=>{m[0]=moves[i][k%4]+(k>3?'・極':'');return [H[4*i],H[4*i+2]]})})}
@@ -93,10 +97,10 @@ function weaponBounds(x, y, angleDeg, ix, iy, iw, ih) {
 }
 const dressed = new Map()
 const muzzlePoints=new Map();
-function composite(h, t, attack) {
- const key = [h, t.i, attack ? 1 : 0].join('-')
+function composite(h, t, attack, frame=attack?2:0) {
+ const key = [h, t.i, frame].join('-')
  if (dressed.has(key)) return dressed.get(key)
- const [w, height, x, y, base] = window.JGrip[h][attack ? 1 : 0]
+ const [w, height, x, y, base] = window.JGrip[h][frame]
  const gun = t.cat === '槍械', heavy = [6, 48, 49].includes(t.i)
  const blade = t.cat === '劍刀' || /斧|棍|鏟|棒|杖|錘|三叉戟|釘耙|冰輪|雙月|雪魄/.test(t.n)
  const size = height * (t.i===49?.70:heavy?.61:gun?(t.i===47?.59:.48):blade?(attack?.54:.44):.36)
@@ -126,9 +130,9 @@ function composite(h, t, attack) {
  return url
 }
 function compositeSpirit(h, t, baseSrc, attack) {
- const dims = (SPIRIT_DIMS[h] || [[250, 300], [320, 260]])[attack ? 1 : 0]
+ const dims = window.JDims[baseSrc] || SPIRIT_DIMS[h][attack ? 1 : 0]
  const [bw, bh] = dims
- const key = ['sp', h, t.i, attack ? 1 : 0, (baseSrc || '').length].join('-')
+ const key = ['sp', h, t.i, attack ? 1 : 0, baseSrc].join('-')
  if (dressed.has(key)) return dressed.get(key)
  const col = colors[t.r] || '#ffd776'
  const wSize = Math.round(Math.min(112, Math.max(82, bh * (attack ? .42 : .34))))
@@ -175,7 +179,7 @@ function wear(img, h) {
  tag.append(bonusTag)
  if (modern) {
   const idle = composite(h, t, false), strike = composite(h, t, true)
-  Object.assign(img.dataset, { idle, charge: idle, attack: strike, tier3: strike, tier4: strike, hurt: idle, ko: idle })
+  Object.assign(img.dataset, { idle, charge: composite(h,t,false,1), attack: strike, tier3: strike, tier4: strike, hurt: composite(h,t,false,3), ko: composite(h,t,false,3) })
   img.src = idle
  } else if (spirit) {
   const baseIdle = img.dataset.idle || img.src
