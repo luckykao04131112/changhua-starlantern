@@ -68,6 +68,8 @@ function moveName(t, baseMove, isSuper) {
   55: ['赤金破陣', '赤金擎天棍'],
   59: ['凌霄橫掃', '凌霄破天棍']
  }
+ const finishers={"13":"照妖破障","14":"金環伏魔","15":"六芒速射","16":"梵音震山","17":"三昧狂風","18":"月弧斷浪","19":"逆鱗護陣","20":"千晶裂空","21":"赤焰燎原","23":"千櫻吹雪","24":"星圖封印","25":"蓮華結界","26":"醉仙狂潮","27":"流沙壁壘","28":"影縫瞬殺","29":"金輪開山","30":"地火爆裂","31":"聖光裁決","32":"旋風棍陣","33":"鋼鋒連斬","35":"碎岩重劈","36":"清風回旋","37":"疾風連拳","38":"鋼拳震地","39":"堅壁反擊","41":"霜華拔刀","42":"雪崩斷流","43":"雙月迴旋","44":"冰輪碎星","51":"龍牙穿雲","52":"滄海分潮","53":"炎龍破空","56":"玄鐵鎮嶽","57":"游龍翻江","58":"天晶裂界"}
+ if(isSuper&&finishers[t.i])return t.n+"・"+finishers[t.i]
  if (custom[t.i]) return t.n + '・' + custom[t.i][isSuper ? 1 : 0]
  if (t.cat === '槍械') return t.n + (isSuper ? '・暴雨彈幕' : '・連射')
  if (t.cat === '劍刀') return t.n + (isSuper ? '・極刃絕斬' : '・斬')
@@ -266,6 +268,31 @@ function strike(h, c, isSuper) {
   if (big) fx(H[2], cx - 40, base - r.height * .72, 'height:' + r.height * .72 + 'px;transform-origin:bottom;filter:drop-shadow(0 0 8px gold);z-index:4', [{ opacity: 0 }, { opacity: .53, transform: 'translateX(' + dx * .45 + 'px) scale(1.45)' }, { opacity: 0, transform: 'translateX(' + dx + 'px) scale(1.55)' }], 0, 620)
  }
  if (t) {
+  // Hold the correct effect through the impact, including on slower frames.
+  if(isSuper){
+   const bow=t.i===22||t.i===34
+   const frost=[22,40,41,42,43,44].includes(t.i)
+   const tone=frost?'#74edff':[21,30,53,55].includes(t.i)?'#ff7533':t.i===23?'#ffa6df':col
+   if(bow){
+    for(let i=0;i<7;i++){
+     const xx=bx+(i-3)*14, yy=by-6+Math.abs(i-3)*5
+     const dx=t.i===22?38:112,dy=t.i===22?112:28+(i%3)*12
+     const tilt=Math.atan2(dy,dx)*180/Math.PI
+     const tip=fx(null,xx-50,yy,'width:54px;height:12px;background:linear-gradient(90deg,'+tone+',white 60%,'+tone+');clip-path:polygon(0 0,19% 40%,71% 40%,68% 0,100% 50%,68% 100%,71% 60%,19% 60%,0 100%,6% 50%);transform-origin:right center;',
+      [{opacity:0,transform:'translate('+-dx+'px,'+-dy+'px) rotate('+tilt+'deg)'},{opacity:1,offset:.18},{opacity:1,offset:.8},{opacity:0,transform:'rotate('+tilt+'deg)'}],310+i*52,310)
+     tip.classList.add('arrows175')
+    }
+   }else if(!gun){
+    const guard=t.cat==='防具',charm=t.cat==='法寶',slash=t.cat==='劍刀';
+    for(let i=0;i<3;i++){
+     const s=guard?64+i*19:48+i*18, px=(guard&&i===0?cx:bx),py=guard&&i===0?base-r.height*.53:by
+     const rot=(i*55+t.i*9)%180-90
+     const style='width:'+s+'px;height:'+s+'px;box-sizing:border-box;border:3px solid '+tone+';box-shadow:0 0 9px '+tone+', inset 0 0 7px '+tone+';'+(guard?'border-radius:22%;':charm?'border-radius:50%;border-style:dotted;':slash?'border-radius:100% 0;border-width:0 0 5px 4px;':'border-radius:50%;border-right-color:white;border-left-color:white;')
+     const wave=fx(null,px-s/2,py-s/2,style,[{opacity:0,transform:'rotate('+rot+'deg) scale(.25)'},{opacity:.94,offset:.25},{opacity:.75,offset:.62},{opacity:0,transform:'rotate('+(rot+(slash?140:58))+'deg) scale('+(slash?'1.85,.55':'1.65')+')'}],235+i*112,450)
+     wave.classList.add('crest175')
+    }
+   }
+  }
   if (t.cat === '法寶' || (!window.JGrip[h] && !isNative(h, t) && !gun)) {
    fx(t.img, cx, base - r.height * .58, 'width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 0 8px ' + col + ')', [{ opacity: 0, transform: 'scale(.7) rotate(-25deg)' }, { opacity: 1, offset: .2, transform: 'scale(1.1) rotate(90deg)' }, { opacity: 0, transform: 'translate(' + (bx - cx) + 'px,' + (by - (base - r.height * .58)) + 'px) scale(1.3) rotate(360deg)' }], 110, 360)
   } else if (t.cat === '劍刀') {
