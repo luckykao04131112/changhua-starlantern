@@ -1,10 +1,4 @@
-/* =========================================================
-   讀嘟會考 v17 — 首屏「月考強化」獨立模組
-   - 選年級（七/八/九）、學期（上/下）、月考（一/二/三次）
-   - 自動勾選五科對應單元（皆可自由改勾）、題數即時顯示
-   - 嚴格 80% 所選範圍出題＋20% 跨單元複習
-   - 平日模式、一般關卡與模擬考完全不受影響
-   ========================================================= */
+// v17.6 原冊別單元與三次月考分段，僅在選定範圍內輪替。
 (() => {
   "use strict";
 
@@ -15,8 +9,8 @@
 
   let H = null;
   let cfg = { grade: 9, sem: "up", round: 1, subject: "all", count: 10, unitsBySubj: {} };
-  let session = null;
-  let timerId = null;
+
+
 
   function calcBook(grade, sem) {
     return (grade - 7) * 2 + (sem === "down" ? 2 : 1);
@@ -58,467 +52,109 @@
     cfg.unitsBySubj = chosen;
   }
 
-  function getSelectedPools() {
-    const book = calcBook(cfg.grade, cfg.sem);
-    const bySubj = getBookUnits(book);
-const enabled=SUBJS.filter(s=>H?.getState?.()?.midtermCfg?.subjects?.[s]!==false);
-const activeSubjs=cfg.subject==='all'?enabled:[cfg.subject];
-    const inScope = [];
-    const perSubj = {};
-    for (const s of SUBJS) {
-      const selSet = new Set(cfg.unitsBySubj[s] || []);
-      const list = bySubj[s].filter((u) => selSet.has(u.unit)).flatMap((u) => u.qs.map((q) => ({ q, subj: s, inScope: true })));
-      perSubj[s] = list.length;
-      if (activeSubjs.includes(s)) inScope.push(...list);
-    }
-    // Out-of-scope review pool (other units in same book or other questions from active subjects)
-    const inIds = new Set(inScope.map((x) => x.q.id));
-    const bank = window.GAME_DATA?.questions || {};
-    const outScope = [];
-    for (const s of activeSubjs) {
-      const b = bank[s] || { core: [], alt: [] };
-      const all = [...(b.core || []), ...(b.alt || [])].filter((q) => q.source?.book===book && !q.ai && !inIds.has(q.id));
-      outScope.push(...all.map((q) => ({ q, subj: s, inScope: false })));
-    }
-    return { book, bySubj, activeSubjs, inScope, outScope, perSubj };
+  const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const short=u=>u.replace(/^[七八九][上下]・/,'');
+  const copy=x=>JSON.parse(JSON.stringify(x));
+  const book=()=>calcBook(cfg.grade,cfg.sem);
+  const title=()=>BOOK_LABEL[book()]+'・'+ROUND_LABEL[cfg.round];
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){let k=Math.floor(Math.random()*(i+1));[a[k],a[i]]=[a[i],a[k]]}return a};
+  function previewScope(grade,sem,round){
+    const prev=cfg;cfg={grade,sem,round};
+    const b=book();autoSelectForRound(b,round);
+    const groups=getBookUnits(b),unitsBySubj=cfg.unitsBySubj;
+    const ids=Object.fromEntries(SUBJS.map(s=>[s,groups[s].filter(g=>unitsBySubj[s].includes(g.unit)).flatMap(g=>g.qs.map(q=>q.id))]));
+    const perSubj=Object.fromEntries(SUBJS.map(s=>[s,ids[s].length]));
+    const pool=Object.values(ids).flat().length;cfg=prev;
+    return {book:b,ids,perSubj,unitsBySubj,inScopePool:pool,total:Math.min(pool,10),outScopeCount:0};
   }
-
-  function shuffle(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
+  function remember(){
+    H.getState().examBoostCfg=copy({...cfg,version:176});H.saveState();
   }
-
-  function buildSessionQuestions() {
-    const pools = getSelectedPools();
-    const total = cfg.count || 10;const due=new Set((H?.getState?.()?.wrongBook||[]).filter(w=>!w.cleared).map(w=>w.id)),priority=(a,b)=>Number(due.has(b.q.id))-Number(due.has(a.q.id));
-    const wantIn = Math.round(total * 0.8); // 80% 範圍出題
-    const wantOut = total - wantIn;          // 20% 溫故跨單元
-
-    // Balance across subjects when "all" is chosen
-    let pickedIn = [];
-    if (pools.activeSubjs.length > 1) {
-      const buckets = {};
-      for (const s of pools.activeSubjs) buckets[s] = shuffle(pools.inScope.filter((x) => x.subj === s)).sort(priority).reverse();
-      let progressed = true;
-      while (pickedIn.length < wantIn && progressed) {
-        progressed = false;
-        for (const s of pools.activeSubjs) {
-          if (pickedIn.length >= wantIn) break;
-          if (buckets[s].length) { pickedIn.push(buckets[s].pop()); progressed = true; }
-        }
-      }
-    } else {
-      pickedIn = shuffle(pools.inScope).sort(priority).slice(0, wantIn);
+  function open(){
+    let c=H.getState().examBoostCfg||{};
+    cfg={grade:[7,8,9].includes(+c.grade)?+c.grade:9,sem:c.sem==='down'?'down':'up',round:[1,2,3].includes(+c.round)?+c.round:1};
+    autoSelectForRound(book(),cfg.round);
+    if(c.version===176)for(const s of SUBJS)if(Array.isArray(c.unitsBySubj?.[s]))cfg.unitsBySubj[s]=cfg.unitsBySubj[s].filter(u=>c.unitsBySubj[s].includes(u));
+    H.showView('exam-boost');draw();
+  }
+  function selection(){
+    const scope=previewScope(cfg.grade,cfg.sem,cfg.round),groups=getBookUnits(book()),pool={},all=[];
+    for(const s of SUBJS){
+      const inRound=scope.unitsBySubj[s];
+      pool[s]=groups[s].filter(g=>inRound.includes(g.unit)&&cfg.unitsBySubj[s].includes(g.unit)).flatMap(g=>g.qs);
+      all.push(...pool[s]);
     }
-    const usedIds = new Set(pickedIn.map((x) => x.q.id));
-    const remOut = shuffle(pools.outScope.filter((x) => !usedIds.has(x.q.id))).sort(priority);
-    const needOut = total - pickedIn.length;
-    const pickedOut = remOut.slice(0, Math.max(wantOut, needOut));if(pickedOut.length<needOut)pickedIn.push(...shuffle(pools.inScope.filter(x=>!usedIds.has(x.q.id))).slice(0,needOut-pickedOut.length));
-    const finalList = shuffle([...pickedIn, ...pickedOut]).slice(0, total).map((item) => {
-      const opts = item.q.options || [];
-      const order = opts.map((_, i) => i);
-      for (let i = order.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [order[i], order[j]] = [order[j], order[i]];
-      }
-      return { q: item.q, subj: item.subj, inScope: item.inScope, order };
-    });
-    return {
-      book: pools.book,
-      round: cfg.round,
-      subject: cfg.subject,
-      total: finalList.length,
-      inScopeCount: finalList.filter((x) => x.inScope).length,
-      outScopeCount: finalList.filter((x) => !x.inScope).length,
-      questions: finalList,
+    return {scope,groups,pool,all};
+  }
+  function draw(advanced=false){
+    const {scope,groups,pool,all}=selection();
+    function choose(k,title,opts){return '<div class="slot"><b>'+title+'</b>'+opts.map(([v,n])=>'<button data-pick="'+k+'" data-value="'+v+'" aria-pressed="'+(cfg[k]===v)+'">'+n+'</button>').join('')+'</div>'}
+    const info=SUBJS.map(s=>{
+      const units=cfg.unitsBySubj[s];
+      return '<div class="sub"><b>'+SUBJ_LABEL[s]+'</b><div>'+units.map(u=>esc(short(u))).join('、')+(units.length?'':scope.unitsBySubj[s].length?'已取消全部單元':'無對應單元')+'</div><strong>'+(pool[s].length?pool[s].length+' 題':'缺題 0 題')+'</strong></div>'
+    }).join('');
+    const checks=SUBJS.map(s=>'<fieldset><legend>'+SUBJ_LABEL[s]+'</legend>'+scope.unitsBySubj[s].map((u,i)=>'<label><input type="checkbox" data-s="'+s+'" data-i="'+i+'" '+(cfg.unitsBySubj[s].includes(u)?'checked':'')+'>'+esc(short(u))+' · '+(groups[s].find(g=>g.unit===u)?.count||'缺題 0')+' 題</label>').join('')+'</fieldset>').join('');
+    $('eb-body').innerHTML=`<header><div><small>三步選範圍</small><h1>月考強化</h1></div><button id="btn-eb-back">返回</button></header>
+      <div class="sheet"><div class="picks">
+      ${choose('grade','年級',[[7,'七年級'],[8,'八年級'],[9,'九年級']])}
+      ${choose('sem','學期',[['up','上學期'],['down','下學期']])}
+      ${choose('round','月考',[[1,'第一次'],[2,'第二次'],[3,'第三次']])}</div>
+      <div class="range"><h2>${title()}</h2>${info}<div class="total" aria-live="polite">五科合計　${all.length} 題</div></div>
+      <details ${advanced?'open':''}><summary>進階勾選 · 調整本次單元</summary>${checks}</details>
+      <p>依原月考冊單元分組，部分單元跨兩次月考。請對照學校公告。出處標示為自編／待核。</p></div>
+      <footer><button id="begin176" ${all.length?'':'disabled'}>開始月考戰鬥　·　${Math.min(all.length,10)} 題</button></footer>`;
+    $('btn-eb-back').onclick=H.renderHub;
+    $('begin176').onclick=()=>launch(false);
+    const sheet=$('eb-body').querySelector('.sheet');
+    for(const el of sheet.querySelectorAll('[data-pick]'))el.onclick=()=>{
+      const {pick,value}=el.dataset;if(String(cfg[pick])===value)return;
+      cfg[pick]=pick==='sem'?value:Number(value);autoSelectForRound(book(),cfg.round);remember();draw()
+    };
+    for(const el of sheet.querySelectorAll('input'))el.onchange=()=>{
+      const {s}=el.dataset,scroll=sheet.scrollTop;
+      cfg.unitsBySubj[s]=scope.unitsBySubj[s].filter((u,i)=>sheet.querySelector('[data-s="'+s+'"][data-i="'+i+'"]').checked);
+      remember();draw(true);$('eb-body').querySelector('.sheet').scrollTop=scroll;
     };
   }
-
-  function saveCfg() {
-    const st = H?.getState?.();
-    if (!st) return;
-    st.examBoostCfg = JSON.parse(JSON.stringify(cfg));
-const m=st.midtermCfg,n=calcBook(cfg.grade,cfg.sem);
-if(m&&m.anchor171!==n){m.anchor171=n;for(let i=1;i<=6;i++)m.books[i]=i===n}
-    H.saveState?.();
-  }
-
-  function loadCfg() {
-    const st = H?.getState?.();
-{
-      cfg = Object.assign({ grade: 9, sem: "up", round: 1, subject: "all", count: 10, unitsBySubj: {} }, st?.examBoostCfg || {});
-    }if(st?.midtermCfg?.subjects?.[cfg.subject]===false)cfg.subject='all';
-    const book = calcBook(cfg.grade, cfg.sem);
-    const hasAny = SUBJS.some((s) => Array.isArray(cfg.unitsBySubj?.[s]) && cfg.unitsBySubj[s].length > 0);
-    if (!hasAny) autoSelectForRound(book, cfg.round);
-  }
-
-  function stopTimer() {
-    if (timerId) { clearInterval(timerId); timerId = null; }
-  }
-
-  function syncTimer() {
-    if (!session || session.done || session.awaitingNext) return;
-    if (!document.getElementById("view-exam-boost")?.classList.contains("active")) return;
-    const rem = Math.max(0, Math.ceil((session.deadlineMs - Date.now()) / 1000));
-    session.timeLeft = rem;
-    const el = document.getElementById("eb-timer-val");
-    if (el) { el.textContent = `${rem}s`; el.classList.toggle("is-low", rem <= 7); }
-    if (rem <= 0 && !session.timeoutApplied[session.idx]) {
-      session.timeoutApplied[session.idx] = true;
-      answer(-1, true);
+  function launch(retry){
+    const {pool,all}=selection(),state=H.getState(),due=new Set(state.errors176||[]);
+    remember();
+    const bag={},deck=[],counts={};
+    for(const s of SUBJS){
+      counts[s]=pool[s].length;
+      bag[s]=shuffle(pool[s].filter(q=>!retry||due.has(q.id))).sort((a,b)=>Number(due.has(b.id))-Number(due.has(a.id)));
     }
-  }
-
-  function startTimer() {
-    stopTimer();
-    if (!session || session.done || session.awaitingNext) return;
-    session.deadlineMs = Date.now() + 45 * 1000;
-    session.timeLeft = 45;
-    timerId = setInterval(syncTimer, 250);
-  }
-
-  function startSession() {
-    const built = buildSessionQuestions();
-    if (!built.questions.length) {
-      H.showToast?.("請至少勾選 1 個單元再開始月考強化！");
-      return;
+    const turn=shuffle(SUBJS.slice()),used={};let last='';
+    while(deck.length<10){
+      const available=turn.filter(s=>bag[s].length);
+      const s=available.filter(s=>s!==last).sort((a,b)=>(used[a]||0)-(used[b]||0))[0]||available[0];
+      if(!s)break;
+      deck.push(bag[s].shift().id);last=s;used[s]=(used[s]||0)+1;
     }
-    saveCfg();
-    session = {
-      ...built,
-      idx: 0,
-      answers: [],
-      timeoutApplied: {},
-      awaitingNext: false,
-      done: false,
-      lastFb: null,
-      deadlineMs: Date.now() + 45000,
-      timeLeft: 45,
-      rewarded: false,
-    };
-    H.playSfx?.("gear");
-    renderSession();
-    startTimer();
+    if(!deck.length)return;
+    H.fight({deck,title:title(),counts,units:copy(cfg.unitsBySubj),book:book(),round:cfg.round,retry,eligible:all.map(q=>q.id)});
   }
-
-  function answer(dispIdx, isTimeout = false) {
-    if (!session || session.done || session.awaitingNext) return;
-    stopTimer();
-    const item = session.questions[session.idx];
-    const origIdx = isTimeout ? -1 : item.order[dispIdx];
-    const ok = !isTimeout && origIdx === item.q.answer;
-    session.answers[session.idx] = { subj: item.subj, inScope: item.inScope, ok, chosen: origIdx, isTimeout };
-    session.awaitingNext = true;
-    session.lastFb = { ok, isTimeout, chosen: origIdx, correct: item.q.answer, clue: item.q.clue || "", inScope: item.inScope };
-    if (ok) {
-      H.playSfx?.("hit");H.reviewHit?.(item.q);
-    } else {
-      H.playSfx?.("hurt");
-      H.recordWrong?.("exam_boost", item.subj, item.q, origIdx);
-      H.updateHeader?.();
-    }
-    renderSession();
-  }
-
-  function nextQuestion() {
-    if (!session || session.done) return;
-    if (session.idx >= session.questions.length - 1) {
-      session.done = true;
-      stopTimer();
-      if (!session.rewarded) {
-        session.rewarded = true;
-        const okCnt = session.answers.filter((a) => a?.ok).length;
-        const xp = Math.max(10, okCnt * 8);
-        const stars = okCnt >= Math.ceil(session.total * 0.8) ? 2 : okCnt >= Math.ceil(session.total * 0.5) ? 1 : 0;
-        const st = H.getState();
-        if (stars > 0) st.walletStars = (st.walletStars || 0) + stars;
-        H.awardXp?.(xp);
-        session.xpEarned = xp;
-        session.starsEarned = stars;
-        H.saveState?.();
-        H.updateHeader?.();
-        H.playSfx?.(okCnt >= Math.ceil(session.total * 0.6) ? "win" : "fail");
+  function result(b){
+    const ex=b.exam176,st=H.getState(),ids=(st.errors176||[]).filter(id=>ex.eligible.includes(id));
+    const data=Object.values(b.firstAnswers14||{}),total=data.filter(a=>a.isCorrect).length;
+    const pct=(a,n)=>n?Math.round(a*100/n)+'%':'—';
+    const lines=SUBJS.map(s=>{
+      const answers=data.filter(a=>a.subject===s),right=answers.filter(a=>a.isCorrect).length,stats=new Map();
+      for(const a of answers){
+        const u=short(H.question(a.qId).source.unit);
+        const z=stats.get(u)||[0,0];z[0]+=Number(a.isCorrect);z[1]++;stats.set(u,z);
       }
-      renderSession();
-      return;
-    }
-    session.idx += 1;
-    session.awaitingNext = false;
-    session.lastFb = null;
-    renderSession();
-    startTimer();
+      const weakest=[...stats].filter(([,v])=>v[0]<v[1]).sort(([,a],[,b])=>a[0]/a[1]-b[0]/b[1]||b[1]-a[1])[0];
+      const note=!ex.counts[s]?'缺題 0 題，已跳過':!answers.length?'本場未抽到':weakest?esc(weakest[0]):'全對';
+      return '<tr><th>'+SUBJ_LABEL[s]+'</th><td>'+answers.length+'</td><td>'+right+'</td><td>'+pct(right,answers.length)+'</td><td>'+note+'</td></tr>'
+    }).join('');
+    H.showView('exam-boost');
+    $('eb-body').innerHTML=`<header><div><small>${ex.title}</small><h1>${ex.retry?'錯題重練':'月考戰報'}</h1></div><button id="exit176">離開月考模式</button></header>
+    <div class="sheet"><section class="ratio"><b>${pct(total,data.length)}</b><div>首答答對 ${total} / ${data.length} 題<br>範圍內待重練 ${ids.length} 題</div></section>
+    <table><thead><tr><th>科目</th><th>作答</th><th>答對</th><th>正確率</th><th>最弱單元</th></tr></thead><tbody>${lines}</tbody></table>
+    <p>每題只計首次作答。重打同一段不會覆蓋成績。</p></div>
+    <footer><button id="fix176" ${ids.length?'':'disabled'}>重練錯題 · ${ids.length}</button><button id="again176">再打一場</button></footer>`;
+    $('exit176').onclick=H.leave;$('again176').onclick=()=>launch(false);$('fix176').onclick=()=>launch(true);
   }
-
-  function renderConfig() {
-    stopTimer();
-    session = null;
-    const body = document.getElementById("eb-body");
-    if (!body) return;
-    const pools = getSelectedPools();
-    const bookName = BOOK_LABEL[pools.book] || `第 ${pools.book} 冊`;
-    const wantIn = Math.round(cfg.count * 0.8);
-    const wantOut = cfg.count - wantIn;
-    const actualIn = Math.min(wantIn, pools.inScope.length);
-const available=Math.min(cfg.count,pools.inScope.length+pools.outScope.length),outN=Math.min(available-actualIn,pools.outScope.length),pctText='範圍 '+(available-outN)+' 題＋同冊溫故 '+outN+' 題';
-
-    body.innerHTML = `
-      <div class="eb-step-card">
-        <div class="eb-step-row">
-          <div>
-            <div class="eb-label">① 年級</div>
-            <div class="eb-pills">
-              ${[7, 8, 9].map((g) => `<button type="button" class="rpg-btn ${cfg.grade === g ? "" : "ghost"}" data-eb-grade="${g}">${g === 7 ? "七年級" : g === 8 ? "八年級" : "九年級"}</button>`).join("")}
-            </div>
-          </div>
-          <div>
-            <div class="eb-label">② 學期</div>
-            <div class="eb-pills">
-              <button type="button" class="rpg-btn ${cfg.sem === "up" ? "" : "ghost"}" data-eb-sem="up">上學期</button>
-              <button type="button" class="rpg-btn ${cfg.sem === "down" ? "" : "ghost"}" data-eb-sem="down">下學期</button>
-            </div>
-          </div>
-          <div>
-            <div class="eb-label">③ 月考次</div>
-            <div class="eb-pills">
-              ${[1, 2, 3].map((r) => `<button type="button" class="rpg-btn ${cfg.round === r ? "" : "ghost"}" data-eb-round="${r}">${ROUND_LABEL[r]}</button>`).join("")}
-            </div>
-          </div>
-        </div>
-        <div class="eb-step-row" style="margin-top:10px;">
-          <div>
-            <div class="eb-label">④ 出題科目</div>
-            <div class="eb-pills">
-              <button type="button" class="rpg-btn ${cfg.subject === "all" ? "jade" : "ghost"}" data-eb-subj="all">範圍內綜合</button>
-              ${SUBJS.filter(s=>H.getState().midtermCfg.subjects[s]!==false).map((s) => `<button type="button" class="rpg-btn ${cfg.subject === s ? "jade" : "ghost"}" data-eb-subj="${s}">${SUBJ_LABEL[s]}</button>`).join("")}
-            </div>
-          </div>
-          <div>
-            <div class="eb-label">⑤ 題數</div>
-            <div class="eb-pills">
-              ${[10, 15, 20].map((n) => `<button type="button" class="rpg-btn ${cfg.count === n ? "navy" : "ghost"}" data-eb-cnt="${n}">${n} 題</button>`).join("")}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="eb-live-summary" id="eb-live-summary">
-        <div>
-          <strong>📌 目前設定：${bookName}・${ROUND_LABEL[cfg.round]}（${cfg.subject === "all" ? "範圍內綜合" : SUBJ_LABEL[cfg.subject]}）</strong>
-          <div style="font-size:.86rem;margin-top:3px;">
-            已勾選範圍題數：<strong id="eb-total-q" style="color:#b45309;font-size:1.1rem;">${pools.inScope.length}</strong> 題｜
-            出題比例：<strong>${pctText}</strong>
-          </div>
-          <div class="eb-subj-counts">
-            ${pools.activeSubjs.map((s) => `<span>${SUBJ_LABEL[s]} <b>${pools.perSubj[s]}</b> 題</span>`).join("")}
-          </div>
-        </div>
-        <button type="button" class="rpg-btn jade eb-start-btn" id="eb-btn-start" ${pools.inScope.length ? "" : "disabled"}>🚀 開始月考強化（${available} 題）</button>
-      </div>
-
-      <div class="eb-units-wrap">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-          <strong style="color:var(--navy-950);">📚 ${bookName} 單元範圍（初次依${ROUND_LABEL[cfg.round]}自動勾選，可自由調整）</strong>
-          <button type="button" class="rpg-btn ghost" id="eb-btn-reauto" style="padding:4px 10px;font-size:.78rem;">↺ 依月考預設重勾</button>
-        </div>
-        <div class="eb-subj-grid">
-          ${pools.activeSubjs.map((s) => {
-            const units = pools.bySubj[s];
-            const selSet = new Set(cfg.unitsBySubj[s] || []);
-            const bookTot = units.reduce((a, u) => a + u.count, 0);
-            return `<section class="eb-subj-box ${cfg.subject !== "all" && cfg.subject !== s ? "is-dim" : ""}">
-              <header>
-                <strong>${SUBJ_LABEL[s]}（已選 ${pools.perSubj[s]} / ${bookTot} 題）</strong>
-                <span style="display:flex;gap:4px;">
-                  <button type="button" data-eb-all="${s}">全選</button>
-                  <button type="button" data-eb-none="${s}">清空</button>
-                </span>
-              </header>
-              <div class="eb-unit-list">
-                ${units.map((u) => `<label class="eb-unit-item ${selSet.has(u.unit) ? "is-on" : ""}">
-                  <input type="checkbox" data-eb-unit="${s}|||${u.unit.replace(/"/g, "&quot;")}" ${selSet.has(u.unit) ? "checked" : ""} />
-                  <span>${u.unit}</span>
-                  <b>${u.count}</b>
-                </label>`).join("") || `<div style="color:#64748b;font-size:.78rem;">本冊無題目</div>`}
-              </div>
-            </section>`;
-          }).join("")}
-        </div>
-      </div>
-    `;
-
-    body.querySelectorAll("[data-eb-grade]").forEach((b) => b.onclick = () => {
-      cfg.grade = Number(b.dataset.ebGrade);
-      autoSelectForRound(calcBook(cfg.grade, cfg.sem), cfg.round);
-      saveCfg(); H.playSfx?.("click"); renderConfig();
-    });
-    body.querySelectorAll("[data-eb-sem]").forEach((b) => b.onclick = () => {
-      cfg.sem = b.dataset.ebSem;
-      autoSelectForRound(calcBook(cfg.grade, cfg.sem), cfg.round);
-      saveCfg(); H.playSfx?.("click"); renderConfig();
-    });
-    body.querySelectorAll("[data-eb-round]").forEach((b) => b.onclick = () => {
-      cfg.round = Number(b.dataset.ebRound);
-      autoSelectForRound(calcBook(cfg.grade, cfg.sem), cfg.round);
-      saveCfg(); H.playSfx?.("click"); renderConfig();
-    });
-    body.querySelectorAll("[data-eb-subj]").forEach((b) => b.onclick = () => {
-      cfg.subject = b.dataset.ebSubj; saveCfg(); H.playSfx?.("click"); renderConfig();
-    });
-    body.querySelectorAll("[data-eb-cnt]").forEach((b) => b.onclick = () => {
-      cfg.count = Number(b.dataset.ebCnt); saveCfg(); H.playSfx?.("click"); renderConfig();
-    });
-    body.querySelectorAll("[data-eb-all]").forEach((b) => b.onclick = () => {
-      const s = b.dataset.ebAll;
-      cfg.unitsBySubj[s] = pools.bySubj[s].map((u) => u.unit);
-      saveCfg(); H.playSfx?.("click"); renderConfig();
-    });
-    body.querySelectorAll("[data-eb-none]").forEach((b) => b.onclick = () => {
-      const s = b.dataset.ebNone;
-      cfg.unitsBySubj[s] = [];
-      saveCfg(); H.playSfx?.("click"); renderConfig();
-    });
-    body.querySelectorAll("[data-eb-unit]").forEach((ck) => ck.onchange = () => {
-      const [s, u] = ck.dataset.ebUnit.split("|||");
-      const list = new Set(cfg.unitsBySubj[s] || []);
-      if (ck.checked) list.add(u); else list.delete(u);
-      cfg.unitsBySubj[s] = [...list];
-      saveCfg();
-      renderConfig();
-    });
-    document.getElementById("eb-btn-reauto")?.addEventListener("click", () => {
-      autoSelectForRound(calcBook(cfg.grade, cfg.sem), cfg.round);
-      saveCfg(); H.playSfx?.("click"); renderConfig();
-    });
-    document.getElementById("eb-btn-start")?.addEventListener("click", startSession);
-  }
-
-  function renderSession() {
-    const body = document.getElementById("eb-body");
-    if (!body || !session) return;
-    if (session.done) {
-      const okCnt = session.answers.filter((a) => a?.ok).length;
-      const pct = Math.round((okCnt / Math.max(1, session.total)) * 100);
-      const inPct = Math.round((session.inScopeCount / Math.max(1, session.total)) * 100);
-      const bySubj = {};
-      session.questions.forEach((q, i) => {
-        bySubj[q.subj] = bySubj[q.subj] || { ok: 0, tot: 0 };
-        bySubj[q.subj].tot++;
-        if (session.answers[i]?.ok) bySubj[q.subj].ok++;
-      });
-      body.innerHTML = `<div class="eb-result-card">
-        <h2>🎉 月考強化結算（${BOOK_LABEL[session.book]}・${ROUND_LABEL[session.round]}）</h2>
-        <div class="result-score-grid">
-          <div class="score-box"><div class="label">答對率</div><div class="val" style="color:#0f766e;">${pct}%（${okCnt}/${session.total}）</div></div>
-          <div class="score-box"><div class="label">範圍題比例</div><div class="val" style="color:#b45309;">${inPct}%（${session.inScopeCount}/${session.total}）</div></div>
-          <div class="score-box"><div class="label">獲得經驗 / 星幣</div><div class="val">+${session.xpEarned || 0} EXP / +${session.starsEarned || 0} ★</div></div>
-        </div>
-        <div class="eb-subj-counts" style="justify-content:center;margin:10px 0;">
-          ${Object.entries(bySubj).map(([s, v]) => `<span>${SUBJ_LABEL[s]}：<b>${v.ok}/${v.tot}</b></span>`).join("")}
-        </div>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
-          <button type="button" class="rpg-btn jade" id="eb-btn-retry">↻ 同範圍再練一次</button>
-          <button type="button" class="rpg-btn navy" id="eb-btn-reconfig">← 調整月考範圍</button>
-          <button type="button" class="rpg-btn ghost" id="eb-btn-to-hub">返回首頁</button>
-        </div>
-      </div>`;
-      document.getElementById("eb-btn-retry").onclick = startSession;
-      document.getElementById("eb-btn-reconfig").onclick = renderConfig;
-      document.getElementById("eb-btn-to-hub").onclick = () => { H.playSfx?.("click"); H.renderHub?.(); };
-      return;
-    }
-
-    const item = session.questions[session.idx];
-    const q = item.q;
-    const fb = session.lastFb;
-    body.innerHTML = `<div class="eb-quiz-card">
-      <div class="eb-quiz-head">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <strong>第 ${session.idx + 1} / ${session.total} 題</strong>
-          <span class="stage-tag">${SUBJ_LABEL[item.subj]}</span>
-          <span class="eb-scope-pill ${item.inScope ? "in" : "out"}">${item.inScope ? "📌 本次月考範圍" : "🔄 同冊溫故"}</span>
-          <span style="font-size:.76rem;color:#64748b;">範圍題 ${session.inScopeCount}/${session.total}</span>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <strong id="eb-timer-val" class="${session.timeLeft <= 7 ? "is-low" : ""}">${session.timeLeft}s</strong>
-          <button type="button" class="rpg-btn ghost" id="eb-btn-exit" style="padding:4px 9px;font-size:.78rem;">結束並重設</button>
-        </div>
-      </div>
-      ${q.audioScript ? `<div class="v16-audio-bar">
-        <button type="button" class="rpg-btn jade" id="eb-audio-play" style="padding:4px 10px;font-size:.8rem;">🔊 播放聽力</button>
-        <button type="button" class="rpg-btn navy" id="eb-audio-slow" style="padding:4px 10px;font-size:.8rem;">🐢 慢速播放</button>
-        <button type="button" class="rpg-btn ghost" id="eb-audio-script" style="padding:4px 10px;font-size:.8rem;">📜 顯示題稿</button>
-        <div id="eb-audio-status" class="v16-audio-status" hidden></div>
-      </div>` : ""}
-      ${q.passageBody ? `<details class="v16-passage" open><summary>${q.passageTitle || "閱讀短文"}</summary><p>${q.passageBody}</p></details>` : ""}
-      <div class="v16-prompt">${q.prompt}</div>
-      <div class="v16-options">
-        ${item.order.map((origI, dI) => {
-          let cls = "v16-opt";
-          if (fb) {
-            if (origI === q.answer) cls += " is-correct";
-            else if (origI === fb.chosen && !fb.ok) cls += " is-wrong";
-          }
-          return `<button type="button" class="${cls}" data-eb-opt="${dI}" ${session.awaitingNext ? "disabled" : ""}><b>${["A","B","C","D"][dI]}</b><span>${q.options[origI]}</span></button>`;
-        }).join("")}
-      </div>
-      ${fb ? `<div class="v16-fb ${fb.ok ? "ok" : "bad"}">
-        <strong>${fb.ok ? "✓ 答對了！" : fb.isTimeout ? "⏱ 逾時未作答" : "✗ 答錯了（已排入重練）"}</strong>
-        ${fb.clue ? `<div style="margin-top:4px;font-size:.84rem;">解析：${fb.clue}</div>` : ""}
-        <button type="button" class="rpg-btn jade" id="eb-btn-next" style="margin-top:8px;">${session.idx >= session.questions.length - 1 ? "查看結算報告 →" : "下一題 →"}</button>
-      </div>` : ""}
-    </div>`;
-
-    if (q.audioScript) {
-      const stEl = document.getElementById("eb-audio-status");
-      const showSc = (pfx) => { if (stEl) { stEl.hidden = false; stEl.textContent = `${pfx}${q.audioScript}`; } };
-      document.getElementById("eb-audio-play")?.addEventListener("click", () => {
-        if (stEl) { stEl.hidden = false; stEl.textContent = "🔊 正在播放聽力…"; }
-        H.speakScript ? H.speakScript(q.audioScript, 0.95, () => showSc("語音失敗，已自動顯示題稿：")) : showSc("裝置不支援語音，題稿：");
-      });
-      document.getElementById("eb-audio-slow")?.addEventListener("click", () => {
-        if (stEl) { stEl.hidden = false; stEl.textContent = "🐢 正在慢速播放…"; }
-        H.speakScript ? H.speakScript(q.audioScript, 0.72, () => showSc("語音失敗，已自動顯示題稿：")) : showSc("裝置不支援語音，題稿：");
-      });
-      document.getElementById("eb-audio-script")?.addEventListener("click", () => showSc("聽力題稿："));
-    }
-    body.querySelectorAll("[data-eb-opt]").forEach((b) => b.onclick = () => answer(Number(b.dataset.ebOpt), false));
-    document.getElementById("eb-btn-next")?.addEventListener("click", nextQuestion);
-    document.getElementById("eb-btn-exit")?.addEventListener("click", () => { stopTimer(); renderConfig(); });
-  }
-
-  function open() {
-    loadCfg();
-    H.playSfx?.("click");
-    H.showView("exam-boost");
-    renderConfig();
-  }
-
-  function init(hooks) {
-    H = hooks;
-
-    document.getElementById("btn-eb-back")?.addEventListener("click", () => {
-      stopTimer(); H.playSfx?.("click"); H.renderHub?.();
-    });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncTimer(); });
-    window.addEventListener("focus", () => syncTimer());
-  }
-
-  window.ExamBoost161 = {
-    init,
-    open,
-    renderConfig,
-    // Pure test helpers
-    previewScope: (grade, sem, round, subject = "all", count = 10) => {
-      cfg.grade = grade; cfg.sem = sem; cfg.round = round; cfg.subject = subject; cfg.count = count;
-      autoSelectForRound(calcBook(grade, sem), round);
-      const pools = getSelectedPools();
-      const built = buildSessionQuestions();
-      return { book: pools.book, inScopePool: pools.inScope.length, perSubj: pools.perSubj, total: built.total, inScopeCount: built.inScopeCount, outScopeCount: built.outScopeCount };
-    },
-  };
+  window.ExamBoost161={init(h){H=h},open,previewScope,result};
 })();
