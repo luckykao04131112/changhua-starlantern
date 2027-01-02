@@ -14,7 +14,7 @@ let result=null,get,save,hub,filter='全部',msg='',dlg
 function data(){let s=get(),d=s.j17??={own:[40,45,50,55],eq:{zoro:40,killua:45,nami:50,luffy:55},u:0,l:0,f:0}
 items.filter(t=>t.owner==='luffy'&&!d.own.includes(t.i)&&s.history?.filter(b=>b.stars>0).length>=need(t)).forEach(t=>d.own.push(t.i));return d}
 function need(t){return t.tier?(t.tier-1)*3:[0,3,6,12,18][t.r]}
-function equip(h){return items[data().eq[h]]}
+function equip(h){const d=data(), t=items[d.eq[h]];return t&&d.own.includes(t.i)&&(!t.owner||t.owner===h)?t:undefined}
 function roll(){result=null;let s=get(),d=data();if(s.gachaTickets>0)s.gachaTickets--;else if(s.walletStars>=1)s.walletStars--;else return '普通券或星幣不足'
 let x=Math.random(),r=++d.u>=50||x<.015?4:d.l>=19||x<.08?3:x<.25?2:x<.55?1:0;d.l=r>=3?0:d.l+1;if(r===4)d.u=0
 let a=items.filter(t=>t.r===r&&t.owner!=='luffy'),rare=Math.random()<.015,p=a.filter(t=>!!t.tier===rare);let t=p[Math.floor(Math.random()*p.length)],dup=d.own.includes(t.i);result=t;if(dup)d.f+=r+1;else d.own.push(t.i);save();return labels[r]+' '+t.n+(dup?' ・碎片 +'+(r+1):' ・新取得')}
@@ -58,6 +58,10 @@ function moveName(t, baseMove, isSuper) {
   12: ['巨浪穿刺', '海神狂濤'],
   40: ['寒月破陣', '寒月冰潮斬'],
   45: ['銀紋連射', '雙星銀彈雨'],
+  22: ['冰晶箭', '極寒箭雨'], 34: ['穿風箭', '逐風連珠'],
+  46: ['雙星齊射', '雙星彈雨'],
+  47: ['雙槍交擊', '天罡交叉火網'],
+  48: ['鎮魔連射', '金剛火網'],
   49: ['火神掃射', '火神終焉砲'],
   50: ['紫晶飛星', '紫晶星落'],
   54: ['紫龍斬', '紫龍天劍極'],
@@ -86,16 +90,18 @@ function weaponBounds(x, y, angleDeg, ix, iy, iw, ih) {
  }
 }
 const dressed = new Map()
+const muzzlePoints=new Map();
 function composite(h, t, attack) {
  const key = [h, t.i, attack ? 1 : 0].join('-')
  if (dressed.has(key)) return dressed.get(key)
  const [w, height, x, y, base] = window.JGrip[h][attack ? 1 : 0]
  const gun = t.cat === '槍械', heavy = [6, 48, 49].includes(t.i)
  const blade = t.cat === '劍刀' || /斧|棍|鏟|棒|杖|錘|三叉戟|釘耙|冰輪|雙月|雪魄/.test(t.n)
- const size = height * (heavy ? .61 : gun ? .45 : blade ? (attack ? .54 : .44) : .36)
- const angle = gun ? (heavy ? 0 : 30) : blade ? (attack ? 36 : -26) : 0
- const anchor = heavy ? [.31, .58] : gun ? [.22, .73] : blade ? [.19, .81] : [.42, .52]
- const ix = -size * anchor[0], iy = -size * anchor[1]
+ const size = height * (t.i===49?.70:heavy?.61:gun?(t.i===47?.59:.48):blade?(attack?.54:.44):.36)
+ const flip=t.i===48||t.i===49;
+ const angle=(t.i===22||t.i===34)?38:gun?({6:30,11:42,15:24,46:31,47:31,48:0,49:4}[t.i]??30):blade?(attack?36:-26):0
+ const anchor = ({22:[.58,.46],34:[.58,.46],6:[.34,.59],11:[.21,.79],46:[.18,.72],47:[.25,.72],48:[.32,.56],49:[.26,.57]})[t.i] || (gun?[.22,.73]:blade?[.19,.81]:[.42,.52])
+ const ix=-size*anchor[0], iy=-size*anchor[1]
  const b = weaponBounds(x, y, angle, ix, iy, size, size)
  const leftPad = Math.max(0, Math.ceil(4 - b.minX))
  const topPad = Math.max(0, Math.ceil(6 - b.minY))
@@ -106,9 +112,14 @@ function composite(h, t, attack) {
  const clipId = 'grip-' + key
  let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + totalH + '" viewBox="0 0 ' + width + ' ' + totalH + '">'
  svg += '<image x="' + leftPad + '" y="' + topPad + '" width="' + w + '" height="' + height + '" href="' + base + '"/>'
- svg += '<g transform="translate(' + (x + leftPad) + ' ' + (y + topPad) + ') rotate(' + angle + ')"><image x="' + ix + '" y="' + iy + '" width="' + size + '" height="' + size + '" href="' + t.img + '"/></g>'
+ svg += '<g transform="translate(' + (x + leftPad) + ' ' + (y + topPad) + ') rotate(' + angle + ')'+(flip?' translate('+(2*ix+size)+' 0) scale(-1 1)':'')+'"><image x="' + ix + '" y="' + iy + '" width="' + size + '" height="' + size + '" href="' + t.img + '"/></g>'
  if (blade || gun) svg += '<clipPath id="' + clipId + '"><ellipse cx="' + (x + leftPad - 4) + '" cy="' + (y + topPad) + '" rx="15" ry="15"/></clipPath><image x="' + leftPad + '" y="' + topPad + '" width="' + w + '" height="' + height + '" clip-path="url(#' + clipId + ')" href="' + base + '"/>'
  const url = 'data:image/svg+xml;base64,' + btoa(svg + '</svg>')
+ if(gun||t.i===22||t.i===34){
+  const tip=({22:[.6,.45],34:[.6,.45],49:[.9,.46],48:[.94,.43],6:[.96,.19],46:[.46,.25],47:[.96,.18],11:[.94,.06]})[t.i]||[.96,.1];
+  const u=ix+size*tip[0],v=iy+size*tip[1],a=angle*Math.PI/180;
+  muzzlePoints.set(url,[(x+leftPad+u*Math.cos(a)-v*Math.sin(a))/width,(y+topPad+u*Math.sin(a)+v*Math.cos(a))/totalH])
+ }
  dressed.set(key, url)
  return url
 }
@@ -149,7 +160,7 @@ function wear(img, h) {
  const spirit = !!(t && !native && !hasGrip)
  actor.classList.toggle('j-armed', modern)
  actor.classList.toggle('j-spirit', spirit)
- actor.classList.toggle('j-range', !!t && (t.cat === '槍械' || (h === 'killua' && native)))
+ actor.classList.toggle('j-range', !!t && (t.cat === '槍械' || t.i===22 || t.i===34 || (h === 'killua' && native)))
  let tag = document.getElementById('j-loadout')
  if (!tag) { tag = document.createElement('span'); tag.id = 'j-loadout'; document.querySelector('#battle-backdrop').append(tag) }
  tag.hidden = !t
@@ -184,7 +195,23 @@ function distance(hero, boss) {
  const reach = hero.classList.contains('j-armed') ? 1 : ({ zoro: .93, luffy: .78, nami: .8 })[hero.dataset.cast] || .54
  return Math.max(6, Math.round(centers - a.height * reach - b.width * .27))
 }
+let volley=0;
+function stopVolley(){
+ volley++;
+ document.querySelectorAll('#battle-backdrop .j-combat-fx').forEach(el=>el.remove())
+}
+// Read the current pose and the same camera transform used to render this frame.
+function muzzle(){
+ const stage=document.getElementById('battle-backdrop'),img=document.getElementById('actor-hero-img');
+ if(!stage||!img)return null;
+ const point=muzzlePoints.get(img.src);
+ if(!point)return null;
+ const R=stage.getBoundingClientRect(),p=img.getBoundingClientRect();
+ return {x:(p.x+point[0]*p.width-R.x)*stage.offsetWidth/R.width-stage.clientLeft,
+         y:(p.y+point[1]*p.height-R.y)*stage.offsetHeight/R.height-stage.clientTop}
+}
 function strike(h, c, isSuper) {
+ stopVolley(); const turn=volley;
  const hero = document.getElementById('actor-hero'), stage = document.getElementById('battle-backdrop'), t = equip(h)
  if (!hero || !stage) return
  const gun = hero.classList.contains('j-range'), big = c >= 3 || !!isSuper
@@ -193,7 +220,7 @@ function strike(h, c, isSuper) {
   const e = document.createElement(src ? 'img' : 'div'); if (src) e.src = src
   e.className = 'j-combat-fx'
   e.style.cssText = 'position:absolute;pointer-events:none;z-index:9;left:' + x + 'px;top:' + y + 'px;' + style
-  stage.append(e); const a = e.animate(frames, { delay, duration: time, fill: 'both' }); a.onfinish = () => e.remove()
+  stage.append(e); const a = e.animate(frames, { delay, duration: time, fill: 'both' }); a.onfinish = () => e.remove();return e
  }
  const cx = r.left + r.width * .5 - R.left, base = r.bottom - R.top, bx = b.left + b.width * .42 - R.left
  const by = base - b.height * .47
@@ -201,14 +228,36 @@ function strike(h, c, isSuper) {
  if (gun) {
   const x = cx + Math.min(r.width * .67, r.height * .61), y = base - r.height * .56
   const thunder = t && t.i === 11
-  const count = isSuper ? 12 : (big ? 9 : 5)
-  for (let i = 0; i < count; i++) {
-   const bg = thunder ? '#e0f2fe' : '#fff5b7'
-   const glow = thunder ? '#38bdf8' : '#ff8400'
-   const wPx = thunder ? 42 : (isSuper ? 32 : 24)
-   fx(null, x, y, 'width:' + wPx + 'px;height:' + (thunder ? 4 : 3) + 'px;background:' + bg + ';border-radius:90%;box-shadow:0 0 6px 2px ' + glow,
-    [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .82 }, { opacity: 0, transform: 'translate(' + (bx - x - 16) + 'px,' + ((i % 3 - 1) * (thunder ? 18 : 12)) + 'px)' }], (isSuper ? 120 : 183) + i * (isSuper ? 32 : 45), 156)
-  }
+  const vulcan=t?.i===49, dual=t?.i===46||t?.i===47;
+  const bow=t?.i===22||t?.i===34;const shots=bow?(isSuper?7:big?3:1):vulcan?(isSuper?22:big?14:10):dual?(isSuper?14:8):isSuper?12:big?9:5;
+  const first=isSuper?264:155,span=isSuper?440:vulcan?296:220;
+  const duration=isSuper?154:141,light=t?.i===22?'#57eaff':thunder?'#89edff':vulcan?'#ffb01c':'#ffcb5c';
+  for(let i=0;i<shots;i++)setTimeout(()=>{
+   if(turn!==volley||!stage.offsetWidth||!hero.classList.contains('j-range')||!['attack','tier3','tier4'].includes(hero.dataset.pose))return;
+   const tip=muzzle()||{x,y}, k=i%6*Math.PI/3,off=vulcan?Math.sin(k)*5:dual?(i%2?5:-5):0;
+   const startX=tip.x,startY=tip.y+off;
+   const dx=bx-startX,dy=by-startY+((i*7)%11-5)*(isSuper?3:1.8);
+   const tilt=Math.atan2(dy,dx)*180/Math.PI,dist=Math.hypot(dx,dy);
+   const len=Math.min(dist*.52,thunder?47:vulcan?40:27);
+   const trail=fx(null,startX,startY,'height:'+(vulcan?4:3)+'px;width:'+len+'px;transform-origin:left center;background:linear-gradient(90deg,transparent,'+light+' 32%,#fff 99%);border-radius:60%;box-shadow:2px 0 7px '+light,
+    [{opacity:.15,transform:'rotate('+tilt+'deg) scaleX(.1)'},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0,transform:'rotate('+tilt+'deg) translateX('+(dist-len)+'px)'}],0,duration);
+   trail.classList.add('volley174');if(bow){trail.style.height='10px';trail.style.clipPath='polygon(0 0,24% 36%,70% 36%,70% 0,100% 50%,70% 100%,70% 64%,24% 64%,0 100%,8% 50%)'}
+   if(!bow&&(vulcan||i%2===0)){
+    const s=(vulcan?36:23)+(i%3)*5;
+    fx(null,startX-s*.22,startY-s/2,'width:'+s+'px;height:'+s+'px;transform-origin:22% 50%;background:radial-gradient(circle at 22% 50%,white 4%,#fff9bc 20%,'+light+' 45%,#f43b0b 72%);clip-path:polygon(0 49%,32% 34%,24% 0,52% 32%,88% 13%,67% 42%,100% 52%,67% 58%,92% 83%,46% 70%,26% 99%,30% 65%);',
+    [{transform:'rotate('+tilt+'deg) scale(.35)'},{opacity:1,transform:'rotate('+tilt+'deg) scale(1)'},{opacity:0,transform:'rotate('+tilt+'deg) scale(.48)'}],0,68)
+   }
+   if(vulcan){
+    fx(null,startX-7,startY-off-7,'width:14px;height:14px;box-sizing:border-box;border:3px dotted #fff3ac;box-shadow:0 0 9px 3px #ff7200;border-radius:50%', [{transform:'rotate(0)'},{opacity:0,transform:'rotate(105deg)'}],0,83)
+   }
+  },first+span*i/(shots-1));
+
+
+
+
+
+
+
   if (thunder) fx(null, bx - 6, by - 88, 'width:8px;height:140px;background:linear-gradient(#fff,#38bdf8,#fef08a);box-shadow:0 0 14px #38bdf8;clip-path:polygon(40% 0,100% 0,58% 45%,96% 45%,20% 100%,45% 55%,0 55%)', [{ opacity: 0, transform: 'scaleY(.2)' }, { opacity: 1, transform: 'scaleY(1)' }, { opacity: 0, transform: 'scaleY(1.05)' }], 210, 260)
  }
  if (h === 'luffy' && (t?.i === 4 || big)) {
@@ -237,5 +286,5 @@ function syncEnemy(b,t){
  b.bossDisplayName=b.wave===2?boss[n]:rows[n][b.wave*3+1]
  b.customBossMove=b.wave===2?skills[n]:rows[n][b.wave*3+3]
 }
-return {items,order,distance,syncEnemy,init,rows,frames,fury,crew,evo,open,equip,wear,dress,strike,moveName,isNative,bind:(a,b,c)=>{get=a;save=b;hub=c}}
+return {muzzle,stopVolley,items,order,distance,syncEnemy,init,rows,frames,fury,crew,evo,open,equip,wear,dress,strike,moveName,isNative,bind:(a,b,c)=>{get=a;save=b;hub=c}}
 })()
